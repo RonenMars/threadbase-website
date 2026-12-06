@@ -113,6 +113,37 @@ export function postMetadata(post: BlogPost): Metadata {
   };
 }
 
+/**
+ * schema.org BlogPosting for a `<script type="application/ld+json">`.
+ * `<` is escaped so a title can never close the script tag.
+ */
+export function postJsonLd(post: BlogPost): string {
+  const url = `${SITE_URL}${postPath(post.slug)}`;
+  const image = post.ogImage ?? post.heroImage;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.pubDate.toISOString(),
+    dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
+    inLanguage: "en",
+    author: { "@type": "Person", name: post.author },
+    publisher: { "@type": "Organization", name: "Threadbase", url: SITE_URL },
+    image: image ? `${SITE_URL}${image}` : undefined,
+    keywords: post.tags,
+    isPartOf: post.seriesPart
+      ? {
+          "@type": "CreativeWorkSeries",
+          name: SERIES.name,
+          url: `${SITE_URL}${SERIES_PATH}`,
+        }
+      : undefined,
+  }).replaceAll("<", "\\u003c");
+}
+
 function escapeXml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
