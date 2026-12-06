@@ -69,6 +69,8 @@ Every copy change in `en.json` needs the same change in `he`, `ar` and `ru` — 
 
 ## A. Privacy policy — `pages.privacy`
 
+Tracked in [#166](https://github.com/RonenMars/threadbase-website/issues/166).
+
 | Done | Key (line) | Current text | What is missing or false for web |
 |---|---|---|---|
 | [ ] | `description` (409) | "thin client for the Claude Code sessions you run on your own computer… credentials stay on your device" | No browser or web version; add that credentials live in browser storage on web. (Codex is also missing — already stale.) |
