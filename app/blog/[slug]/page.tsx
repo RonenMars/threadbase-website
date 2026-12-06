@@ -8,6 +8,7 @@ import { PageShell } from "@/components/PageShell";
 import {
   formatDate,
   partLabel,
+  postJsonLd,
   postMetadata,
   postPath,
   SERIES,
@@ -81,6 +82,11 @@ export default async function BlogPostPage({
         </header>
       }
     >
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON from our own frontmatter, `<` escaped by postJsonLd
+        dangerouslySetInnerHTML={{ __html: postJsonLd(post) }}
+      />
       {post.heroImage ? (
         // `unoptimized` serves the approved file byte for byte instead of a
         // re-encoded copy. ponytail: 16:9 size fixed to the campaign export.

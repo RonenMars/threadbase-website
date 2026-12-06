@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   type BlogPost,
   partLabel,
+  postJsonLd,
   postMetadata,
   rssXml,
   seriesParts,
@@ -130,5 +131,51 @@ describe("rssXml", () => {
       'href="https://threadbase.sh/blog/rss.xml" rel="self"',
     );
     expect(empty).not.toContain("<item>");
+  });
+});
+
+describe("postJsonLd", () => {
+  it("describes the post as a BlogPosting by its author, published by Threadbase", () => {
+    const data = JSON.parse(
+      postJsonLd(
+        post({
+          seriesPart: 1,
+          tags: ["threadbase"],
+          ogImage: "/blog/x/og.png",
+          updatedDate: new Date("2026-12-02T00:00:00Z"),
+        }),
+      ),
+    );
+    expect(data).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: "A post",
+      url: "https://threadbase.sh/blog/a-post",
+      mainEntityOfPage: "https://threadbase.sh/blog/a-post",
+      datePublished: "2026-12-01T00:00:00.000Z",
+      dateModified: "2026-12-02T00:00:00.000Z",
+      author: { "@type": "Person", name: "Ronen Mars" },
+      publisher: { "@type": "Organization", name: "Threadbase" },
+      image: "https://threadbase.sh/blog/x/og.png",
+      keywords: ["threadbase"],
+      isPartOf: {
+        "@type": "CreativeWorkSeries",
+        name: "The Threadbase Engineering Series",
+        url: "https://threadbase.sh/blog/series/threadbase-engineering",
+      },
+    });
+  });
+
+  it("falls back to the publish date and leaves out the series when there is none", () => {
+    const data = JSON.parse(postJsonLd(post({})));
+    expect(data.dateModified).toBe(data.datePublished);
+    expect(data.isPartOf).toBeUndefined();
+    expect(data.image).toBeUndefined();
+  });
+
+  it("cannot close its script tag", () => {
+    const json = postJsonLd(post({ title: "</script><script>alert(1)" }));
+    expect(json).not.toContain("<");
+    expect(JSON.parse(json).headline).toBe("</script><script>alert(1)");
   });
 });

@@ -1,0 +1,95 @@
+---
+title: "I Just Wanted to Find My Claude Code Sessions. Somehow, I Built Threadbase."
+description: "A lost Claude Code session, a one-prompt Electron app and a phone: how a small search tool grew into Threadbase, detours included."
+pubDate: 2026-12-06
+draft: false
+tags:
+  - threadbase
+  - claude-code
+  - ai-coding-agents
+  - side-projects
+  - developer-tools
+seriesPart: 1
+heroImage: /blog/threadbase-01/hero.webp
+heroImageAlt: "Dark blueprint-style grid with a vertical thread of blue session bars; one bar glows orange and is tagged “This one”. Headline: “Where did that session go?” Below it: “I hadn’t lost code. I’d lost the path to it.” Part 01 of 04 of The Threadbase Engineering Series. Threadbase, by Ronen Mars."
+ogImage: /blog/threadbase-01/og.png
+ogImageAlt: "Dark blueprint-style grid with a vertical thread of blue session bars; one bar glows orange and is tagged “This one”. Headline: “Where did that session go?” Below it: “I hadn’t lost code. I’d lost the path to it.” Part 01 of 04 of The Threadbase Engineering Series. Threadbase, by Ronen Mars."
+cta:
+  text: "Threadbase is free: a public TestFlight beta on iOS, and a Google Play beta on Android that anyone can join."
+  label: "Explore Threadbase"
+  href: "https://threadbase.sh/"
+---
+
+*I'm Ronen Mars, a software engineer, and I build Threadbase. This is the first of four articles on how it started, how it works, what was hard, and how I use it.*
+
+## The session I couldn't find
+
+In September and October 2025 I usually had ten to fifteen Claude Code sessions open at once, spread across git worktrees. Most of them belonged to a pull request. That worked fine until I needed one of them again.
+
+What I kept running into was a problem I had already solved in some worktree. The solution was sitting in one of those sessions. The trouble was knowing which one.
+
+My search tool was Claude Code's own `/resume` picker. Sometimes finding the right session took an hour. Sometimes I never found it.
+
+I hadn't lost code. I'd lost the path to it.
+
+## A small Electron app
+
+On December 3, 2025, I asked Claude Code to build me a tool for finding Claude Code conversations. Yes, I'm aware of the recursion. The whole request was one prompt:
+
+> Write an application that would run locally with Electron and would help the user to find claude-code conversations in all local (per-user) projects (for macOS) by keywords in the most optimal way.
+
+The raw material was already on my disk: Claude Code keeps each conversation as a JSONL file under `~/.claude/projects`. On December 6 I made the first commit, with the message "feat: iinit", typo included. The app indexed those files with FlexSearch and matched keywords against message content, project names, and session names and IDs. Its package name, `claude-code-search-history`, shows how much thought went into branding.
+
+By the end of December it could export a conversation and copy a single message. It ran locally, did one job, and nothing about it suggested a phone.
+
+## An idea on the train
+
+There was a second itch, and it was older than the Electron app.
+
+On my train commute into Tel Aviv I wanted to keep working with Claude Code without opening a laptop. On a crowded morning train there's no room to open one. At the end of October 2025 I talked the idea over with [Haim Zlatokrilov](https://il.linkedin.com/in/haim-zlatokrilov), then the CEO of AutoKitteh, where I worked.
+
+The first thing I built for it came in February 2026, and it was assembly rather than invention. On February 21 I wired together tools that already existed: SSH into the Mac, tmux to keep sessions running, and Blink Shell on the iPad or iPhone. The README I wrote promised session management "from anywhere — your Mac terminal, a TUI dashboard, or your iPad on the couch". The train didn't make the tagline. A day later I documented a tested Blink connection.
+
+## One tool, several repositories
+
+Meanwhile the history tool kept growing, mostly sideways. On February 22 the Electron app got an embedded terminal, with indicators for whether a session was live, typing or waiting for a reply. In March it moved into the editors: a VS Code extension on March 8 and an IntelliJ plugin on March 12. On March 15 came a Go command-line tool, written in a day, that could search, show, export and resume conversations from the terminal. It had no network features at all.
+
+In the middle of all that, on March 14, the project got its name: [Threadbase](https://threadbase.sh/). Until then it had been a "Claude Code History Browser".
+
+Four clients meant four copies of the same ideas. A design document I wrote in April admits that "15 components are copy-pasted between Electron and VSCode", and that a future web app "would copy the same components a fourth time". Every side project reaches the point where copy-paste starts charging interest. Mine got there in about four months.
+
+## Building the remote part myself
+
+In April the phone stopped being a terminal and became an app. The mobile app's first commit landed on April 9 with the message "in the beginning, Turing said 'let there be compute'". The app needed something on the Mac to talk to, so three days later the Go tool learned to serve an HTTP API for it, and the next day it got a Cloudflare tunnel for a stable URL.
+
+Getting from the phone to the Mac had its own problems. As I remember them, I had a hard time finding a good terminal app for mobile, and my internet provider kept changing the Mac's IP address.
+
+But the need was real. React and Node were what my earlier apps, and most of my career, were built on, so I went back to a stack I'm more familiar with. On April 18 a TypeScript server, the streamer, replaced the Go one. The same day, the four clients' scanners became one shared package, and I marked the Go tool deprecated. Its binary was gone within a week.
+
+## What Threadbase became
+
+From there, the phone became the product. Threadbase today is two pieces: the streamer, a small open-source server that runs on each of my machines, and a phone app that pairs with them. The machines stay the source of truth.
+
+Sessions I start in my terminal as usual, with `claude`, show up on the phone, and I can watch them live. To type into one, I adopt it: Threadbase stops the terminal process and resumes the same conversation under its control. Search is full-text across every project on every paired machine, from the phone, and a result opens the conversation at the matching message. When an agent is waiting for me, a push names the project and branch, never the agent's text. On sessions Threadbase runs, questions and permission prompts arrive as cards I can answer. It works with Claude Code and Codex, with newer support for GitHub Copilot.
+
+Sessions are end-to-end encrypted by default between a current app and streamer; push notifications and connection metadata sit outside that, and the next article draws the line exactly. There are no product analytics, and crash reports are opt-in. The streamer is MIT-licensed, and getting to it from outside your network is your choice: a tunnel, your own VPN, or an optional relay that forwards encrypted traffic it can't read, though it does see connection metadata.
+
+In one sentence: Threadbase is a local-first layer over the AI coding sessions you already run. Find any of them, follow them live and answer them from your phone, on every machine you own.
+
+If I lost that worktree session today, I'd search the words I remember from my phone, land on the message where I solved it, and read the reasoning on the train.
+
+It has honest limits. It's a beta: [TestFlight](https://testflight.apple.com/join/FqdM3mFK) on iOS, with the App Store release coming soon, and a Google Play beta on Android that you join through the [testers group](https://groups.google.com/g/threadbase-android-testers) before [installing it](https://play.google.com/apps/testing/com.ronenmars.threadbase). Both are free. You run the streamer yourself, the machine has to stay awake, and reaching it off your network is your setup. And the editor plugins haven't had a commit since May; the phone took their place.
+
+## What I'd tell myself in September 2025
+
+Build for the itch you actually have. Mine was a lost session, and each version since has been a way to stop losing them: first at the desk, then away from it.
+
+The second lesson took longer. I built the same history browser four times, in Electron, VS Code, IntelliJ and a terminal, before the phone app made the point for me: once the core worked, the UI became an implementation detail.
+
+In the next article I'll open it up: how the streamer finds sessions, how search fans out across machines, and exactly where the encryption boundary sits.
+
+*Next: how Threadbase is put together (coming soon).*
+
+---
+
+*Threadbase is an independent open-source project, not affiliated with or endorsed by Anthropic, OpenAI, GitHub or any other AI tool vendor. Claude Code, Codex and GitHub Copilot are trademarks of their owners.*
