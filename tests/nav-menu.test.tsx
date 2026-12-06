@@ -1,4 +1,4 @@
-import { screen, fireEvent } from "@testing-library/react";
+import { screen, fireEvent, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NavMenu } from "@/components/NavMenu";
 import { NAV_LINK_CONFIG } from "@/lib/content";
@@ -153,7 +153,15 @@ describe("NavMenu", () => {
       renderWithIntl(<NavMenu />);
       fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
 
-      const android = await screen.findByRole("link", {
+      // Platform detection lands a frame after mount; until then the desktop row
+      // shows both platform links under one shared Beaker, so wait for it to go.
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("link", { name: enTranslations.nav.links.betas }),
+        ).not.toBeInTheDocument(),
+      );
+
+      const android = screen.getByRole("link", {
         name: enTranslations.nav.betaPlatforms.android,
       });
       const ios = screen.getByRole("link", {
