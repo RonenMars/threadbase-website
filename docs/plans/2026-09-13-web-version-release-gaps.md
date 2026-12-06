@@ -69,6 +69,8 @@ Every copy change in `en.json` needs the same change in `he`, `ar` and `ru` — 
 
 ## A. Privacy policy — `pages.privacy`
 
+Tracked in [#166](https://github.com/RonenMars/threadbase-website/issues/166).
+
 | Done | Key (line) | Current text | What is missing or false for web |
 |---|---|---|---|
 | [ ] | `description` (409) | "thin client for the Claude Code sessions you run on your own computer… credentials stay on your device" | No browser or web version; add that credentials live in browser storage on web. (Codex is also missing — already stale.) |
@@ -95,6 +97,8 @@ Every copy change in `en.json` needs the same change in `he`, `ar` and `ru` — 
 | [ ] | `content/privacy-meta.json` | `effectiveDate` / content hash | Any `pages.privacy` edit requires `npm run bump-privacy-date`; CI fails until it runs. |
 
 ## B. Website copy and pages
+
+Tracked in [#172](https://github.com/RonenMars/threadbase-website/issues/172); linking the web app from the hero, nav and `/betas` is [#171](https://github.com/RonenMars/threadbase-website/issues/171).
 
 ### Hero — `home.hero`, `components/Hero/index.tsx`
 
@@ -169,6 +173,8 @@ Every copy change in `en.json` needs the same change in `he`, `ar` and `ru` — 
 
 ## C. Metadata and SEO
 
+Tracked in [#172](https://github.com/RonenMars/threadbase-website/issues/172).
+
 - [ ] `metadata.site.description` (5): "…from your phone across every machine you pair." — add the browser. The OG image renders only the title.
 - [ ] `metadata.routes.betas.description` (10): "Join the Threadbase beta on iOS via TestFlight or Android via Google Play." — add web.
 - [x] Structured data: none exists (no JSON-LD, `SoftwareApplication`, sitemap, `robots.ts`, manifest or canonical), so nothing becomes false. If added later, list iOS, Android and Web and include the web app URL.
@@ -176,6 +182,8 @@ Every copy change in `en.json` needs the same change in `he`, `ar` and `ru` — 
 - [ ] Pre-existing, unrelated: the i18n spec (`docs/superpowers/specs/2026-07-13-i18n-design.md:52`) promises hreflang tags that are not implemented.
 
 ## D. Internal rules, briefs and tests that pin these claims
+
+Tracked in [#172](https://github.com/RonenMars/threadbase-website/issues/172).
 
 ### Positioning docs
 
