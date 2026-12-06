@@ -98,6 +98,8 @@ Tracked in [#166](https://github.com/RonenMars/threadbase-website/issues/166).
 
 ## B. Website copy and pages
 
+Tracked in [#172](https://github.com/RonenMars/threadbase-website/issues/172); linking the web app from the hero, nav and `/betas` is [#171](https://github.com/RonenMars/threadbase-website/issues/171).
+
 ### Hero — `home.hero`, `components/Hero/index.tsx`
 
 - [ ] `subheadline` (80): "…to your phone… End-to-end encrypted. Nothing leaves your machines." — add the browser. Encryption holds on web only after E2EE ships; until then this line is a launch blocker for `app.threadbase.sh`.
@@ -171,6 +173,8 @@ Tracked in [#166](https://github.com/RonenMars/threadbase-website/issues/166).
 
 ## C. Metadata and SEO
 
+Tracked in [#172](https://github.com/RonenMars/threadbase-website/issues/172).
+
 - [ ] `metadata.site.description` (5): "…from your phone across every machine you pair." — add the browser. The OG image renders only the title.
 - [ ] `metadata.routes.betas.description` (10): "Join the Threadbase beta on iOS via TestFlight or Android via Google Play." — add web.
 - [x] Structured data: none exists (no JSON-LD, `SoftwareApplication`, sitemap, `robots.ts`, manifest or canonical), so nothing becomes false. If added later, list iOS, Android and Web and include the web app URL.
@@ -178,6 +182,8 @@ Tracked in [#166](https://github.com/RonenMars/threadbase-website/issues/166).
 - [ ] Pre-existing, unrelated: the i18n spec (`docs/superpowers/specs/2026-07-13-i18n-design.md:52`) promises hreflang tags that are not implemented.
 
 ## D. Internal rules, briefs and tests that pin these claims
+
+Tracked in [#172](https://github.com/RonenMars/threadbase-website/issues/172).
 
 ### Positioning docs
 
