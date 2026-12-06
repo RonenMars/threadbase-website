@@ -30,6 +30,12 @@ const nextConfig: NextConfig = {
         destination: "/docs/:path*",
         permanent: false,
       },
+      // The blog is English-only and unprefixed too; see app/blog/layout.tsx.
+      {
+        source: `/:locale(${locales.join("|")})/blog/:path*`,
+        destination: "/blog/:path*",
+        permanent: false,
+      },
     ];
   },
 };
