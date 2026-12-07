@@ -130,7 +130,12 @@ export function postJsonLd(post: BlogPost): string {
     datePublished: post.pubDate.toISOString(),
     dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
     inLanguage: "en",
-    author: { "@type": "Person", name: post.author },
+    // ponytail: every post has one author today; move the url to frontmatter when a second author writes
+    author: {
+      "@type": "Person",
+      name: post.author,
+      url: "https://www.ronenmars.com/",
+    },
     publisher: { "@type": "Organization", name: "Threadbase", url: SITE_URL },
     image: image ? `${SITE_URL}${image}` : undefined,
     keywords: post.tags,
