@@ -154,7 +154,11 @@ describe("postJsonLd", () => {
       mainEntityOfPage: "https://threadbase.sh/blog/a-post",
       datePublished: "2026-12-01T00:00:00.000Z",
       dateModified: "2026-12-02T00:00:00.000Z",
-      author: { "@type": "Person", name: "Ronen Mars" },
+      author: {
+        "@type": "Person",
+        name: "Ronen Mars",
+        url: "https://www.ronenmars.com/",
+      },
       publisher: { "@type": "Organization", name: "Threadbase" },
       image: "https://threadbase.sh/blog/x/og.png",
       keywords: ["threadbase"],
