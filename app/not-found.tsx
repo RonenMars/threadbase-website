@@ -2,6 +2,7 @@
 
 import { NextIntlClientProvider } from "next-intl";
 import { NotFoundContent } from "@/components/NotFoundContent";
+import { ThemeScript } from "@/components/ThemeScript";
 import { defaultLocale, getTextDirection } from "@/i18n/routing";
 import translations from "@/locales/en.json";
 import { fontVariables } from "@/lib/fonts";
@@ -23,10 +24,14 @@ import { fontVariables } from "@/lib/fonts";
 export default function RootNotFound(): React.JSX.Element {
   return (
     <html
-      className={`dark font-sans ${fontVariables}`}
+      className={`font-sans ${fontVariables}`}
       dir={getTextDirection(defaultLocale)}
       lang={defaultLocale}
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="bg-bg-primary font-sans text-primary antialiased">
         <NextIntlClientProvider
           locale={defaultLocale}

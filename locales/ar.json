@@ -44,6 +44,12 @@
       "ar": "العربية"
     }
   },
+  "themeSwitcher": {
+    "ariaLabel": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
   "nav": {
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",

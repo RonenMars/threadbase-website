@@ -29,7 +29,7 @@ export function AndroidBeta(): React.JSX.Element {
           href={content.groupUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_12px_32px_-12px_rgba(99,179,255,0.7)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+          className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground in-[.light]:text-accent-foreground! transition-[transform,box-shadow] duration-300 ease-out hover:shadow-accent-glow-lg motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
         >
           <UsersThree size={18} weight="bold" />
           <span>{content.groupCta}</span>
@@ -43,7 +43,7 @@ export function AndroidBeta(): React.JSX.Element {
           href={content.playUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center justify-center gap-2 rounded-full border border-border bg-bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-accent-secondary hover:shadow-[0_12px_32px_-12px_rgba(240,138,36,0.6)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+          className="group inline-flex items-center justify-center gap-2 rounded-full border border-border bg-bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-accent-secondary hover:shadow-amber-glow-lg motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
         >
           <GooglePlayLogo size={18} weight="bold" />
           <span>{content.playCta}</span>

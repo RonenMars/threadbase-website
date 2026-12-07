@@ -72,11 +72,11 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
         aria-hidden="true"
       />
       <div
-        className="floating-orb motion-preset-float-sm absolute -left-32 top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(89,191,255,0.3),rgba(89,191,255,0))] blur-3xl"
+        className="floating-orb motion-preset-float-sm absolute -left-32 top-24 h-64 w-64 rounded-full orb-blue blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="floating-orb motion-preset-float-sm absolute -right-24 top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.22),rgba(240,138,36,0))] blur-3xl"
+        className="floating-orb motion-preset-float-sm absolute -right-24 top-16 h-56 w-56 rounded-full orb-amber blur-3xl"
         aria-hidden="true"
       />
 

@@ -77,7 +77,7 @@ export function PlatformCard({
           href={platform.primaryCta.href}
           target={joinOnly || isExternal ? "_blank" : undefined}
           rel={joinOnly || isExternal ? "noopener noreferrer" : undefined}
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_12px_32px_-12px_rgba(99,179,255,0.7)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+          className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground in-[.light]:text-accent-foreground! transition-[transform,box-shadow] duration-300 ease-out hover:shadow-accent-glow-lg motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
         >
           <span>{platform.primaryCta.label}</span>
           <ArrowSquareOut

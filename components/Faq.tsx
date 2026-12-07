@@ -30,7 +30,7 @@ export function Faq({ content: contentProp }: FaqProps): React.JSX.Element {
         <motion.dl className="mt-10 space-y-8" variants={staggerContainer}>
           {content.items.map((item) => (
             <motion.div
-              className="border-t border-white/8 pt-6"
+              className="border-t border-border-divider pt-6"
               key={item.question}
               variants={staggerItem}
             >

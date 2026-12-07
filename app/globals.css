@@ -40,6 +40,219 @@
   --destructive: #ff6b6b;
   --input: var(--border);
   --ring: var(--accent);
+
+  /*
+   * Theme-aware roles. The values here are the dark theme exactly as it shipped
+   * before the light theme existed, lifted out of component class strings; the
+   * light overrides sit in `:root.light` below.
+   */
+  color-scheme: dark;
+  --on-accent: oklch(12.9% 0.042 264.695);
+  --on-accent-secondary: #070b11;
+  --accent-secondary-solid-hover: #ffab52;
+  --danger: oklch(70.4% 0.191 22.216);
+  --code-comment: oklch(84.5% 0.143 164.978 / 0.8);
+  --border-hairline: rgb(255 255 255 / 0.06);
+  --border-divider: rgb(255 255 255 / 0.08);
+  --tint: #fff;
+  --surface-inset: rgb(0 0 0 / 0.25);
+  --surface-field: rgb(0 0 0 / 0.3);
+  --btn-primary-bg: #1c68c4;
+  --btn-primary-bg-hover: #2a7fd8;
+  --selection-bg: rgba(99, 179, 255, 0.35);
+
+  /* Gradients are images, so they are applied with bg-(image:--name). */
+  --card-surface: linear-gradient(
+    180deg,
+    rgba(16, 27, 45, 0.96),
+    rgba(9, 15, 27, 0.92)
+  );
+  --panel-surface: linear-gradient(
+    180deg,
+    rgba(8, 12, 20, 0.96),
+    rgba(11, 18, 31, 0.92)
+  );
+  --security-surface: linear-gradient(
+    135deg,
+    rgba(99, 179, 255, 0.12),
+    rgba(11, 19, 32, 0.94) 46%,
+    rgba(240, 138, 36, 0.08)
+  );
+  --newsletter-surface: linear-gradient(
+    135deg,
+    rgba(240, 138, 36, 0.06),
+    rgba(99, 179, 255, 0.03)
+  );
+  --newsletter-border: rgba(240, 138, 36, 0.18);
+  --dock-glow: radial-gradient(
+    circle at center,
+    rgba(240, 138, 36, 0.35),
+    rgba(240, 138, 36, 0) 70%
+  );
+  --orb-blue: radial-gradient(
+    circle,
+    rgba(89, 191, 255, 0.3),
+    rgba(89, 191, 255, 0)
+  );
+  --orb-amber: radial-gradient(
+    circle,
+    rgba(240, 138, 36, 0.22),
+    rgba(240, 138, 36, 0)
+  );
+
+  /* Shadows are exposed to Tailwind as shadow-* in @theme inline. */
+  --shadow-card-value:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 50px rgba(4, 8, 16, 0.38);
+  --shadow-panel-value: 0 28px 80px rgba(3, 7, 14, 0.56);
+  --shadow-security-value: 0 24px 70px rgba(3, 8, 16, 0.42);
+  --shadow-frame-value: 0 24px 80px -32px rgba(99, 179, 255, 0.3);
+  --shadow-btn-primary-value:
+    0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 36px rgba(28, 104, 196, 0.45);
+  --shadow-btn-primary-hover-value:
+    0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 52px rgba(99, 179, 255, 0.55),
+    0 0 28px rgba(99, 179, 255, 0.2);
+  --shadow-accent-glow-value: 0 8px 24px -8px rgba(99, 179, 255, 0.55);
+  --shadow-accent-glow-lg-value: 0 12px 32px -12px rgba(99, 179, 255, 0.7);
+  --shadow-amber-glow-value: 0 8px 24px -8px rgba(240, 138, 36, 0.55);
+  --shadow-amber-glow-lg-value: 0 12px 32px -12px rgba(240, 138, 36, 0.6);
+
+  /* Ambient page effects. */
+  --shell-glow-blue: rgba(99, 179, 255, 0.16);
+  --shell-glow-amber: rgba(240, 138, 36, 0.12);
+  --shell-base-top: #04070d;
+  --shell-base-bottom: #060b12;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --mesh-a: rgba(99, 179, 255, 0.06);
+  --mesh-b: rgba(255, 255, 255, 0.02);
+  --shot-glow: rgba(99, 179, 255, 0.18);
+  --shot-sheen: rgba(255, 255, 255, 0.08);
+  --tech-hover-border: rgba(133, 203, 255, 0.46);
+  --tech-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(5, 10, 18, 0.5),
+    0 0 0 1px rgba(88, 163, 255, 0.08);
+  --terminal-bg:
+    linear-gradient(180deg, rgba(7, 12, 22, 0.98), rgba(6, 9, 17, 0.98)),
+    rgba(6, 9, 17, 0.98);
+  --terminal-inset: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --glitch-bg: rgba(36, 48, 58, 0.5);
+  --glitch-red: rgba(255, 50, 50, 0.8);
+  --glitch-blue: rgba(0, 180, 255, 0.5);
+  --cue-bg: rgb(15 26 44 / 0.85);
+  --cue-border: #243a59;
+  --cue-fg: #a3c9ff;
+  --cue-focus: #63b3ff;
+  --cue-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  --cue-glow-a: 0 0 10px rgb(99 179 255 / 0.15);
+  --cue-glow-b: 0 0 18px rgb(99 179 255 / 0.35);
+  --cue-glow-rest: 0 0 18px rgb(99 179 255 / 0.25);
+}
+
+/*
+ * Light theme: the standard app Light palette, applied by role.
+ * Figma-sourced values are marked; everything else is derived and checked
+ * against WCAG AA (see DESIGN.md, "Light theme").
+ */
+:root.light {
+  color-scheme: light;
+  --bg-primary: #ffffff; /* Figma */
+  --bg-secondary: #f6f8fa; /* Figma */
+  --bg-tertiary: #eaeef2; /* derived: one step below secondary */
+  --accent: #0969da; /* Figma interactive accent */
+  --accent-strong: #0550ae; /* derived: darker accent, 7.6:1 on white */
+  --accent-hover: #0550ae; /* derived */
+  --accent-secondary: #9a6700; /* Figma waiting/warning */
+  --accent-secondary-hover: #7d4e00; /* derived */
+  --text-primary: #1f2328; /* Figma */
+  --text-secondary: #57606a; /* Figma */
+  --text-muted: #636c76; /* derived: 5.3:1 on white, 5.0:1 on secondary */
+  --border: #d0d7de; /* Figma */
+  --border-strong: #afb8c1; /* derived */
+  --destructive: #cf222e; /* Figma failed/danger */
+  --accent-foreground: #ffffff;
+  --primary-foreground: #ffffff;
+  --card: #ffffff;
+
+  --on-accent: #ffffff;
+  --on-accent-secondary: #ffffff;
+  --accent-secondary-solid-hover: #7d4e00;
+  --danger: #cf222e;
+  --code-comment: #1a7f37; /* Figma running/success */
+  --border-hairline: #d8dee4; /* derived: between border and tertiary */
+  --border-divider: #d0d7de;
+  --tint: #1f2328;
+  --surface-inset: #f6f8fa;
+  --surface-field: #ffffff;
+  --btn-primary-bg: #0969da;
+  --btn-primary-bg-hover: #0550ae;
+  --selection-bg: rgba(9, 105, 218, 0.22);
+
+  --card-surface: linear-gradient(180deg, #ffffff, #ffffff);
+  --panel-surface: linear-gradient(180deg, #ffffff, #f6f8fa);
+  --security-surface: linear-gradient(
+    135deg,
+    rgba(9, 105, 218, 0.06),
+    #f6f8fa 46%,
+    rgba(154, 103, 0, 0.05)
+  );
+  --newsletter-surface: linear-gradient(
+    135deg,
+    rgba(154, 103, 0, 0.06),
+    rgba(9, 105, 218, 0.03)
+  );
+  --newsletter-border: rgba(154, 103, 0, 0.28);
+  --dock-glow: radial-gradient(
+    circle at center,
+    rgba(154, 103, 0, 0.18),
+    rgba(154, 103, 0, 0) 70%
+  );
+  --orb-blue: radial-gradient(
+    circle,
+    rgba(9, 105, 218, 0.1),
+    rgba(9, 105, 218, 0)
+  );
+  --orb-amber: radial-gradient(
+    circle,
+    rgba(154, 103, 0, 0.09),
+    rgba(154, 103, 0, 0)
+  );
+
+  --shadow-card-value:
+    0 1px 2px rgba(31, 35, 40, 0.06), 0 8px 24px -8px rgba(31, 35, 40, 0.1);
+  --shadow-panel-value: 0 12px 40px -12px rgba(31, 35, 40, 0.14);
+  --shadow-security-value: 0 12px 40px -16px rgba(31, 35, 40, 0.14);
+  --shadow-frame-value: 0 16px 48px -24px rgba(31, 35, 40, 0.28);
+  --shadow-btn-primary-value: 0 1px 2px rgba(31, 35, 40, 0.16);
+  --shadow-btn-primary-hover-value: 0 6px 18px -4px rgba(9, 105, 218, 0.4);
+  --shadow-accent-glow-value: 0 8px 24px -8px rgba(9, 105, 218, 0.35);
+  --shadow-accent-glow-lg-value: 0 12px 32px -12px rgba(9, 105, 218, 0.4);
+  --shadow-amber-glow-value: 0 8px 24px -8px rgba(154, 103, 0, 0.35);
+  --shadow-amber-glow-lg-value: 0 12px 32px -12px rgba(154, 103, 0, 0.4);
+
+  --shell-glow-blue: rgba(9, 105, 218, 0.07);
+  --shell-glow-amber: rgba(154, 103, 0, 0.05);
+  --shell-base-top: #ffffff;
+  --shell-base-bottom: #ffffff;
+  --grid-line: rgba(31, 35, 40, 0.05);
+  --mesh-a: rgba(9, 105, 218, 0.04);
+  --mesh-b: rgba(31, 35, 40, 0.015);
+  --shot-glow: rgba(9, 105, 218, 0.06);
+  --shot-sheen: rgba(255, 255, 255, 0.5);
+  --tech-hover-border: rgba(9, 105, 218, 0.45);
+  --tech-hover-shadow:
+    0 12px 32px -12px rgba(31, 35, 40, 0.16), 0 0 0 1px rgba(9, 105, 218, 0.06);
+  --terminal-bg: #f6f8fa;
+  --terminal-inset: none;
+  --glitch-bg: rgba(234, 238, 242, 0.7);
+  --glitch-red: rgba(207, 34, 46, 0.55);
+  --glitch-blue: rgba(9, 105, 218, 0.4);
+  --cue-bg: rgb(255 255 255 / 0.9);
+  --cue-border: #d0d7de;
+  --cue-fg: #0550ae;
+  --cue-focus: #0969da;
+  --cue-shadow: 0 8px 24px rgb(31 35 40 / 0.14);
+  --cue-glow-a: 0 0 10px rgb(9 105 218 / 0.08);
+  --cue-glow-b: 0 0 18px rgb(9 105 218 / 0.18);
+  --cue-glow-rest: 0 0 18px rgb(9 105 218 / 0.12);
 }
 
 @theme inline {
@@ -49,6 +262,7 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-secondary: var(--accent-secondary);
+  --color-accent-secondary-hover: var(--accent-secondary-hover);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-bg-primary: var(--bg-primary);
@@ -67,6 +281,28 @@
   --color-destructive: var(--destructive);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-secondary: var(--on-accent-secondary);
+  --color-accent-secondary-solid-hover: var(--accent-secondary-solid-hover);
+  --color-danger: var(--danger);
+  --color-code-comment: var(--code-comment);
+  --color-border-hairline: var(--border-hairline);
+  --color-border-divider: var(--border-divider);
+  --color-tint: var(--tint);
+  --color-inset: var(--surface-inset);
+  --color-field: var(--surface-field);
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-bg-hover);
+  --shadow-card: var(--shadow-card-value);
+  --shadow-panel: var(--shadow-panel-value);
+  --shadow-security: var(--shadow-security-value);
+  --shadow-frame: var(--shadow-frame-value);
+  --shadow-btn-primary: var(--shadow-btn-primary-value);
+  --shadow-btn-primary-hover: var(--shadow-btn-primary-hover-value);
+  --shadow-accent-glow: var(--shadow-accent-glow-value);
+  --shadow-accent-glow-lg: var(--shadow-accent-glow-lg-value);
+  --shadow-amber-glow: var(--shadow-amber-glow-value);
+  --shadow-amber-glow-lg: var(--shadow-amber-glow-lg-value);
   --font-sans:
     var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Helvetica Neue", Arial, sans-serif;
@@ -91,7 +327,7 @@ body {
 }
 
 ::selection {
-  background: rgba(99, 179, 255, 0.35);
+  background: var(--selection-bg);
   color: var(--text-primary);
 }
 
@@ -103,31 +339,32 @@ a {
 .app-shell {
   position: relative;
   background:
-    radial-gradient(
-      circle at top left,
-      rgba(99, 179, 255, 0.16),
-      transparent 32%
-    ),
+    radial-gradient(circle at top left, var(--shell-glow-blue), transparent 32%),
     radial-gradient(
       circle at top right,
-      rgba(240, 138, 36, 0.12),
+      var(--shell-glow-amber),
       transparent 22%
     ),
-    linear-gradient(180deg, #04070d 0%, #060b12 30%, #060b12 100%);
+    linear-gradient(
+      180deg,
+      var(--shell-base-top) 0%,
+      var(--shell-base-bottom) 30%,
+      var(--shell-base-bottom) 100%
+    );
 }
 
 .app-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-position: center;
   background-size: 48px 48px;
 }
 
 .hero-mesh {
   background:
-    linear-gradient(135deg, rgba(99, 179, 255, 0.06), transparent 40%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 50%);
+    linear-gradient(135deg, var(--mesh-a), transparent 40%),
+    linear-gradient(180deg, var(--mesh-b), transparent 50%);
 }
 
 .container-shell {
@@ -148,11 +385,8 @@ a {
 }
 
 .tech-card:hover {
-  border-color: rgba(133, 203, 255, 0.46);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 24px 60px rgba(5, 10, 18, 0.5),
-    0 0 0 1px rgba(88, 163, 255, 0.08);
+  border-color: var(--tech-hover-border);
+  box-shadow: var(--tech-hover-shadow);
   transform: translateY(-4px);
 }
 
@@ -163,8 +397,8 @@ a {
 
 .screenshot-shell::before {
   background:
-    radial-gradient(circle at top, rgba(99, 179, 255, 0.18), transparent 45%),
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    radial-gradient(circle at top, var(--shot-glow), transparent 45%),
+    linear-gradient(90deg, transparent, var(--shot-sheen), transparent);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -172,14 +406,20 @@ a {
 }
 
 .terminal-block {
-  background:
-    linear-gradient(180deg, rgba(7, 12, 22, 0.98), rgba(6, 9, 17, 0.98)),
-    rgba(6, 9, 17, 0.98);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  background: var(--terminal-bg);
+  box-shadow: var(--terminal-inset);
 }
 
 .floating-orb {
   pointer-events: none;
+}
+
+.orb-blue {
+  background: var(--orb-blue);
+}
+
+.orb-amber {
+  background: var(--orb-amber);
 }
 
 .text-balance {
@@ -197,17 +437,17 @@ a {
   top: 0;
   width: 100%;
   color: var(--text-primary);
-  background: rgba(36, 48, 58, 0.5);
+  background: var(--glitch-bg);
   overflow: hidden;
   clip: rect(var(--gt, 0px), 9999px, var(--gb, 0px), 0);
   text-shadow:
-    -3px 0 rgba(255, 50, 50, 0.8),
-    3px 0 rgba(0, 180, 255, 0.5);
+    -3px 0 var(--glitch-red),
+    3px 0 var(--glitch-blue);
   pointer-events: none;
 }
 
-/* Fumadocs (/docs) picks up the site palette; the site is always dark. */
-.dark {
+/* Fumadocs (/docs) picks up the site palette in both themes. */
+:root {
   --color-fd-background: var(--bg-primary);
   --color-fd-card: var(--bg-secondary);
   --color-fd-popover: var(--bg-secondary);
@@ -220,6 +460,11 @@ a {
   --color-fd-ring: var(--accent);
 }
 
+/* The selected docs tab is fd-primary on fd-secondary: bg-tertiary would leave it at 4.45:1. */
+:root.light {
+  --color-fd-secondary: var(--bg-secondary);
+}
+
 /* Hero scroll effect: native scroll-driven animations, static where unsupported. */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -230,23 +475,21 @@ a {
 /* The cue needs scroll-driven animation to fade out, so it is hidden without it. */
 .hero-scroll-cue {
   display: none;
-  background: rgb(15 26 44 / 0.85);
+  background: var(--cue-bg);
   backdrop-filter: blur(8px);
-  border: 1px solid #243a59;
-  box-shadow:
-    0 8px 24px rgb(0 0 0 / 0.45),
-    0 0 18px rgb(99 179 255 / 0.25);
-  color: #a3c9ff;
+  border: 1px solid var(--cue-border);
+  box-shadow: var(--cue-shadow), var(--cue-glow-rest);
+  color: var(--cue-fg);
   cursor: pointer;
   transition: border-color 0.2s;
 }
 
 .hero-scroll-cue:hover {
-  border-color: #63b3ff;
+  border-color: var(--cue-focus);
 }
 
 .hero-scroll-cue:focus-visible {
-  outline: 2px solid #63b3ff;
+  outline: 2px solid var(--cue-focus);
   outline-offset: 3px;
 }
 
@@ -254,15 +497,11 @@ a {
   0%,
   100% {
     transform: translateY(0);
-    box-shadow:
-      0 8px 24px rgb(0 0 0 / 0.45),
-      0 0 10px rgb(99 179 255 / 0.15);
+    box-shadow: var(--cue-shadow), var(--cue-glow-a);
   }
   50% {
     transform: translateY(8px);
-    box-shadow:
-      0 8px 24px rgb(0 0 0 / 0.45),
-      0 0 18px rgb(99 179 255 / 0.35);
+    box-shadow: var(--cue-shadow), var(--cue-glow-b);
   }
 }
 

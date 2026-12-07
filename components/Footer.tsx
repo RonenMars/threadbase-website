@@ -9,7 +9,7 @@ export function Footer(): React.JSX.Element {
   const footer = getFooterContent(useTranslations("footer"));
 
   return (
-    <footer className="border-t border-white/6 bg-bg-secondary px-6 py-12 sm:px-8 lg:px-10">
+    <footer className="border-t border-border-hairline bg-bg-secondary px-6 py-12 sm:px-8 lg:px-10">
       <div className="container-shell space-y-8">
         <div className="flex flex-col gap-3 text-start sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3 text-secondary">

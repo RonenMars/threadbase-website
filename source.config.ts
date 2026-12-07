@@ -37,9 +37,9 @@ export const blog = defineCollections({
 
 export default defineConfig({
   mdxOptions: {
-    // The site is always dark, but Fumadocs emits both theme slots.
+    // Fumadocs emits both theme slots; the `dark` class on <html> picks one.
     rehypeCodeOptions: {
-      themes: { light: threadbaseCodeTheme, dark: threadbaseCodeTheme },
+      themes: { light: "github-light-default", dark: threadbaseCodeTheme },
     },
   },
 });

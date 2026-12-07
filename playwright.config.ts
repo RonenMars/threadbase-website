@@ -29,6 +29,9 @@ export default defineConfig({
   },
   use: {
     baseURL: BASE_URL,
+    // The site follows the OS theme when nothing is saved, and Playwright
+    // defaults to light, so the dark baselines pin the scheme explicitly.
+    colorScheme: "dark",
     trace: "on-first-retry",
   },
   webServer: {

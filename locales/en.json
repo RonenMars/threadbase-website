@@ -44,6 +44,12 @@
       "ar": "Arabic"
     }
   },
+  "themeSwitcher": {
+    "ariaLabel": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "nav": {
     "openMenu": "Open menu",
     "closeMenu": "Close menu",

@@ -26,7 +26,7 @@ export function HonestCons({
       initial={false}
       variants={fadeUp}
     >
-      <div className="container-shell border-y border-white/8 py-10">
+      <div className="container-shell border-y border-border-divider py-10">
         <h2 className="text-2xl font-semibold tracking-[-0.04em] text-primary sm:text-3xl">
           {section.heading}
         </h2>
@@ -43,7 +43,7 @@ export function HonestCons({
           {items.map((item) => {
             return (
               <motion.li
-                className="border-t border-white/8 pt-4"
+                className="border-t border-border-divider pt-4"
                 key={item.title}
                 variants={staggerItem}
               >

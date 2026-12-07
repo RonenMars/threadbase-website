@@ -105,11 +105,11 @@ function DataTable({
   rows: string[][];
 }): React.JSX.Element {
   return (
-    <div className="mt-6 rounded-2xl border border-white/6 bg-white/2">
+    <div className="mt-6 rounded-2xl border border-border-hairline bg-tint/2">
       <table className="block w-full border-collapse text-start text-sm md:table">
         <caption className="sr-only">{caption}</caption>
         <thead className="sr-only md:not-sr-only md:table-header-group">
-          <tr className="border-b border-white/6">
+          <tr className="border-b border-border-hairline">
             {headers.map((header) => (
               <th
                 className="section-kicker px-5 py-4 text-xs font-semibold uppercase text-muted"
@@ -124,7 +124,7 @@ function DataTable({
         <tbody className="block md:table-row-group">
           {rows.map((row, rowIndex) => (
             <tr
-              className="block border-b border-white/6 last:border-b-0 md:table-row"
+              className="block border-b border-border-hairline last:border-b-0 md:table-row"
               key={row[0]}
             >
               {row.map((cell, cellIndex) => (
@@ -243,7 +243,7 @@ export default async function PrivacyPolicyPage({
       <SectionHeading>{t("controlHeading")}</SectionHeading>
       <PolicyList items={yourControl} />
 
-      <footer className="mt-16 border-t border-white/6 pt-6 text-sm leading-7 text-muted">
+      <footer className="mt-16 border-t border-border-hairline pt-6 text-sm leading-7 text-muted">
         <p>
           {t("effectiveDateLabel")} {privacyMeta.effectiveDate}
         </p>
