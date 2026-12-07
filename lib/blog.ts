@@ -23,6 +23,7 @@ export interface BlogPost {
   tags: string[];
   seriesPart?: number;
   heroImage?: string;
+  heroImageWidths?: number[];
   heroImageAlt?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -51,6 +52,25 @@ export function seriesParts<T extends BlogPost>(posts: readonly T[]): T[] {
 
 export function postPath(slug: string): string {
   return `/blog/${slug}`;
+}
+
+/** The hero file is 1600 wide; `heroImageWidths` lists siblings named `<stem>-<width><ext>`. */
+export const HERO_WIDTH = 1600;
+export const HERO_HEIGHT = 900;
+
+/** `srcset` for the post's hero, or undefined when it has only the single file. */
+export function heroSrcSet(post: BlogPost): string | undefined {
+  const { heroImage, heroImageWidths } = post;
+  if (!heroImage || !heroImageWidths?.length) return undefined;
+  const dot = heroImage.lastIndexOf(".");
+  const file = (width: number) =>
+    width === HERO_WIDTH
+      ? heroImage
+      : `${heroImage.slice(0, dot)}-${width}${heroImage.slice(dot)}`;
+  return [...new Set([...heroImageWidths, HERO_WIDTH])]
+    .sort((a, b) => a - b)
+    .map((width) => `${file(width)} ${width}w`)
+    .join(", ");
 }
 
 export function partLabel(part: number): string {

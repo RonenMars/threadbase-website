@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InlineTOC } from "fumadocs-ui/components/inline-toc";
@@ -7,6 +6,9 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import { PageShell } from "@/components/PageShell";
 import {
   formatDate,
+  HERO_HEIGHT,
+  HERO_WIDTH,
+  heroSrcSet,
   partLabel,
   postJsonLd,
   postMetadata,
@@ -88,16 +90,21 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: postJsonLd(post) }}
       />
       {post.heroImage ? (
-        // `unoptimized` serves the approved file byte for byte instead of a
-        // re-encoded copy. ponytail: 16:9 size fixed to the campaign export.
-        <Image
+        // A plain <img> serves the approved files byte for byte: next/image
+        // either re-encodes them or, unoptimized, drops srcset. The slot is
+        // the article width, `.container-shell` max 78rem (1248px) inside
+        // main's padding. ponytail: 16:9 size fixed to the campaign export.
+        // biome-ignore lint/performance/noImgElement: next/image cannot serve these files with srcset
+        <img // eslint-disable-line @next/next/no-img-element
           alt={post.heroImageAlt ?? ""}
           className="mt-10 h-auto w-full rounded-2xl"
-          height={900}
-          priority
+          decoding="async"
+          fetchPriority="high"
+          height={HERO_HEIGHT}
+          sizes="(min-width: 1328px) 1248px, calc(100vw - 48px)"
           src={post.heroImage}
-          unoptimized
-          width={1600}
+          srcSet={heroSrcSet(post)}
+          width={HERO_WIDTH}
         />
       ) : null}
 

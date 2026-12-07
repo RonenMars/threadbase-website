@@ -25,6 +25,7 @@ export const blog = defineCollections({
     tags: z.array(z.string()).default([]),
     seriesPart: z.number().int().positive().optional(),
     heroImage: z.string().optional(),
+    heroImageWidths: z.array(z.number().int().positive()).optional(),
     heroImageAlt: z.string().optional(),
     ogImage: z.string().optional(),
     ogImageAlt: z.string().optional(),
