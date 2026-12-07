@@ -54,6 +54,7 @@
   --code-comment: oklch(84.5% 0.143 164.978 / 0.8);
   --border-hairline: rgb(255 255 255 / 0.06);
   --border-divider: rgb(255 255 255 / 0.08);
+  --border-hover: rgb(255 255 255 / 0.12);
   --tint: #fff;
   --surface-inset: rgb(0 0 0 / 0.25);
   --surface-field: rgb(0 0 0 / 0.3);
@@ -179,6 +180,7 @@
   --code-comment: #1a7f37; /* Figma running/success */
   --border-hairline: #d8dee4; /* derived: between border and tertiary */
   --border-divider: #d0d7de;
+  --border-hover: #afb8c1; /* derived: same as border-strong */
   --tint: #1f2328;
   --surface-inset: #f6f8fa;
   --surface-field: #ffffff;
@@ -288,6 +290,7 @@
   --color-code-comment: var(--code-comment);
   --color-border-hairline: var(--border-hairline);
   --color-border-divider: var(--border-divider);
+  --color-border-hover: var(--border-hover);
   --color-tint: var(--tint);
   --color-inset: var(--surface-inset);
   --color-field: var(--surface-field);

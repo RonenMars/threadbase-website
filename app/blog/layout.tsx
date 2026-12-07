@@ -2,6 +2,7 @@
 
 import { NextIntlClientProvider } from "next-intl";
 import { NavMenu } from "@/components/NavMenu";
+import { ThemeScript } from "@/components/ThemeScript";
 import translations from "@/locales/en.json";
 import { fontVariables } from "@/lib/fonts";
 
@@ -18,7 +19,15 @@ export default function BlogLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): React.JSX.Element {
   return (
-    <html className={`dark font-sans ${fontVariables}`} dir="ltr" lang="en">
+    <html
+      className={`font-sans ${fontVariables}`}
+      dir="ltr"
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="bg-bg-primary font-sans text-primary antialiased">
         <NextIntlClientProvider
           locale="en"
