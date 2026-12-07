@@ -214,6 +214,11 @@
     "socialProof": {
       "line": "קוד פתוח, רישיון MIT, נבנה על ידי מפתח שמריץ אותו כל יום."
     },
+    "recentPosts": {
+      "kicker": "בלוג",
+      "heading": "Threadbase Engineering",
+      "allArticles": "כל המאמרים"
+    },
     "faq": {
       "heading": "שאלות נפוצות",
       "intro": "עוד שאלות? פנו אל",
