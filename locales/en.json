@@ -214,6 +214,11 @@
     "socialProof": {
       "line": "Open source, MIT, built by a developer who runs it every day."
     },
+    "recentPosts": {
+      "kicker": "Blog",
+      "heading": "Threadbase Engineering",
+      "allArticles": "All articles"
+    },
     "faq": {
       "heading": "Frequently asked questions",
       "intro": "Anything else, reach out at",

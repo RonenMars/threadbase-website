@@ -214,6 +214,11 @@
     "socialProof": {
       "line": "مفتوح المصدر، برخصة MIT، بناه مطوّر يستخدمه كل يوم."
     },
+    "recentPosts": {
+      "kicker": "المدونة",
+      "heading": "Threadbase Engineering",
+      "allArticles": "كل المقالات"
+    },
     "faq": {
       "heading": "الأسئلة الشائعة",
       "intro": "أي سؤال آخر، تواصلوا مع",
