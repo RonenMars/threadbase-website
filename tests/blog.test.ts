@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   type BlogPost,
+  heroSrcSet,
   partLabel,
   postJsonLd,
   postMetadata,
@@ -131,6 +132,27 @@ describe("rssXml", () => {
       'href="https://threadbase.sh/blog/rss.xml" rel="self"',
     );
     expect(empty).not.toContain("<item>");
+  });
+});
+
+describe("heroSrcSet", () => {
+  it("lists each width as a sibling file, with the 1600 hero itself, narrowest first", () => {
+    expect(
+      heroSrcSet(
+        post({
+          heroImage: "/blog/x/hero.webp",
+          heroImageWidths: [3200, 640, 1280],
+        }),
+      ),
+    ).toBe(
+      "/blog/x/hero-640.webp 640w, /blog/x/hero-1280.webp 1280w, /blog/x/hero.webp 1600w, /blog/x/hero-3200.webp 3200w",
+    );
+  });
+
+  it("is undefined without widths, so the page serves the single hero", () => {
+    expect(
+      heroSrcSet(post({ heroImage: "/blog/x/hero.webp" })),
+    ).toBeUndefined();
   });
 });
 
