@@ -34,7 +34,7 @@ All in `locales/*.json` unless noted, with he/ar/ru counterparts that must chang
 | `home.security.scopeNote` | Describes the relay as an optional, off-by-default side service and what it can see. |
 | `home.faq.items[5].answer` | "Self-host the streamer on your own machines." Still true as written; revisit when the relay's pricing or limits are decided. |
 | `pages.support.privacyBeforeLink` | Thin client for streamers you host; connects straight to them by default; optional relay in beta, off in stable streamer releases. |
-| `pages.privacy` | Section 7 covers the relay; Fly.io is listed as a sub-processor; section 1, the traffic list and "What we do not collect" are scoped to "by default". |
+| `pages.privacy` | Section 7 covers the relay; Fly.io is listed as a sub-processor; section 1, the traffic list and "What we do not collect" are scoped to "by default". Section 9 covers website analytics (Google Analytics 4 after consent, Vercel Web Analytics and Speed Insights); Google is listed as a sub-processor and Vercel's entry covers analytics as well as hosting. Its retention entry (2 months event data, 14 months cookie and identifier data) and its Google signals entry (off) mirror the GA4 property settings; change them together with the property. |
 | `content/docs/index.mdx` | Callout describes the optional relay and what it sees. |
 | `.agents/product-marketing.md` | "self-hosted by default (optional relay)" in the proof points. |
 
@@ -44,7 +44,7 @@ Outside this repo, kept in step with this file (reported, not edited from here):
 
 ## What else the relay drags in
 
-- **The privacy policy has a new processor.** Fly.io hosts the relay, in Amsterdam (`primary_region = "ams"` in `threadbase-relay/fly.toml`). The policy's sub-processor list is Expo, Apple, Sentry, MailerLite and Fly.io.
+- **The privacy policy has a new processor.** Fly.io hosts the relay, in Amsterdam (`primary_region = "ams"` in `threadbase-relay/fly.toml`). The policy's sub-processor list is Expo, Apple, Sentry, MailerLite, Fly.io, Vercel and Google (Google Analytics, website only, consent-gated).
 - **Policy changes go through the repo's own tooling.** Editing `pages.privacy` turns `tests/privacy-meta.test.ts` red until `npm run bump-privacy-date` has run. See `docs/plans/2026-09-06-privacy-content-hash.md`.
 - **Sentry's IP setting is per-project.** The `threadbase` project has "Prevent Storing of IP Addresses" enabled. A relay reporting into a *new* Sentry project starts without it, so turn it on at project creation; it only affects events ingested afterwards.
 - **The web-version diagnostics sentence stays unwritten.** The Anonymous Diagnostics spec (§17) has a clause about Sentry not using a visitor's IP as a substitute identity on web. It is absent from the policy because there is no web version to describe.

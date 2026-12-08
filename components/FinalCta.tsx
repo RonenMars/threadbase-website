@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { fadeUp } from "@/components/motion";
 import type { FinalCtaContent } from "@/lib/content";
@@ -38,6 +39,9 @@ export function FinalCta({
             className="mt-8 min-w-50"
             nativeButton={false}
             render={<Link href="/betas" />}
+            onClick={() =>
+              track("cta_click", { cta: "primary", location: "final_cta" })
+            }
             size="lg"
             variant="primary"
           >

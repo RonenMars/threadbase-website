@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 import { Link } from "@/i18n/routing";
+import { track } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -41,6 +42,7 @@ export function NewsletterForm(): React.JSX.Element {
         body: JSON.stringify(values),
       });
       setStatus(response.ok ? "done" : "error");
+      if (response.ok) track("waitlist_signup", { location: "final_cta" });
     } catch {
       setStatus("error");
     }

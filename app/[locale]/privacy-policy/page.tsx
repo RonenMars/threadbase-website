@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
+import { localeAlternates } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import privacyMeta from "@/content/privacy-meta.json";
 
@@ -30,6 +31,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: localeAlternates(locale, "/privacy-policy"),
   };
 }
 
@@ -166,6 +168,7 @@ export default async function PrivacyPolicyPage({
   ) as PolicyDetail[];
   const relayDetails = t.raw("relayDetails") as PolicyDetail[];
   const webDetails = t.raw("webDetails") as PolicyDetail[];
+  const analyticsDetails = t.raw("analyticsDetails") as PolicyDetail[];
   const staysOnDevice = t.raw("staysOnDevice") as string[];
   const subProcessors = t.raw("subProcessors") as PolicyDetail[];
   const permissionsHeaders = t.raw("permissionsHeaders") as string[];
@@ -218,6 +221,10 @@ export default async function PrivacyPolicyPage({
       <SectionHeading>{t("webHeading")}</SectionHeading>
       <p className="mt-6 leading-8 text-secondary">{t("webIntro")}</p>
       <PolicyDetailList items={webDetails} />
+
+      <SectionHeading>{t("analyticsHeading")}</SectionHeading>
+      <p className="mt-6 leading-8 text-secondary">{t("analyticsIntro")}</p>
+      <PolicyDetailList items={analyticsDetails} />
 
       <SectionHeading>{t("staysHeading")}</SectionHeading>
       <PolicyList items={staysOnDevice} />

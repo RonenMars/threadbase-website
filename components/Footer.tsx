@@ -2,11 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getFooterContent } from "@/lib/translated-content";
 
 export function Footer(): React.JSX.Element {
   const footer = getFooterContent(useTranslations("footer"));
+  const cookieSettings = useTranslations("consent")("settings");
 
   return (
     <footer className="border-t border-border-hairline bg-bg-secondary px-6 py-12 sm:px-8 lg:px-10">
@@ -31,6 +33,10 @@ export function Footer(): React.JSX.Element {
                 {link.label}
               </Link>
             ))}
+            <CookieSettingsButton
+              className="transition-colors hover:text-primary"
+              label={cookieSettings}
+            />
           </nav>
         </div>
 

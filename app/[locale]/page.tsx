@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Faq } from "@/components/Faq";
 import { FeaturesGrid } from "@/components/FeaturesGrid";
 import { FinalCta } from "@/components/FinalCta";
@@ -10,8 +11,19 @@ import { RecentPosts } from "@/components/RecentPosts";
 import { QuickStart } from "@/components/QuickStart";
 import { SecuritySection } from "@/components/SecuritySection";
 import { SocialProofLine } from "@/components/SocialProofLine";
+import type { Locale } from "@/i18n/routing";
 import { visiblePosts } from "@/lib/blog";
+import { localeAlternates } from "@/lib/seo";
 import { blogPosts } from "@/lib/source";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: localeAlternates(locale, "") };
+}
 
 export default function Home(): React.JSX.Element {
   // Plain fields only: the MDX body in a post cannot cross to a Client Component.

@@ -1,5 +1,7 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import { Analytics } from "@/components/Analytics";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { ThemeScript } from "@/components/ThemeScript";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { fontVariables } from "@/lib/fonts";
@@ -41,6 +43,15 @@ export default function Layout({
                 type: "custom",
                 children: <ThemeToggle labels={en.themeSwitcher} />,
               },
+              {
+                type: "custom",
+                children: (
+                  <CookieSettingsButton
+                    className="text-sm text-secondary transition-colors hover:text-primary"
+                    label={en.consent.settings}
+                  />
+                ),
+              },
             ]}
             themeSwitch={{ enabled: false }}
             tree={source.getPageTree()}
@@ -48,6 +59,7 @@ export default function Layout({
             {children}
           </DocsLayout>
         </RootProvider>
+        <Analytics privacyHref="/privacy-policy" text={en.consent} />
       </body>
     </html>
   );
