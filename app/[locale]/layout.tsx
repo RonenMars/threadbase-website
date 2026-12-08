@@ -7,7 +7,12 @@ import {
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { getTextDirection, routing, type Locale } from "@/i18n/routing";
+import {
+  defaultLocale,
+  getTextDirection,
+  routing,
+  type Locale,
+} from "@/i18n/routing";
 import { Analytics } from "@/components/Analytics";
 import { NavMenu } from "@/components/NavMenu";
 import { ThemeScript } from "@/components/ThemeScript";
@@ -73,6 +78,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const translations = await getMessages();
+  const tc = await getTranslations({ locale, namespace: "consent" });
 
   return (
     <html
@@ -89,7 +95,19 @@ export default async function LocaleLayout({
           <NavMenu />
           {children}
         </NextIntlClientProvider>
-        <Analytics />
+        <Analytics
+          privacyHref={
+            locale === defaultLocale
+              ? "/privacy-policy"
+              : `/${locale}/privacy-policy`
+          }
+          text={{
+            message: tc("message"),
+            accept: tc("accept"),
+            decline: tc("decline"),
+            learnMore: tc("learnMore"),
+          }}
+        />
       </body>
     </html>
   );

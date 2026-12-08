@@ -1,9 +1,19 @@
 # Analytics
 
 Three tools run in production only: GA4 (`NEXT_PUBLIC_GA_ID`, default `G-15SJYCF7JM`), Vercel Web Analytics and Vercel Speed Insights.
+GA4 is consent-gated: the script loads only after the visitor presses Accept on the banner.
+Vercel Web Analytics and Speed Insights are cookieless, so they are not gated.
 `components/Analytics.tsx` mounts them in each root layout (`app/[locale]/layout.tsx`, `app/docs/layout.tsx`).
 `app/not-found.tsx` and `app/[locale]/global-error.tsx` do not load them.
-There is no Google Tag Manager and no consent banner.
+There is no Google Tag Manager.
+
+## Consent
+
+`components/ConsentBanner.tsx` shows an Accept and Decline banner until the visitor chooses.
+`lib/consent.ts` stores the choice in localStorage under `tb-analytics-consent` (`granted` or `denied`).
+Decline, or no choice, means GA4 never loads, and `track()` does nothing unless the value is `granted`.
+There is no control to change the choice later; clearing site data brings the banner back.
+The banner text lives under `consent` in `locales/*.json`; the docs layout passes the English text.
 
 ## Events
 

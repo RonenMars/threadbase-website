@@ -49,7 +49,7 @@ export default function Layout({
             {children}
           </DocsLayout>
         </RootProvider>
-        <Analytics />
+        <Analytics privacyHref="/privacy-policy" text={en.consent} />
       </body>
     </html>
   );

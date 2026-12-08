@@ -1,0 +1,45 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import en from "@/locales/en.json";
+
+afterEach(() => {
+  window.localStorage.clear();
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+async function renderAnalytics() {
+  vi.stubEnv("NODE_ENV", "production");
+  vi.resetModules();
+  vi.doMock("@next/third-parties/google", () => ({
+    GoogleAnalytics: () => <div data-testid="ga" />,
+  }));
+  vi.doMock("@vercel/analytics/next", () => ({ Analytics: () => null }));
+  vi.doMock("@vercel/speed-insights/next", () => ({
+    SpeedInsights: () => null,
+  }));
+  const { Analytics } = await import("@/components/Analytics");
+  return render(<Analytics text={en.consent} privacyHref="/privacy-policy" />);
+}
+
+describe("Analytics consent gate", () => {
+  it("shows the banner and no GA before a choice", async () => {
+    await renderAnalytics();
+    expect(screen.getByText(en.consent.accept)).toBeInTheDocument();
+    expect(screen.queryByTestId("ga")).toBeNull();
+  });
+
+  it("loads GA only after Accept", async () => {
+    await renderAnalytics();
+    fireEvent.click(screen.getByText(en.consent.accept));
+    expect(await screen.findByTestId("ga")).toBeInTheDocument();
+    expect(screen.queryByText(en.consent.accept)).toBeNull();
+  });
+
+  it("never loads GA after Decline", async () => {
+    await renderAnalytics();
+    fireEvent.click(screen.getByText(en.consent.decline));
+    expect(screen.queryByTestId("ga")).toBeNull();
+    expect(screen.queryByText(en.consent.accept)).toBeNull();
+  });
+});
