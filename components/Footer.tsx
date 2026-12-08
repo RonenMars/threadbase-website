@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { analyticsEnabled } from "@/lib/analytics";
-import { resetConsent } from "@/lib/consent";
+import { reopenConsentBanner } from "@/lib/consent";
 import { getFooterContent } from "@/lib/translated-content";
 
 export function Footer(): React.JSX.Element {
@@ -37,10 +37,7 @@ export function Footer(): React.JSX.Element {
             {analyticsEnabled ? (
               <button
                 className="transition-colors hover:text-primary"
-                onClick={() => {
-                  resetConsent();
-                  window.location.reload();
-                }}
+                onClick={reopenConsentBanner}
                 type="button"
               >
                 {cookieSettings}

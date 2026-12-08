@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import en from "@/locales/en.json";
 
 afterEach(() => {
@@ -41,5 +41,27 @@ describe("Analytics consent gate", () => {
     fireEvent.click(screen.getByText(en.consent.decline));
     expect(screen.queryByTestId("ga")).toBeNull();
     expect(screen.queryByText(en.consent.accept)).toBeNull();
+  });
+
+  it("reopens from Cookie settings and Decline disables the loaded GA script", async () => {
+    await renderAnalytics();
+    const { GA_ID } = await import("@/lib/analytics");
+    const { reopenConsentBanner } = await import("@/lib/consent");
+    const flag = `ga-disable-${GA_ID}`;
+    const flags = window as unknown as Record<string, boolean>;
+
+    fireEvent.click(screen.getByText(en.consent.accept));
+    expect(await screen.findByTestId("ga")).toBeInTheDocument();
+    expect(flags[flag]).toBe(false);
+    expect(screen.queryByText(en.consent.accept)).toBeNull();
+
+    act(() => reopenConsentBanner());
+    expect(screen.getByText(en.consent.decline)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText(en.consent.decline));
+    expect(flags[flag]).toBe(true);
+    expect(window.localStorage.getItem("tb-analytics-consent")).toBe("denied");
+    expect(screen.queryByTestId("ga")).toBeNull();
+    expect(screen.queryByText(en.consent.decline)).toBeNull();
   });
 });

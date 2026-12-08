@@ -2,6 +2,7 @@ export type Consent = "granted" | "denied";
 
 export const CONSENT_KEY = "tb-analytics-consent";
 const CHANGE_EVENT = "tb-consent-change";
+const REOPEN_EVENT = "tb-consent-reopen";
 
 /** The stored choice, or null if the visitor has not chosen (or storage is unavailable). */
 export function getConsent(): Consent | null {
@@ -22,28 +23,14 @@ export function setConsent(value: Consent): void {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-/**
- * Withdraw consent: forget the choice and delete the Google Analytics cookies.
- * GA keeps running in the current page once loaded, so callers reload afterwards.
- */
-export function resetConsent(): void {
-  try {
-    window.localStorage.removeItem(CONSENT_KEY);
-  } catch {
-    // Nothing stored if storage is blocked.
-  }
-  const parts = window.location.hostname.split(".");
-  // GA sets its cookies on the registrable domain, so try every suffix.
-  const domains = parts.map((_, i) => parts.slice(i).join("."));
-  for (const entry of document.cookie.split("; ")) {
-    const name = entry.split("=")[0];
-    if (!name.startsWith("_ga")) continue;
-    for (const domain of [undefined, ...domains]) {
-      const scope = domain ? `; domain=${domain}` : "";
-      document.cookie = `${name}=; path=/${scope}; max-age=0`;
-    }
-  }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+/** Ask the banner to open again, so the visitor can change a stored choice. */
+export function reopenConsentBanner(): void {
+  window.dispatchEvent(new Event(REOPEN_EVENT));
+}
+
+export function onReopenConsentBanner(onReopen: () => void): () => void {
+  window.addEventListener(REOPEN_EVENT, onReopen);
+  return () => window.removeEventListener(REOPEN_EVENT, onReopen);
 }
 
 export function subscribeConsent(onChange: () => void): () => void {
