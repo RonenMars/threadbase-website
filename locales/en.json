@@ -618,7 +618,7 @@
         },
         {
           "label": "Withdrawing your consent.",
-          "body": "Choose Cookie settings in the footer of any website page, including this one. The banner opens again, and choosing Decline stops Google Analytics from sending anything more from that moment, including from the page you are on. Your choice is remembered, so Google Analytics does not load on your next visit. Cookies it has already set are not deleted; you can remove them in your browser settings. The documentation pages have no such link, but they share the same stored choice, so declining on the website applies there too."
+          "body": "Choose Cookie settings in the footer of any website page, including this one. The banner opens again, and choosing Decline stops Google Analytics from sending anything more from that moment, including from the page you are on. Your choice is remembered, so Google Analytics does not load on your next visit. Cookies it has already set are not deleted; you can remove them in your browser settings. The documentation pages have the same link in their top navigation, and the website and the documentation share one stored choice, so a choice made on one applies to the other."
         },
         {
           "label": "How long Google keeps it.",
