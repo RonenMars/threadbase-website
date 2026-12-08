@@ -622,11 +622,11 @@
         },
         {
           "label": "How long Google keeps it.",
-          "body": "[GA_RETENTION: retention period to be completed.]"
+          "body": "Google Analytics keeps event-level data for 2 months. It keeps data tied to cookies and other identifiers for 14 months. Aggregated reports are not affected by these limits."
         },
         {
           "label": "Google signals and advertising features.",
-          "body": "[GA_SIGNALS: to be completed.]"
+          "body": "Google signals is turned off for our property, so Google does not join this data with signed-in Google users. If we ever turn it on, we will update this policy first."
         }
       ],
       "staysHeading": "What stays on your device",
