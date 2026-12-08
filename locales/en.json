@@ -50,6 +50,12 @@
     "dark": "Dark",
     "system": "System"
   },
+  "consent": {
+    "message": "We use Google Analytics to count visits to this website, but only if you accept. Vercel's cookieless analytics always runs.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "learnMore": "Privacy policy"
+  },
   "nav": {
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -177,7 +183,7 @@
       "cantSeeHeading": "What we can't see",
       "cantSee": [
         "Your prompts, transcripts, approvals, and files are never readable by Threadbase. They don't touch a Threadbase server unless you turn on the optional relay, and even then they pass through it only as encrypted bytes.",
-        "No analytics.",
+        "No analytics in the app. On this website, Google Analytics runs only if you accept its banner, and Vercel Analytics counts visits without cookies.",
         "Anonymous diagnostics — crash reports and basic stability data — are off by default and only ever sent because you switched them on.",
         "Feedback you write in Settings goes out when you tap send, and nothing else does.",
         "Keys live in the Keychain and Keystore."
@@ -603,7 +609,7 @@
       ],
       "uninstallBody": "Uninstalling the app removes the Threadbase data stored in the app's own container. Some credentials held by the operating system's secure credential storage — such as the iOS Keychain — can survive an uninstall and be restored if you reinstall; to delete a server's credentials, remove that server inside the app first. Crash reports or feedback you submitted before uninstalling are not stored on your device and are governed by the retention terms above.",
       "notCollectHeading": "What we do not collect",
-      "notCollectBody": "Threadbase does not use advertising, tracking, fingerprinting, or behavioral telemetry. It does not include a product-analytics SDK. It does not automatically capture your screen, console output, or network request contents. With Anonymous diagnostics enabled, only fixed API route templates and response byte counts are collected as described in section 3. The only data that leaves your device is the core streamer traffic you direct (which, if you turn on the optional relay, passes through it end-to-end encrypted, as described in section 7), the optional push-notification token, and only with your action or opt-in consent, the crash reports, feedback, screenshots, diagnostics, and newsletter subscription described above. Separately, when Live Activities are enabled, the streamer sends the prompt-derived title and terminal excerpt described in section 2 to Apple's push service; that data travels from your streamer, not from your device.",
+      "notCollectBody": "Threadbase does not use advertising, tracking, fingerprinting, or behavioral telemetry. It does not include a product-analytics SDK. It does not automatically capture your screen, console output, or network request contents. With Anonymous diagnostics enabled, only fixed API route templates and response byte counts are collected as described in section 3. The only data that leaves your device is the core streamer traffic you direct (which, if you turn on the optional relay, passes through it end-to-end encrypted, as described in section 7), the optional push-notification token, and only with your action or opt-in consent, the crash reports, feedback, screenshots, diagnostics, and newsletter subscription described above. Separately, when Live Activities are enabled, the streamer sends the prompt-derived title and terminal excerpt described in section 2 to Apple's push service; that data travels from your streamer, not from your device. This section describes the apps. The threadbase.sh website is different: it measures visits with Google Analytics only if you accept its banner (the choice is kept in your browser's local storage), and with Vercel Web Analytics and Speed Insights, which set no cookies. See the service providers below.",
       "localLogsHeading": "Local streamer operational logs",
       "localLogsBody": "Your streamer writes operational logs locally on the computer where you run it. These can include timestamps and technical measurements such as event-loop delay and the number of open file descriptors. These measurements do not include prompts, terminal output, file paths, or credentials. Threadbase does not automatically send these local logs to Threadbase or Sentry. The app’s Anonymous diagnostics setting controls reporting to Sentry, not local streamer logging. You control access to and deletion of these files. If you choose to share a local log file, review it first: other operational entries can contain sensitive details.",
       "subProcessorsHeading": "Service providers we use",
@@ -631,7 +637,11 @@
         },
         {
           "label": "Vercel.",
-          "body": "Hosts the web app's files, as described in section 8. Vercel receives the IP address and request details of anyone who opens the web app, and may keep them in its own logs. It does not receive session content."
+          "body": "Hosts the web app's files, as described in section 8. Vercel receives the IP address and request details of anyone who opens the web app, and may keep them in its own logs. It does not receive session content. It also provides Vercel Web Analytics and Speed Insights on threadbase.sh, which count page views and page-speed measurements without cookies."
+        },
+        {
+          "label": "Google Analytics.",
+          "body": "Measures visits to the threadbase.sh website, and only after you accept its banner. Google receives the pages you view and details such as your browser, device and approximate location, and sets cookies in your browser. If you decline or never choose, the Google script is not loaded. The mobile app does not use it."
         }
       ],
       "permissionsHeading": "Permissions the app uses",
