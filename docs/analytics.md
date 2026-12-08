@@ -16,7 +16,7 @@ A Cookie settings button in `components/Footer.tsx` reopens the banner, so the v
 Any choice other than `granted` sets `window['ga-disable-<GA_ID>'] = true` (in `components/Analytics.tsx`), which stops an already-loaded GA script from sending hits on the current page.
 The choice stays in localStorage, so a declined visitor does not load GA on the next visit.
 Existing `_ga` cookies are not deleted; the privacy policy says so.
-The docs layout has no footer, so it has no such button, but it shares the same localStorage choice.
+The docs layout has no footer, so the same `CookieSettingsButton` sits in its nav links (`app/docs/layout.tsx`), and both layouts share the same localStorage choice.
 The banner text lives under `consent` in `locales/*.json`; the docs layout passes the English text.
 
 ## Events

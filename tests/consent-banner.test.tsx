@@ -64,4 +64,26 @@ describe("Analytics consent gate", () => {
     expect(screen.queryByTestId("ga")).toBeNull();
     expect(screen.queryByText(en.consent.decline)).toBeNull();
   });
+
+  it("CookieSettingsButton reopens the banner, and renders nothing outside production", async () => {
+    await renderAnalytics();
+    const { CookieSettingsButton } = await import(
+      "@/components/CookieSettingsButton"
+    );
+    fireEvent.click(screen.getByText(en.consent.decline));
+    expect(screen.queryByText(en.consent.decline)).toBeNull();
+    render(<CookieSettingsButton label="Cookie settings" />);
+    fireEvent.click(screen.getByText("Cookie settings"));
+    expect(screen.getByText(en.consent.decline)).toBeInTheDocument();
+  });
+
+  it("CookieSettingsButton is hidden when analytics is disabled", async () => {
+    vi.stubEnv("NODE_ENV", "test");
+    vi.resetModules();
+    const { CookieSettingsButton } = await import(
+      "@/components/CookieSettingsButton"
+    );
+    render(<CookieSettingsButton label="Cookie settings" />);
+    expect(screen.queryByText("Cookie settings")).toBeNull();
+  });
 });

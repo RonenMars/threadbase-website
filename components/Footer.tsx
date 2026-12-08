@@ -2,9 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { analyticsEnabled } from "@/lib/analytics";
-import { reopenConsentBanner } from "@/lib/consent";
 import { getFooterContent } from "@/lib/translated-content";
 
 export function Footer(): React.JSX.Element {
@@ -34,15 +33,10 @@ export function Footer(): React.JSX.Element {
                 {link.label}
               </Link>
             ))}
-            {analyticsEnabled ? (
-              <button
-                className="transition-colors hover:text-primary"
-                onClick={reopenConsentBanner}
-                type="button"
-              >
-                {cookieSettings}
-              </button>
-            ) : null}
+            <CookieSettingsButton
+              className="transition-colors hover:text-primary"
+              label={cookieSettings}
+            />
           </nav>
         </div>
 
