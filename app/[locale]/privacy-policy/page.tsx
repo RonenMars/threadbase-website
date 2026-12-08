@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
+import { localeAlternates } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import privacyMeta from "@/content/privacy-meta.json";
 
@@ -30,6 +31,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: localeAlternates(locale, "/privacy-policy"),
   };
 }
 

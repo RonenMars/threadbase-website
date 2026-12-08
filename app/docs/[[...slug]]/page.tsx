@@ -9,6 +9,7 @@ import {
   DocsTitle,
 } from "fumadocs-ui/layouts/docs/page";
 import { source } from "@/lib/source";
+import { SITE_URL } from "@/lib/seo";
 
 type DocsPageProps = Readonly<{
   params: Promise<{ slug?: string[] }>;
@@ -54,5 +55,6 @@ export async function generateMetadata({
   return {
     title: `${page.data.title} — Threadbase Docs`,
     description: page.data.description,
+    alternates: { canonical: `${SITE_URL}${page.url}` },
   };
 }

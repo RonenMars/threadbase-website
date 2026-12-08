@@ -5,6 +5,7 @@ import { BulletList } from "@/components/BulletList";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SUPPORT_EMAIL } from "@/lib/content";
+import { localeAlternates } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ locale: Locale }>;
@@ -22,6 +23,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: localeAlternates(locale, "/support"),
   };
 }
 
