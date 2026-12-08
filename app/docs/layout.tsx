@@ -1,5 +1,6 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import { Analytics } from "@/components/Analytics";
 import { ThemeScript } from "@/components/ThemeScript";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { fontVariables } from "@/lib/fonts";
@@ -48,6 +49,7 @@ export default function Layout({
             {children}
           </DocsLayout>
         </RootProvider>
+        <Analytics />
       </body>
     </html>
   );

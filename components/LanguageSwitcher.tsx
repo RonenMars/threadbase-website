@@ -4,9 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, locales, type Locale } from "@/i18n/routing";
 import { usePathname } from "@/i18n/routing";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-function rememberLocale(locale: Locale): void {
+function rememberLocale(locale: Locale, from: Locale): void {
+  track("language_switch", { from, to: locale });
   document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax`;
 }
 
@@ -43,7 +45,7 @@ export function LanguageSwitcher({
           locale={targetLocale}
           aria-current={targetLocale === locale ? "true" : undefined}
           aria-label={t(`localeLabels.${targetLocale}`)}
-          onClick={() => rememberLocale(targetLocale)}
+          onClick={() => rememberLocale(targetLocale, locale)}
           className={cn(
             "inline-flex h-7 min-w-9 items-center justify-center rounded-full border border-border bg-bg-primary/50 px-2 text-[11px] font-semibold uppercase text-muted transition-colors hover:border-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
             targetLocale === locale &&
@@ -125,7 +127,7 @@ function CompactLanguageSwitcher({
               aria-current={targetLocale === locale ? "true" : undefined}
               aria-label={getLocaleLabel(targetLocale)}
               onClick={() => {
-                rememberLocale(targetLocale);
+                rememberLocale(targetLocale, locale);
                 setOpen(false);
               }}
               className={cn(

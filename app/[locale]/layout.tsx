@@ -8,6 +8,7 @@ import {
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getTextDirection, routing, type Locale } from "@/i18n/routing";
+import { Analytics } from "@/components/Analytics";
 import { NavMenu } from "@/components/NavMenu";
 import { ThemeScript } from "@/components/ThemeScript";
 import { fontVariables } from "@/lib/fonts";
@@ -88,6 +89,7 @@ export default async function LocaleLayout({
           <NavMenu />
           {children}
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

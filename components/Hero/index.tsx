@@ -8,6 +8,7 @@ import { Link } from "@/i18n/routing";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { HeroContent } from "@/lib/content";
+import { track } from "@/lib/analytics";
 import { getHeroContent } from "@/lib/translated-content";
 import { GlitchTitle } from "./GlitchTitle";
 
@@ -261,6 +262,9 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
         >
           <Button
             render={<Link href={primaryCtaHref} />}
+            onClick={() =>
+              track("cta_click", { cta: "primary", location: "hero" })
+            }
             nativeButton={false}
             className="min-w-50"
             size="lg"
