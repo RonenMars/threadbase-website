@@ -50,7 +50,7 @@ export default async function SupportPage({
         </>
       }
     >
-      <div className="mt-8 rounded-2xl border border-white/6 bg-white/2 p-6">
+      <div className="mt-8 rounded-2xl border border-border-hairline bg-tint/2 p-6">
         <h2 className="text-xl font-semibold tracking-[-0.03em] text-primary">
           {t("contactHeading")}
         </h2>
@@ -91,7 +91,7 @@ export default async function SupportPage({
         {t("privacyAfterLink")}
       </p>
 
-      <footer className="mt-16 border-t border-white/6 pt-6 text-sm leading-7 text-muted">
+      <footer className="mt-16 border-t border-border-hairline pt-6 text-sm leading-7 text-muted">
         <p>
           {t("supportEmailLabel")}{" "}
           <a

@@ -47,7 +47,7 @@ export function NewsletterForm(): React.JSX.Element {
   }
 
   return (
-    <div className="rounded-2xl border border-[rgba(240,138,36,0.18)] bg-[linear-gradient(135deg,rgba(240,138,36,0.06),rgba(99,179,255,0.03))] p-7 text-start sm:p-8">
+    <div className="rounded-2xl border border-(--newsletter-border) bg-(image:--newsletter-surface) p-7 text-start sm:p-8">
       <h3 className="text-xl font-semibold tracking-[-0.03em] text-primary">
         {t("heading")}
       </h3>
@@ -70,7 +70,7 @@ export function NewsletterForm(): React.JSX.Element {
           <input
             type="text"
             placeholder={t("namePlaceholder")}
-            className="w-full rounded-xl border border-border bg-black/30 px-4 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent/50 focus:outline-none"
+            className="w-full rounded-xl border border-border bg-field px-4 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent/50 focus:outline-none"
             {...register("name")}
           />
           <div className="flex flex-col gap-1.5">
@@ -83,14 +83,14 @@ export function NewsletterForm(): React.JSX.Element {
                 errors.email ? "newsletter-email-error" : undefined
               }
               aria-invalid={Boolean(errors.email)}
-              className="w-full rounded-xl border border-border bg-black/30 px-4 py-2.5 text-start text-sm text-primary placeholder:text-muted focus:border-accent/50 focus:outline-none aria-invalid:border-red-400"
+              className="w-full rounded-xl border border-border bg-field px-4 py-2.5 text-start text-sm text-primary placeholder:text-muted focus:border-accent/50 focus:outline-none aria-invalid:border-danger"
               {...register("email")}
             />
             {errors.email && (
               <p
                 id="newsletter-email-error"
                 role="alert"
-                className="text-start text-xs text-red-400"
+                className="text-start text-xs text-danger"
               >
                 {errors.email.message}
               </p>
@@ -122,7 +122,7 @@ export function NewsletterForm(): React.JSX.Element {
               <p
                 id="newsletter-consent-error"
                 role="alert"
-                className="text-start text-xs text-red-400"
+                className="text-start text-xs text-danger"
               >
                 {errors.consent.message}
               </p>
@@ -131,14 +131,14 @@ export function NewsletterForm(): React.JSX.Element {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full rounded-xl bg-accent-secondary px-5 py-2.5 text-sm font-semibold text-[#070b11] transition-colors hover:bg-[#ffab52] disabled:opacity-60"
+            className="w-full rounded-xl bg-accent-secondary px-5 py-2.5 text-sm font-semibold text-on-accent-secondary transition-colors hover:bg-accent-secondary-solid-hover disabled:opacity-60"
           >
             {status === "sending" ? t("sending") : t("button")}
           </button>
         </form>
       )}
       {status === "error" && (
-        <p className="mt-3 text-sm text-red-400">{t("error")}</p>
+        <p className="mt-3 text-sm text-danger">{t("error")}</p>
       )}
     </div>
   );

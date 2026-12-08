@@ -43,11 +43,11 @@ export function FloatingDock(): React.JSX.Element {
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
             onBlur={() => setHovered(false)}
-            className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-border bg-bg-secondary/95 text-secondary shadow-lg backdrop-blur transition-[transform,border-color,color,box-shadow] duration-300 ease-out hover:border-accent-secondary hover:text-primary hover:shadow-[0_8px_24px_-8px_rgba(240,138,36,0.55)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-border bg-bg-secondary/95 text-secondary shadow-lg backdrop-blur transition-[transform,border-color,color,box-shadow] duration-300 ease-out hover:border-accent-secondary hover:text-primary hover:shadow-amber-glow motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(240,138,36,0.35),rgba(240,138,36,0)_70%)] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 rounded-full bg-(image:--dock-glow) opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
             />
             <AnimatePresence mode="wait" initial={false}>
               {hovered ? (

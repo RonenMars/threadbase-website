@@ -20,3 +20,7 @@ class IntersectionObserverMock implements IntersectionObserver {
 if (!globalThis.IntersectionObserver) {
   globalThis.IntersectionObserver = IntersectionObserverMock;
 }
+
+// jsdom has no media playback: its play() and pause() only log "not implemented".
+HTMLMediaElement.prototype.play = () => Promise.resolve();
+HTMLMediaElement.prototype.pause = () => {};

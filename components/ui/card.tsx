@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-2xl border border-border bg-[linear-gradient(180deg,rgba(16,27,45,0.96),rgba(9,15,27,0.92))] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_18px_50px_rgba(4,8,16,0.38)] backdrop-blur",
+      "rounded-2xl border border-border bg-(image:--card-surface) shadow-card backdrop-blur",
       className,
     )}
     {...props}

@@ -33,7 +33,7 @@ export function FocusedLanding(): React.JSX.Element {
         aria-hidden="true"
       />
       <div
-        className="floating-orb motion-safe:motion-preset-float-sm absolute -inset-s-32 top-24 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(89,191,255,0.3),rgba(89,191,255,0))] blur-3xl"
+        className="floating-orb motion-safe:motion-preset-float-sm absolute -inset-s-32 top-24 -z-10 h-64 w-64 rounded-full orb-blue blur-3xl"
         aria-hidden="true"
       />
       <PageShell
@@ -134,7 +134,7 @@ export function FocusedLanding(): React.JSX.Element {
               </Button>
             </section>
             <figure className="mx-auto w-full max-w-65 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-70">
-              <div className="overflow-hidden rounded-4xl border border-border-strong bg-bg-primary p-1.5 shadow-[0_24px_80px_-32px_rgba(99,179,255,0.3)]">
+              <div className="overflow-hidden rounded-4xl border border-border-strong bg-bg-primary p-1.5 shadow-frame">
                 <Image
                   src="/screenshots/mobile-session-needs-input.webp"
                   alt={content.imageAlt}

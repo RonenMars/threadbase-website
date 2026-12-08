@@ -1,7 +1,10 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
-import { source } from "@/lib/source";
+import { ThemeScript } from "@/components/ThemeScript";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { fontVariables } from "@/lib/fonts";
+import { source } from "@/lib/source";
+import en from "@/locales/en.json";
 
 type DocsLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -11,18 +14,34 @@ type DocsLayoutProps = Readonly<{
  * Docs are English-only, so they live outside `app/[locale]` and bypass the
  * next-intl proxy (see `proxy.ts`). Like `app/not-found.tsx`, this route has
  * no locale layout above it and supplies its own <html>/<body>.
- * Theme switching is off because the site is always dark.
+ * Fumadocs' own theme provider and switch are off: the site's theme script and
+ * `ThemeToggle` drive the `light`/`dark` class on <html> instead, so the docs
+ * share the choice stored by the rest of the site.
  */
 export default function Layout({
   children,
 }: DocsLayoutProps): React.JSX.Element {
   return (
-    <html className={`dark font-sans ${fontVariables}`} dir="ltr" lang="en">
+    <html
+      className={`font-sans ${fontVariables}`}
+      dir="ltr"
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="flex min-h-screen flex-col bg-bg-primary font-sans text-primary antialiased">
         <RootProvider theme={{ enabled: false }}>
           <DocsLayout
             nav={{ title: "Threadbase Docs", url: "/docs" }}
-            links={[{ text: "threadbase.sh", url: "/" }]}
+            links={[
+              { text: "threadbase.sh", url: "/" },
+              {
+                type: "custom",
+                children: <ThemeToggle labels={en.themeSwitcher} />,
+              },
+            ]}
             themeSwitch={{ enabled: false }}
             tree={source.getPageTree()}
           >

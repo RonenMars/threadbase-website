@@ -116,7 +116,7 @@ export default async function BlogPostPage({
       </div>
 
       {post.cta ? (
-        <aside className="mt-12 rounded-2xl border border-white/6 bg-white/2 p-6">
+        <aside className="mt-12 rounded-2xl border border-border-hairline bg-tint/2 p-6">
           <p className="leading-7 text-secondary">{post.cta.text}</p>
           <a
             className="mt-4 inline-block font-medium text-accent transition-colors hover:text-accent-hover"
@@ -130,7 +130,7 @@ export default async function BlogPostPage({
       {parts.length > 0 ? (
         <nav
           aria-label={SERIES.name}
-          className="mt-12 flex flex-col gap-3 border-t border-white/6 pt-8 text-sm sm:flex-row sm:justify-between"
+          className="mt-12 flex flex-col gap-3 border-t border-border-hairline pt-8 text-sm sm:flex-row sm:justify-between"
         >
           {previous ? (
             <Link className="text-accent" href={postPath(previous.slug)}>

@@ -9,8 +9,8 @@ const badgeVariants = cva(
       variant: {
         primary: "border-accent/40 bg-accent/10 text-accent-strong",
         secondary:
-          "border-accent-secondary/40 bg-accent-secondary/10 text-accent-secondary",
-        neutral: "border-border-strong bg-white/3 text-secondary",
+          "border-accent-secondary/40 bg-accent-secondary/10 text-accent-secondary in-[.light]:text-accent-secondary-hover",
+        neutral: "border-border-strong bg-tint/3 text-secondary",
       },
     },
     defaultVariants: {

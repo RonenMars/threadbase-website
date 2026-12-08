@@ -29,6 +29,48 @@ A dark-themed, developer-focused product landing page for **Threadbase**, an AI 
 
 Radius follows the design system: 4px (xs), 6px (sm), 8px (md), 12px (lg), 16px (xl) and 20px (2xl), plus full rounding for pills. Cards and panels use 2xl.
 
+The table above is the dark theme, the default in `:root`. The light theme is described next.
+
+### Light theme
+
+The light theme changes colour only. Layout, content, type, spacing, breakpoints and motion are the same as dark, and the dark values above are unchanged.
+
+**How it is wired.** `:root` holds the dark tokens with `color-scheme: dark`. `:root.light` overrides them with `color-scheme: light`. Components use semantic utilities (`bg-bg-primary`, `text-secondary`, `border-border`, `shadow-card`, `bg-btn-primary` and so on) and never a theme-specific colour, so one markup serves both themes. A blocking inline script in `<head>` (`components/ThemeScript.tsx`, source in `lib/theme.ts`) sets the `light` or `dark` class on `<html>` before first paint. Behaviour and storage are covered in `lib/theme.ts` and `tests/theme.test.ts`.
+
+**Palette.** Values marked *Figma* come from the approved light preview (file `EhOoHrZG4C6A2lNz0i5ewK`, node `2:316`). Figma has no tertiary text, strong border or hover tokens, so those are *derived*: chosen to keep the same step relationships as dark and checked against WCAG contrast.
+
+| Token | Value | Source | Contrast on white (on `#f6f8fa`) |
+|---|---|---|---|
+| Background Primary | `#ffffff` | Figma | |
+| Background Secondary | `#f6f8fa` | Figma | |
+| Background Tertiary | `#eaeef2` | derived | |
+| Text Primary | `#1f2328` | Figma | 15.8 (14.8) |
+| Text Secondary | `#57606a` | Figma | 6.4 (6.0) |
+| Text Muted | `#636c76` | derived | 5.3 (5.0) |
+| Accent Primary | `#0969da` | Figma | 5.2 (4.9) |
+| Accent Strong, hover | `#0550ae` | derived | 7.6 (7.1) |
+| Accent Secondary | `#9a6700` | Figma (waiting/warning) | 4.9 (4.6) |
+| Accent Secondary hover, badge text | `#7d4e00` | derived | 7.1 |
+| Success, code comment | `#1a7f37` | Figma (running/success) | 5.1 (4.8) |
+| Destructive | `#cf222e` | Figma (failed/danger) | 5.4 (5.0) |
+| Border | `#d0d7de` | Figma | |
+| Border Strong | `#afb8c1` | derived | |
+| Border Hairline | `#d8dee4` | derived | |
+
+- Idle and Completed reuse Text Secondary and Accent Primary, as in Figma.
+- Highlight `#ffd33d` (Figma) is not wired in: the site has no highlight surface, and text selection keeps the accent tint. If one is added, use it as a background only, with `#1f2328` text on it (11.0:1).
+- Yellow is never used as text on white.
+- `#4E98E3` and `#D6791A` from the earlier preview are not used.
+- The blue-left and amber-right ambient lighting is kept at a fraction of its dark strength (`--orb-blue`, `--orb-amber`, `.app-shell`). Grids and glows keep their geometry at lower contrast. Shadows are neutral and restrained.
+- Filled primary buttons carry white text at 5.2:1 on `#0969da`.
+- Input borders (`#d0d7de`, `#afb8c1`) are under 3:1 against white, the same as the dark input borders against their background. The fields are identified by their label and placeholder.
+
+**Code blocks** use `github-light-default` in light and `lib/shiki-theme.ts` in dark, both wired in `source.config.ts`.
+
+**Hero demo.** The hero demo is a pre-rendered video, one per theme: `/videos/threadbase-hero*.mp4` with `threadbase-hero-poster.jpg` for dark, `/videos/threadbase-hero-light*.mp4` with `threadbase-hero-light-poster.jpg` for light. `components/Hero` renders both, CSS shows the one for the active theme, and only that one loads and plays (`preload="none"`; a hidden video would still download). CSS cannot recolour a video without a filter, so the light one is its own render: the `threadbase-hero-drawn-light` composition in the tb-marketing repo, generated from the dark composition by mapping its colour literals to the light palette (no filter, no recoloured raster). `components/FocusedLanding` still shows `public/screenshots/mobile-session-needs-input.webp`, and the blog heroes under `public/blog/threadbase-01/` are dark rasters; none has a light counterpart. A light capture of each is the asset work still open.
+
+**Known trap.** `app/globals.css` has an unlayered `a { color: inherit }`, which beats Tailwind's layered utilities. A text colour class on an anchor therefore has no effect. Filled anchors that need light-on-blue text in the light theme set it with `in-[.light]:text-…!`. Wrapping that rule in `@layer base` would change the dark theme, so it was left alone.
+
 ---
 
 ## Section-by-Section Breakdown

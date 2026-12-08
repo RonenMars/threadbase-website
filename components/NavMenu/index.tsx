@@ -19,6 +19,7 @@ import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, type Locale, getTextDirection } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import type { NavLink } from "@/lib/content";
 import { getNavLinks } from "@/lib/translated-content";
 
@@ -98,13 +99,22 @@ function useMobilePlatform(): "ios" | "android" | "desktop" {
 
 export function NavMenu(): React.JSX.Element | null {
   const pathname = usePathname();
-  if (/\/lp(?:\/|$)/.test(pathname)) return <CornerLanguageSwitcher />;
+  if (/\/lp(?:\/|$)/.test(pathname)) return <CornerControls />;
   return <SiteNavMenu />;
 }
 
-function CornerLanguageSwitcher(): React.JSX.Element {
+function CornerControls(): React.JSX.Element {
+  const t = useTranslations("themeSwitcher");
   return (
-    <div className="fixed inset-e-5 top-5 z-60">
+    <div className="fixed inset-e-5 top-5 z-60 flex items-center gap-2">
+      <ThemeToggle
+        labels={{
+          ariaLabel: t("ariaLabel"),
+          light: t("light"),
+          dark: t("dark"),
+          system: t("system"),
+        }}
+      />
       <LanguageSwitcher variant="compact" />
     </div>
   );
@@ -227,7 +237,7 @@ function SiteNavMenu(): React.JSX.Element {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((prev) => !prev)}
-        className={`fixed start-5 top-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-border bg-bg-secondary/85 text-secondary shadow-lg backdrop-blur transition-[border-color,color,box-shadow,transform,opacity] duration-300 ease-out hover:border-accent hover:text-primary hover:shadow-[0_8px_24px_-8px_rgba(99,179,255,0.55)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
+        className={`fixed start-5 top-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-border bg-bg-secondary/85 text-secondary shadow-lg backdrop-blur transition-[border-color,color,box-shadow,transform,opacity] duration-300 ease-out hover:border-accent hover:text-primary hover:shadow-accent-glow motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         <span aria-hidden="true" className="pointer-events-none">
           <Hamburger
@@ -238,7 +248,7 @@ function SiteNavMenu(): React.JSX.Element {
           />
         </span>
       </button>
-      <CornerLanguageSwitcher />
+      <CornerControls />
 
       <AnimatePresence initial={false}>
         {open ? (

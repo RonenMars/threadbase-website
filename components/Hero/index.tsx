@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -14,6 +14,27 @@ import { GlitchTitle } from "./GlitchTitle";
 interface HeroProps {
   hero?: HeroContent;
 }
+
+type HeroVideoTheme = "dark" | "light";
+
+// One pre-rendered video per theme. The theme class is set before first paint, so CSS picks the visible one with no
+// flash. Only the visible one loads and plays (`preload="none"`, and `play()` starts the load): a hidden video would still download.
+const HERO_VIDEOS: ReadonlyArray<{
+  theme: HeroVideoTheme;
+  base: string;
+  visibility: string;
+}> = [
+  {
+    theme: "dark",
+    base: "/videos/threadbase-hero",
+    visibility: "in-[.light]:hidden",
+  },
+  {
+    theme: "light",
+    base: "/videos/threadbase-hero-light",
+    visibility: "hidden in-[.light]:block",
+  },
+];
 
 function detectPlatform(): "ios" | "android" | "desktop" {
   if (typeof navigator === "undefined") return "desktop";
@@ -30,6 +51,10 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
   const tHero = useTranslations("home.hero");
   const hero = heroProp ?? getHeroContent(tHero);
   const reducedMotion = useReducedMotion();
+  const videoRefs = useRef<Record<HeroVideoTheme, HTMLVideoElement | null>>({
+    dark: null,
+    light: null,
+  });
   const [platform, setPlatform] = useState<"ios" | "android" | "desktop">(
     "desktop",
   );
@@ -40,6 +65,33 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
       : platform === "ios"
         ? (primaryCta?.href ?? "https://testflight.apple.com/join/FqdM3mFK")
         : "https://threadbase.sh/betas";
+
+  // Reduced motion: nothing plays, the poster stays.
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncPlayback = () => {
+      const active: HeroVideoTheme = root.classList.contains("light")
+        ? "light"
+        : "dark";
+      for (const { theme } of HERO_VIDEOS) {
+        const video = videoRefs.current[theme];
+        if (!video) continue;
+        if (theme === active && !reducedMotion) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      }
+    };
+
+    syncPlayback();
+    const observer = new MutationObserver(syncPlayback);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const platformFrame = window.requestAnimationFrame(() => {
@@ -72,25 +124,21 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
         aria-hidden="true"
       />
       <div
-        className="floating-orb motion-preset-float-sm absolute -left-32 top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(89,191,255,0.3),rgba(89,191,255,0))] blur-3xl"
+        className="floating-orb motion-preset-float-sm absolute -left-32 top-24 h-64 w-64 rounded-full orb-blue blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="floating-orb motion-preset-float-sm absolute -right-24 top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.22),rgba(240,138,36,0))] blur-3xl"
+        className="floating-orb motion-preset-float-sm absolute -right-24 top-16 h-56 w-56 rounded-full orb-amber blur-3xl"
         aria-hidden="true"
       />
 
       {/* First in DOM so Tab reaches it before the CTAs scroll the page and fade it out. */}
       <a
         aria-label={tHero("scrollCueLabel")}
-        className="hero-scroll-cue fixed bottom-7 left-1/2 z-20 -ml-[26px] size-[52px] items-center justify-center rounded-full"
+        className="hero-scroll-cue fixed bottom-7 left-1/2 z-20 -ml-6.5 size-13 items-center justify-center rounded-full"
         href="#features"
       >
-        <ChevronDown
-          aria-hidden="true"
-          className="size-[22px]"
-          strokeWidth={2}
-        />
+        <ChevronDown aria-hidden="true" className="size-5.5" strokeWidth={2} />
       </a>
 
       <div className="container-shell relative z-10 flex flex-col items-center gap-7 text-center sm:gap-10">
@@ -152,26 +200,31 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
             },
           }}
         >
-          {/* Reduced motion: no autoplay, the poster stays. */}
-          <video
-            aria-describedby="hero-video-description"
-            aria-label={hero.videoLabel}
-            autoPlay={!reducedMotion}
-            className="hero-video mx-auto aspect-square h-auto w-[min(100%,48rem,85svh)] rounded-2xl border border-border-strong shadow-2xl"
-            height={1080}
-            loop
-            muted
-            playsInline
-            poster="/videos/threadbase-hero-poster.jpg"
-            width={1080}
-          >
-            <source
-              media="(max-width: 640px)"
-              src="/videos/threadbase-hero-540.mp4"
-              type="video/mp4"
-            />
-            <source src="/videos/threadbase-hero.mp4" type="video/mp4" />
-          </video>
+          {HERO_VIDEOS.map(({ theme, base, visibility }) => (
+            <video
+              aria-describedby="hero-video-description"
+              aria-label={hero.videoLabel}
+              className={`hero-video mx-auto aspect-square h-auto w-[min(100%,48rem,85svh)] rounded-2xl border border-border-strong shadow-2xl ${visibility}`}
+              height={1080}
+              key={theme}
+              loop
+              muted
+              playsInline
+              poster={`${base}-poster.jpg`}
+              preload="none"
+              ref={(video) => {
+                videoRefs.current[theme] = video;
+              }}
+              width={1080}
+            >
+              <source
+                media="(max-width: 640px)"
+                src={`${base}-540.mp4`}
+                type="video/mp4"
+              />
+              <source src={`${base}.mp4`} type="video/mp4" />
+            </video>
+          ))}
           <p className="sr-only" id="hero-video-description">
             {hero.videoDescription}
           </p>

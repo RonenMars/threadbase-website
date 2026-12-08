@@ -36,7 +36,7 @@ export default function BlogIndexPage(): React.JSX.Element {
         {posts.map((post) => (
           <li key={post.slug}>
             <Link
-              className="block rounded-2xl border border-white/6 bg-white/2 p-6 transition-colors hover:border-white/12"
+              className="block rounded-2xl border border-border-hairline bg-tint/2 p-6 transition-colors hover:border-border-hover"
               href={postPath(post.slug)}
             >
               {post.seriesPart ? (

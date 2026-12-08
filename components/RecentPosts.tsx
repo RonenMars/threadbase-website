@@ -18,7 +18,7 @@ export type RecentPost = Pick<
 >;
 
 const CARD =
-  "rounded-2xl border border-white/6 bg-white/2 transition-colors hover:border-white/12";
+  "rounded-2xl border border-border-hairline bg-tint/2 transition-colors hover:border-border-hover";
 
 function PostDate({ date }: { date: Date }): React.JSX.Element {
   return (

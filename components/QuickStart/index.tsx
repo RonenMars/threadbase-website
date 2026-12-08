@@ -56,7 +56,7 @@ export function QuickStart({
               {howItWorks.steps.map((step, i) => (
                 <li
                   key={step.title}
-                  className="flex items-start gap-3 rounded-2xl border border-white/6 bg-bg-secondary/40 p-3"
+                  className="flex items-start gap-3 rounded-2xl border border-border-hairline bg-bg-secondary/40 p-3"
                 >
                   <span
                     className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-bg-secondary text-[12px]"
@@ -88,14 +88,14 @@ export function QuickStart({
           </h2>
 
           <Card className="tech-card mt-10 p-6">
-            <pre className="terminal-block overflow-x-auto rounded-2xl border border-white/6 p-5 leading-7 text-primary">
+            <pre className="terminal-block overflow-x-auto rounded-2xl border border-border-hairline p-5 leading-7 text-primary">
               <code className="font-mono">
                 {content.steps.map((line, index) => {
                   if (line.length === 0) {
                     return <span className="block h-4" key={`qs-${index}`} />;
                   }
                   const lineClassName = line.startsWith("#")
-                    ? "text-emerald-300/80"
+                    ? "text-code-comment"
                     : "text-primary";
                   return (
                     <span

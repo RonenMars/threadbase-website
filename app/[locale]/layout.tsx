@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { getTextDirection, routing, type Locale } from "@/i18n/routing";
 import { NavMenu } from "@/components/NavMenu";
+import { ThemeScript } from "@/components/ThemeScript";
 import { fontVariables } from "@/lib/fonts";
 
 type LocaleLayoutProps = Readonly<{
@@ -74,10 +75,14 @@ export default async function LocaleLayout({
 
   return (
     <html
-      className={`dark font-sans ${fontVariables}`}
+      className={`font-sans ${fontVariables}`}
       dir={getTextDirection(locale)}
       lang={locale}
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="bg-bg-primary font-sans text-primary antialiased">
         <NextIntlClientProvider locale={locale} messages={translations}>
           <NavMenu />

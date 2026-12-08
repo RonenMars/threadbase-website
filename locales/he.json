@@ -44,6 +44,12 @@
       "ar": "ערבית"
     }
   },
+  "themeSwitcher": {
+    "ariaLabel": "ערכת נושא",
+    "light": "בהיר",
+    "dark": "כהה",
+    "system": "מערכת"
+  },
   "nav": {
     "openMenu": "פתיחת תפריט",
     "closeMenu": "סגירת תפריט",

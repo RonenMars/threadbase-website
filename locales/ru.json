@@ -44,6 +44,12 @@
       "ar": "арабский"
     }
   },
+  "themeSwitcher": {
+    "ariaLabel": "Тема",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Системная"
+  },
   "nav": {
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",

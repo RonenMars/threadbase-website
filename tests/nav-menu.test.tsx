@@ -20,6 +20,15 @@ describe("NavMenu", () => {
     ).toHaveTextContent("🌐EN▾");
   });
 
+  it("renders a theme selector next to the language selector", () => {
+    renderWithIntl(<NavMenu />);
+    expect(
+      screen.getByRole("button", {
+        name: enTranslations.themeSwitcher.ariaLabel,
+      }),
+    ).toBeInTheDocument();
+  });
+
   it("hides the current language inside the compact dropdown", () => {
     renderWithIntl(<NavMenu />);
     fireEvent.click(screen.getByRole("button", { name: /change language/i }));

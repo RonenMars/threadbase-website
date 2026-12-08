@@ -1,7 +1,14 @@
 import { screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/Hero";
 import { renderWithIntl } from "@/tests/test-utils";
+
+const motion = vi.hoisted(() => ({ reduced: false }));
+
+vi.mock("framer-motion", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("framer-motion")>()),
+  useReducedMotion: () => motion.reduced,
+}));
 
 const originalUserAgent = navigator.userAgent;
 const originalMaxTouchPoints = navigator.maxTouchPoints;
@@ -27,12 +34,81 @@ describe("Hero", () => {
     );
   });
 
-  it("renders the hero video", () => {
-    renderWithIntl(<Hero />);
-    const video = screen.getByLabelText("Threadbase demo");
-    expect(video).toHaveAccessibleDescription(
-      /search by the words you remember/i,
-    );
+  describe("hero video", () => {
+    afterEach(() => {
+      document.documentElement.classList.remove("light", "dark");
+      motion.reduced = false;
+      vi.restoreAllMocks();
+    });
+
+    function playbackSpies() {
+      const play = vi
+        .spyOn(HTMLMediaElement.prototype, "play")
+        .mockResolvedValue();
+      const pause = vi
+        .spyOn(HTMLMediaElement.prototype, "pause")
+        .mockImplementation(() => {});
+      return { play, pause };
+    }
+
+    it("has one described video per theme, the dark one first", () => {
+      renderWithIntl(<Hero />);
+      const [dark, light] = screen.getAllByLabelText("Threadbase demo");
+      for (const video of [dark, light]) {
+        expect(video).toHaveAccessibleDescription(
+          /search by the words you remember/i,
+        );
+      }
+      expect(dark).toHaveAttribute(
+        "poster",
+        "/videos/threadbase-hero-poster.jpg",
+      );
+      expect(light).toHaveAttribute(
+        "poster",
+        "/videos/threadbase-hero-light-poster.jpg",
+      );
+      expect(
+        [...dark.querySelectorAll("source")].map((s) => s.getAttribute("src")),
+      ).toEqual([
+        "/videos/threadbase-hero-540.mp4",
+        "/videos/threadbase-hero.mp4",
+      ]);
+      expect(
+        [...light.querySelectorAll("source")].map((s) => s.getAttribute("src")),
+      ).toEqual([
+        "/videos/threadbase-hero-light-540.mp4",
+        "/videos/threadbase-hero-light.mp4",
+      ]);
+      expect(dark).toHaveAttribute("preload", "none");
+      expect(light).toHaveAttribute("preload", "none");
+      expect(dark).toHaveClass("in-[.light]:hidden");
+      expect(light).toHaveClass("hidden", "in-[.light]:block");
+    });
+
+    it("plays nothing under reduced motion, so the poster stays", () => {
+      motion.reduced = true;
+      const { play, pause } = playbackSpies();
+      renderWithIntl(<Hero />);
+
+      expect(play).not.toHaveBeenCalled();
+      expect(pause).toHaveBeenCalledTimes(2);
+    });
+
+    it("plays only the video of the active theme and follows a theme change", async () => {
+      const { play, pause } = playbackSpies();
+      renderWithIntl(<Hero />);
+      const [dark, light] = screen.getAllByLabelText("Threadbase demo");
+
+      expect(play.mock.contexts).toEqual([dark]);
+      expect(pause.mock.contexts).toEqual([light]);
+
+      document.documentElement.classList.add("light");
+
+      await waitFor(() => {
+        expect(play.mock.contexts.at(-1)).toBe(light);
+      });
+      expect(pause.mock.contexts.at(-1)).toBe(dark);
+    });
   });
 
   it("renders the eyebrow", () => {
