@@ -3,10 +3,13 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { analyticsEnabled } from "@/lib/analytics";
+import { resetConsent } from "@/lib/consent";
 import { getFooterContent } from "@/lib/translated-content";
 
 export function Footer(): React.JSX.Element {
   const footer = getFooterContent(useTranslations("footer"));
+  const cookieSettings = useTranslations("consent")("settings");
 
   return (
     <footer className="border-t border-border-hairline bg-bg-secondary px-6 py-12 sm:px-8 lg:px-10">
@@ -31,6 +34,18 @@ export function Footer(): React.JSX.Element {
                 {link.label}
               </Link>
             ))}
+            {analyticsEnabled ? (
+              <button
+                className="transition-colors hover:text-primary"
+                onClick={() => {
+                  resetConsent();
+                  window.location.reload();
+                }}
+                type="button"
+              >
+                {cookieSettings}
+              </button>
+            ) : null}
           </nav>
         </div>
 

@@ -12,7 +12,9 @@ There is no Google Tag Manager.
 `components/ConsentBanner.tsx` shows an Accept and Decline banner until the visitor chooses.
 `lib/consent.ts` stores the choice in localStorage under `tb-analytics-consent` (`granted` or `denied`).
 Decline, or no choice, means GA4 never loads, and `track()` does nothing unless the value is `granted`.
-There is no control to change the choice later; clearing site data brings the banner back.
+A Cookie settings button in `components/Footer.tsx` withdraws consent: `resetConsent()` clears the stored choice and the `_ga*` cookies, and the page reloads so the banner returns and GA is not loaded.
+The docs layout has no footer, so it has no such button, but it shares the same localStorage choice.
+Clearing site data has the same effect.
 The banner text lives under `consent` in `locales/*.json`; the docs layout passes the English text.
 
 ## Events
