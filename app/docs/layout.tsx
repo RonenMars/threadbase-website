@@ -47,7 +47,7 @@ export default function Layout({
                 type: "custom",
                 children: (
                   <CookieSettingsButton
-                    className="text-sm text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground"
+                    className="text-sm text-secondary transition-colors hover:text-primary"
                     label={en.consent.settings}
                   />
                 ),
