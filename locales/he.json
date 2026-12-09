@@ -285,6 +285,8 @@
       }
     },
     "quickStart": {
+      "copy": "העתק",
+      "copied": "הועתק",
       "eyebrow": "התקנה",
       "heading": "מפעילים את ה-streamer בפחות מדקה.",
       "steps": [

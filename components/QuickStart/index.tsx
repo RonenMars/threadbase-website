@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { fadeUp } from "@/components/motion";
 import { Card } from "@/components/ui/card";
+import { track } from "@/lib/analytics";
 import type { HowItWorksContent, QuickStartContent } from "@/lib/content";
 import {
   getHowItWorksContent,
@@ -23,6 +25,20 @@ export function QuickStart({
   const tQuickStart = useTranslations("home.quickStart");
   const tHowItWorks = useTranslations("home.howItWorks");
   const content = contentProp ?? getQuickStartContent(tQuickStart);
+  const [copied, setCopied] = useState(false);
+  const copyCommands = async (): Promise<void> => {
+    const commands = content.steps
+      .filter((line) => line.length > 0 && !line.startsWith("#"))
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(commands);
+    } catch {
+      return;
+    }
+    track("install_command_copy", { command: "quick_start" });
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
   const howItWorks =
     howItWorksProp ?? getHowItWorksContent(tHowItWorks).content;
   return (
@@ -87,7 +103,15 @@ export function QuickStart({
             {content.heading}
           </h2>
 
-          <Card className="tech-card mt-10 p-6">
+          <Card className="tech-card relative mt-10 p-6">
+            <button
+              type="button"
+              onClick={copyCommands}
+              aria-live="polite"
+              className="absolute end-9 top-9 rounded-md border border-border-hairline bg-bg-secondary px-2.5 py-1 text-xs text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {copied ? tQuickStart("copied") : tQuickStart("copy")}
+            </button>
             <pre className="terminal-block overflow-x-auto rounded-2xl border border-border-hairline p-5 leading-7 text-primary">
               <code className="font-mono">
                 {content.steps.map((line, index) => {
