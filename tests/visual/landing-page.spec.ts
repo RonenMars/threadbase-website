@@ -73,6 +73,17 @@ async function settleScrollAnimations(
     window.scrollTo(0, 0);
     await new Promise((resolve) => requestAnimationFrame(resolve));
   });
+  // The scroll-through above is too fast for the browser to start every
+  // `loading="lazy"` image, and a full-page capture then bakes in an empty
+  // slot (the blog card's hero). Load them eagerly and wait for them.
+  await page.evaluate(() => {
+    for (const img of document.querySelectorAll('img[loading="lazy"]')) {
+      (img as HTMLImageElement).loading = "eager";
+    }
+  });
+  await page.waitForFunction(() =>
+    Array.from(document.images).every((img) => img.complete),
+  );
   // Wait the longest fade-up animation duration so all sections complete.
   await page.waitForTimeout(800);
 }
