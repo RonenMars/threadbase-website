@@ -112,7 +112,6 @@ function CornerControls(): React.JSX.Element {
           ariaLabel: t("ariaLabel"),
           light: t("light"),
           dark: t("dark"),
-          system: t("system"),
         }}
       />
       <LanguageSwitcher variant="compact" />

@@ -1,13 +1,12 @@
+// biome-ignore-all lint/suspicious/noDocumentCookie: the tests read and write the theme cookie directly
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   parseTheme,
-  readTheme,
   resolveTheme,
   saveTheme,
   THEME_CHOICES,
+  THEME_COOKIE,
   THEME_INIT_SCRIPT,
-  THEME_STORAGE_KEY,
-  type ThemeChoice,
 } from "@/lib/theme";
 
 type Stub = { matches: boolean; listeners: Array<() => void> };
@@ -25,19 +24,11 @@ function stubMatchMedia(prefersDark: boolean): Stub {
   return stub;
 }
 
-function stubStorage(value: string | null | "throws"): void {
-  vi.stubGlobal("localStorage", {
-    getItem: () => {
-      if (value === "throws") throw new Error("blocked");
-      return value;
-    },
-    setItem: () => {
-      if (value === "throws") throw new Error("blocked");
-    },
-    removeItem: () => {
-      if (value === "throws") throw new Error("blocked");
-    },
-  });
+function setCookie(value: string | null): void {
+  document.cookie =
+    value === null
+      ? `${THEME_COOKIE}=; path=/; max-age=0`
+      : `${THEME_COOKIE}=${value}; path=/`;
 }
 
 function htmlClasses(): string[] {
@@ -51,6 +42,7 @@ function runInitScript(): void {
 
 beforeEach(() => {
   document.documentElement.className = "";
+  setCookie(null);
 });
 
 afterEach(() => {
@@ -61,12 +53,12 @@ describe("parseTheme", () => {
   it.each([
     ["light", "light"],
     ["dark", "dark"],
-    ["system", "system"],
-    [null, "system"],
-    [undefined, "system"],
-    ["", "system"],
-    ["LIGHT", "system"],
-    ["sepia", "system"],
+    ["system", null],
+    [null, null],
+    [undefined, null],
+    ["", null],
+    ["LIGHT", null],
+    ["sepia", null],
   ])("parses %j as %s", (value, expected) => {
     expect(parseTheme(value)).toBe(expected);
   });
@@ -78,8 +70,8 @@ describe("resolveTheme", () => {
     ["light", false, "light"],
     ["dark", true, "dark"],
     ["dark", false, "dark"],
-    ["system", true, "dark"],
-    ["system", false, "light"],
+    [null, true, "dark"],
+    [null, false, "light"],
   ] as const)(
     "%s with OS dark=%s resolves to %s",
     (choice, osDark, expected) => {
@@ -88,31 +80,19 @@ describe("resolveTheme", () => {
   );
 });
 
-describe("readTheme", () => {
-  it("returns the stored explicit choice", () => {
-    stubStorage("light");
-    expect(readTheme()).toBe("light");
-  });
-
-  it("falls back to system when storage throws", () => {
-    stubStorage("throws");
-    expect(readTheme()).toBe("system");
-  });
-});
-
 describe("THEME_INIT_SCRIPT agrees with parseTheme + resolveTheme", () => {
   const stored: Array<string | null> = [
     "light",
     "dark",
-    "system",
     null,
+    "system",
     "bogus",
   ];
 
   for (const value of stored) {
     for (const prefersDark of [true, false]) {
-      it(`stored=${value} osDark=${prefersDark}`, () => {
-        stubStorage(value);
+      it(`cookie=${value} osDark=${prefersDark}`, () => {
+        setCookie(value);
         stubMatchMedia(prefersDark);
         runInitScript();
 
@@ -124,15 +104,15 @@ describe("THEME_INIT_SCRIPT agrees with parseTheme + resolveTheme", () => {
     }
   }
 
-  it("resolves from the OS preference when storage throws", () => {
-    stubStorage("throws");
-    stubMatchMedia(false);
+  it("is not fooled by another cookie whose name ends the same", () => {
+    document.cookie = `x-${THEME_COOKIE}=light; path=/`;
+    stubMatchMedia(true);
     runInitScript();
-    expect(htmlClasses()).toEqual(["light"]);
+    expect(htmlClasses()).toEqual(["dark"]);
+    document.cookie = `x-${THEME_COOKIE}=; path=/; max-age=0`;
   });
 
-  it("follows OS appearance changes while the choice is system", () => {
-    stubStorage(null);
+  it("follows OS appearance changes while no choice is stored", () => {
     const mql = stubMatchMedia(true);
     runInitScript();
     expect(htmlClasses()).toEqual(["dark"]);
@@ -142,8 +122,8 @@ describe("THEME_INIT_SCRIPT agrees with parseTheme + resolveTheme", () => {
     expect(htmlClasses()).toEqual(["light"]);
   });
 
-  it("ignores OS appearance changes while a choice is stored", () => {
-    stubStorage("dark");
+  it("ignores OS appearance changes once a choice is stored", () => {
+    setCookie("dark");
     const mql = stubMatchMedia(true);
     runInitScript();
 
@@ -154,7 +134,7 @@ describe("THEME_INIT_SCRIPT agrees with parseTheme + resolveTheme", () => {
 
   it("keeps other classes on <html>", () => {
     document.documentElement.className = "font-sans";
-    stubStorage("light");
+    setCookie("light");
     stubMatchMedia(true);
     runInitScript();
     expect(htmlClasses()).toEqual(["font-sans", "light"]);
@@ -162,45 +142,51 @@ describe("THEME_INIT_SCRIPT agrees with parseTheme + resolveTheme", () => {
 });
 
 describe("saveTheme", () => {
-  function recordingStorage(): Map<string, string> {
-    const data = new Map<string, string>();
-    vi.stubGlobal("localStorage", {
-      getItem: (key: string) => data.get(key) ?? null,
-      setItem: (key: string, value: string) => void data.set(key, value),
-      removeItem: (key: string) => void data.delete(key),
+  it.each(["light", "dark"] as const)(
+    "stores %s in a cookie and applies it",
+    (choice) => {
+      saveTheme(choice);
+      expect(document.cookie).toContain(`${THEME_COOKIE}=${choice}`);
+      expect(htmlClasses()).toEqual([choice]);
+    },
+  );
+
+  it("sets a one-year, site-wide, same-site cookie", () => {
+    const writes: string[] = [];
+    const desc = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
+    Object.defineProperty(document, "cookie", {
+      configurable: true,
+      get: () => "",
+      set: (v: string) => void writes.push(v),
     });
-    return data;
-  }
-
-  it.each([
-    ["light", true, "light"],
-    ["dark", false, "dark"],
-  ] as const)("persists %s and applies it", (choice, osDark, applied) => {
-    const data = recordingStorage();
-    stubMatchMedia(osDark);
-    saveTheme(choice);
-    expect(data.get(THEME_STORAGE_KEY)).toBe(choice);
-    expect(htmlClasses()).toEqual([applied]);
+    try {
+      saveTheme("dark");
+    } finally {
+      delete (document as { cookie?: string }).cookie;
+      if (desc) Object.defineProperty(Document.prototype, "cookie", desc);
+    }
+    expect(writes).toEqual([
+      `${THEME_COOKIE}=dark; path=/; max-age=31536000; samesite=lax`,
+    ]);
   });
 
-  it("clears storage for system and applies the OS preference", () => {
-    const data = recordingStorage();
-    data.set(THEME_STORAGE_KEY, "light");
-    stubMatchMedia(true);
-    saveTheme("system");
-    expect(data.has(THEME_STORAGE_KEY)).toBe(false);
-    expect(htmlClasses()).toEqual(["dark"]);
+  it("still applies the choice when cookies are unavailable", () => {
+    Object.defineProperty(document, "cookie", {
+      configurable: true,
+      get: () => "",
+      set: () => {
+        throw new Error("blocked");
+      },
+    });
+    try {
+      expect(() => saveTheme("light")).not.toThrow();
+      expect(htmlClasses()).toEqual(["light"]);
+    } finally {
+      delete (document as { cookie?: string }).cookie;
+    }
   });
 
-  it("still applies the choice when storage throws", () => {
-    stubStorage("throws");
-    stubMatchMedia(true);
-    expect(() => saveTheme("light")).not.toThrow();
-    expect(htmlClasses()).toEqual(["light"]);
-  });
-
-  it("offers exactly light, dark and system", () => {
-    const choices: readonly ThemeChoice[] = THEME_CHOICES;
-    expect([...choices]).toEqual(["light", "dark", "system"]);
+  it("offers exactly light and dark", () => {
+    expect([...THEME_CHOICES]).toEqual(["light", "dark"]);
   });
 });

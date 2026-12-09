@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Monitor, Moon, Sun } from "lucide-react";
-import {
-  readTheme,
-  saveTheme,
-  THEME_CHOICES,
-  type ThemeChoice,
-} from "@/lib/theme";
+import { Check, Moon, Sun } from "lucide-react";
+import { saveTheme, THEME_CHOICES, type ThemeChoice } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 export type ThemeToggleLabels = {
@@ -17,14 +12,13 @@ export type ThemeToggleLabels = {
 const CHOICE_ICONS = {
   light: Sun,
   dark: Moon,
-  system: Monitor,
 } as const;
 
 /**
- * Compact Light / Dark / System control. The trigger icon follows the page's
- * resolved theme through CSS (the `light` class on <html>), so it is right on
- * first paint without reading storage; the stored choice is read when the menu
- * opens.
+ * Compact Light / Dark control. The trigger icon follows the page's resolved
+ * theme through CSS (the `light` class on <html>), so it is right on first
+ * paint. The menu checks the theme the page shows, which is the OS appearance
+ * until the visitor picks one.
  */
 export function ThemeToggle({
   labels,
@@ -32,7 +26,7 @@ export function ThemeToggle({
   labels: ThemeToggleLabels;
 }): React.JSX.Element {
   const [open, setOpen] = useState(false);
-  const [choice, setChoice] = useState<ThemeChoice>("system");
+  const [choice, setChoice] = useState<ThemeChoice>("dark");
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -67,7 +61,13 @@ export function ThemeToggle({
         aria-label={labels.ariaLabel}
         aria-expanded={open}
         onClick={() => {
-          if (!open) setChoice(readTheme());
+          if (!open) {
+            setChoice(
+              document.documentElement.classList.contains("light")
+                ? "light"
+                : "dark",
+            );
+          }
           setOpen((prev) => !prev);
         }}
         className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-bg-secondary/85 text-secondary shadow-lg backdrop-blur transition-[border-color,color,box-shadow,transform] duration-300 ease-out hover:border-accent hover:text-primary hover:shadow-accent-glow motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
