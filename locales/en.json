@@ -606,7 +606,7 @@
       "analyticsDetails": [
         {
           "label": "Google Analytics 4 (only if you accept).",
-          "body": "A banner asks you to accept or decline. Google Analytics loads only after you press Accept. If you decline, or never choose, no Google script loads and Google receives nothing from your visit. Once you accept, Google sets cookies in your browser and receives page views and events such as clicks on the main buttons, language changes and newsletter sign-ups, with technical details like your browser and device. Google uses your IP address to derive an approximate location. Google acts as our processor and may process this data in the United States."
+          "body": "A banner asks you to accept or decline. Google Analytics loads only after you press Accept. If you decline, or never choose, no Google script loads and Google receives nothing from your visit. Once you accept, Google sets the cookies listed below in your browser and receives page views and events such as clicks on the main buttons and download links, copying an install command, language changes and newsletter sign-ups, plus the length (never the text) of a documentation search, with technical details like your browser and device. Google uses your IP address to derive an approximate location. Google acts as our processor and may process this data in the United States, under the safeguards in Google's data processing terms (standard contractual clauses or the EU–US Data Privacy Framework)."
         },
         {
           "label": "Vercel Web Analytics and Speed Insights (always on).",
@@ -627,6 +627,10 @@
         {
           "label": "Google signals and advertising features.",
           "body": "Google signals is turned off for our property, so Google does not join this data with signed-in Google users. If we ever turn it on, we will update this policy first."
+        },
+        {
+          "label": "Cookies and similar storage.",
+          "body": "The website uses only the following. Language cookie: NEXT_LOCALE remembers the language you use. It is a first-party cookie, set when you visit, and lasts for your browser session, or up to one year if you pick a language with the language switcher. It is strictly necessary for the language you ask for, so it does not need your consent. Browser storage, not cookies: tb-analytics-consent keeps your accept or decline choice and threadbase-theme keeps your light or dark choice. They stay in your browser, are never sent to us, and remain until you clear this site's data. Google Analytics cookies, only after you accept: _ga and _ga_ followed by our measurement ID. They are first-party cookies that last up to 2 years (browsers may shorten this) and tell one browser from another so visits can be counted. Vercel Web Analytics and Speed Insights set no cookies. The website stores nothing else on your device."
         }
       ],
       "staysHeading": "What stays on your device",
@@ -709,6 +713,19 @@
         "The optional Threadbase Relay is off by default. You turn it on or off on your streamer, and with it off the app reaches your streamer at its own address.",
         "Google Analytics on the website is opt-in, and you can withdraw consent at any time with Cookie settings in the website footer (section 9).",
         "Contact privacy@threadbase.sh with any privacy question or deletion request."
+      ],
+      "rightsHeading": "Your rights under the GDPR",
+      "rightsIntro": "Ronen Mars, who operates Threadbase, is the controller of personal data processed through the website. If the GDPR or the UK GDPR applies to you, you have these rights:",
+      "rights": [
+        "Access: ask whether we process personal data about you and get a copy.",
+        "Rectification: ask us to correct data that is wrong.",
+        "Erasure: ask us to delete your data, for example your newsletter subscription or a crash report tied to your anonymous installation identifier.",
+        "Restriction and objection: ask us to limit the processing, or object to it.",
+        "Portability: receive the data you gave us in a common, machine-readable format.",
+        "Withdraw consent at any time, for example with Cookie settings in the website footer. Withdrawing does not affect processing done before.",
+        "Complain to a data protection authority, for example in the country where you live or work, if you think we handle your data unlawfully.",
+        "To use a right, write to privacy@threadbase.sh. We answer within one month. For website analytics we can find your data only if you give us the value of your Google Analytics _ga cookie, because we do not identify visitors ourselves.",
+        "We do not make decisions about you by automated means and we do not profile you."
       ],
       "effectiveDateLabel": "Effective date:",
       "lastUpdatedLabel": "Last updated:",

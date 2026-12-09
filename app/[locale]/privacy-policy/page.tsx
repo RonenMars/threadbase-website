@@ -177,6 +177,7 @@ export default async function PrivacyPolicyPage({
     why: string;
   }>;
   const yourControl = t.raw("yourControl") as string[];
+  const rights = t.raw("rights") as string[];
 
   return (
     <PageShell
@@ -249,6 +250,10 @@ export default async function PrivacyPolicyPage({
 
       <SectionHeading>{t("controlHeading")}</SectionHeading>
       <PolicyList items={yourControl} />
+
+      <SectionHeading>{t("rightsHeading")}</SectionHeading>
+      <p className="mt-6 leading-8 text-secondary">{t("rightsIntro")}</p>
+      <PolicyList items={rights} />
 
       <footer className="mt-16 border-t border-border-hairline pt-6 text-sm leading-7 text-muted">
         <p>
