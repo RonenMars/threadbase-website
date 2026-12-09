@@ -2,6 +2,7 @@ import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { Analytics } from "@/components/Analytics";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
+import { DocsSearchDialog } from "@/components/DocsSearchDialog";
 import { ThemeScript } from "@/components/ThemeScript";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { fontVariables } from "@/lib/fonts";
@@ -34,7 +35,10 @@ export default function Layout({
         <ThemeScript />
       </head>
       <body className="flex min-h-screen flex-col bg-bg-primary font-sans text-primary antialiased">
-        <RootProvider theme={{ enabled: false }}>
+        <RootProvider
+          theme={{ enabled: false }}
+          search={{ SearchDialog: DocsSearchDialog }}
+        >
           <DocsLayout
             nav={{ title: "Threadbase Docs", url: "/docs" }}
             links={[

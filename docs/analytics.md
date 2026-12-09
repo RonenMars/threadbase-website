@@ -30,8 +30,8 @@ Add a new event to that type first, then to this table.
 | `cta_click` | `cta`, `location` | Wired: hero primary, final CTA |
 | `waitlist_signup` | `location` | Wired: newsletter form, on a successful subscribe |
 | `language_switch` | `from`, `to` | Wired: both language switcher variants |
-| `install_command_copy` | `command` | Not wired: the QuickStart commands have no copy button |
-| `docs_search` | `query_length` | Not wired: Fumadocs owns the search dialog |
+| `install_command_copy` | `command` | Wired: copy button on the home QuickStart block (`quick_start`) |
+| `docs_search` | `query_length` | Wired: `components/DocsSearchDialog.tsx`, 1 s after the last keystroke, queries of 2+ characters; length only, never the text |
 | `download_click` | `platform`, `location` | Wired: the Google Play link on the Android beta page (`android`, `android_beta`) |
 
 Event and parameter names are lowercase snake_case.

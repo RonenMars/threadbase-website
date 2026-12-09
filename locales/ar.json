@@ -285,6 +285,8 @@
       }
     },
     "quickStart": {
+      "copy": "نسخ",
+      "copied": "تم النسخ",
       "eyebrow": "التثبيت",
       "heading": "شغّلوا streamer في أقل من دقيقة.",
       "steps": [

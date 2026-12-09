@@ -285,6 +285,8 @@
       }
     },
     "quickStart": {
+      "copy": "Copy",
+      "copied": "Copied",
       "eyebrow": "Installation",
       "heading": "Get the streamer running in under a minute.",
       "steps": [
