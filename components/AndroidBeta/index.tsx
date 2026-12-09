@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
+import { track } from "@/lib/analytics";
 import { getAndroidBetaContent } from "@/lib/translated-content";
 
 const STEP_ICONS = [UsersThree, Clock, DownloadSimple, GooglePlayLogo] as const;
@@ -43,6 +44,12 @@ export function AndroidBeta(): React.JSX.Element {
           href={content.playUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            track("download_click", {
+              platform: "android",
+              location: "android_beta",
+            })
+          }
           className="group inline-flex items-center justify-center gap-2 rounded-full border border-border bg-bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-accent-secondary hover:shadow-amber-glow-lg motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
         >
           <GooglePlayLogo size={18} weight="bold" />

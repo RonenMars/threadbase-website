@@ -32,7 +32,7 @@ Add a new event to that type first, then to this table.
 | `language_switch` | `from`, `to` | Wired: both language switcher variants |
 | `install_command_copy` | `command` | Not wired: the QuickStart commands have no copy button |
 | `docs_search` | `query_length` | Not wired: Fumadocs owns the search dialog |
-| `download_click` | `platform`, `location` | Not wired: no direct download links yet |
+| `download_click` | `platform`, `location` | Wired: the Google Play link on the Android beta page (`android`, `android_beta`) |
 
 Event and parameter names are lowercase snake_case.
 Never send a query text, an email address or any user input as a parameter.
