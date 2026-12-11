@@ -314,3 +314,16 @@ describe("privacy policy — web app storage and third parties", () => {
     },
   );
 });
+
+/**
+ * Push is phone-only. The web app registers no push token and, since
+ * expo-notifications has no web scheduler, shows no notifications at all, so
+ * the one feature line that promised push without naming the phone now does.
+ */
+describe("home features — push claim", () => {
+  it("scopes the push line to the phone", () => {
+    expect(enTranslations.home.features.items[0].description).toContain(
+      "pushes your phone",
+    );
+  });
+});

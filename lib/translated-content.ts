@@ -115,6 +115,7 @@ export function getPhoneStripContent(t: Translator): PhoneStripContent {
   return {
     heading: t("heading"),
     items: rawArray<string>(t, "items"),
+    note: t("note"),
   };
 }
 

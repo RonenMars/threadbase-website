@@ -61,6 +61,7 @@ export interface SecurityContent {
 export interface PhoneStripContent {
   heading: string;
   items: string[];
+  note: string;
 }
 
 export interface FinalCtaContent {
