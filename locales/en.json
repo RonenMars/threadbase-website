@@ -143,7 +143,7 @@
       "items": [
         {
           "title": "Walk away. We’ll tell you when the agent needs you.",
-          "description": "Threadbase watches the session and pushes you the moment the agent stops for input. Not a stream you have to babysit."
+          "description": "Threadbase watches the session and pushes your phone the moment the agent stops for input. Not a stream you have to babysit."
         },
         {
           "title": "Approve without a tiny terminal.",
@@ -174,7 +174,8 @@
         "A chat view with diffs and tool calls, not a wall of ANSI.",
         "Face ID lock, Markdown export, favourites.",
         "English, Hebrew, Arabic, and Russian — with proper RTL."
-      ]
+      ],
+      "note": "Everything here describes the phone app; the web app has no Face ID lock."
     },
     "security": {
       "heading": "Your streamer. Threadbase can't read your sessions.",
