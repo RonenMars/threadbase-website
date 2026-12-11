@@ -17,5 +17,8 @@ describe("PhoneStrip", () => {
       screen.getByText(/face id lock, markdown export, favourites/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/with proper rtl/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/the web app has no face id lock/i),
+    ).toBeInTheDocument();
   });
 });

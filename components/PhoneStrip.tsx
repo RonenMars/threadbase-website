@@ -46,6 +46,8 @@ export function PhoneStrip({
             </motion.li>
           ))}
         </motion.ul>
+
+        <p className="mt-6 text-sm leading-6 text-muted">{content.note}</p>
       </div>
     </motion.section>
   );
