@@ -45,7 +45,7 @@
     }
   },
   "themeSwitcher": {
-    "ariaLabel": "Theme"
+    "ariaLabel": "Dark theme"
   },
   "consent": {
     "message": "We use Google Analytics to count visits to this website, but only if you accept. Anonymous Vercel analytics and speed measurements always run.",

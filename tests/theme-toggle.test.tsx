@@ -1,5 +1,5 @@
 // biome-ignore-all lint/suspicious/noDocumentCookie: the tests read and write the theme cookie directly
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { THEME_COOKIE } from "@/lib/theme";
@@ -50,5 +50,27 @@ describe("ThemeToggle", () => {
 
     expect(document.documentElement).toHaveClass("dark");
     expect(document.cookie).toContain(`${THEME_COOKIE}=dark`);
+  });
+
+  it.each([
+    ["dark", "true"],
+    ["light", "false"],
+  ])("is pressed only while the dark theme is on (%s)", (cls, pressed) => {
+    document.documentElement.className = cls;
+    render(<ThemeToggle labels={labels} />);
+    expect(trigger()).toHaveAttribute("aria-pressed", pressed);
+  });
+
+  it("updates its pressed state on click and on an outside theme change", async () => {
+    render(<ThemeToggle labels={labels} />);
+    fireEvent.click(trigger());
+    await waitFor(() =>
+      expect(trigger()).toHaveAttribute("aria-pressed", "false"),
+    );
+
+    document.documentElement.className = "dark";
+    await waitFor(() =>
+      expect(trigger()).toHaveAttribute("aria-pressed", "true"),
+    );
   });
 });

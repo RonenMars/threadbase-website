@@ -1,26 +1,42 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { saveTheme } from "@/lib/theme";
 
 export type ThemeToggleLabels = {
+  /** Names the dark theme; the button is pressed while it is on. */
   ariaLabel: string;
 };
 
 /**
  * One-click Light / Dark switch. The icon follows the page's resolved theme
  * through CSS (the `light` class on <html>), so it is right on first paint;
- * a click flips to the other theme and remembers it.
+ * a click flips to the other theme and remembers it. Screen readers get a
+ * "Dark theme" toggle whose pressed state tracks that same class, so it also
+ * follows an OS change while nothing is stored.
  */
 export function ThemeToggle({
   labels,
 }: {
   labels: ThemeToggleLabels;
 }): React.JSX.Element {
+  const [dark, setDark] = useState<boolean>();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = (): void => setDark(!root.classList.contains("light"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <button
       type="button"
       aria-label={labels.ariaLabel}
+      aria-pressed={dark}
       onClick={() =>
         saveTheme(
           document.documentElement.classList.contains("light")
