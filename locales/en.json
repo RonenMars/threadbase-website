@@ -103,6 +103,7 @@
       "primaryButtonLabel": "Get the app",
       "videoLabel": "Threadbase demo",
       "scrollCueLabel": "Scroll to the features",
+      "pauseVideoLabel": "Pause the demo video",
       "videoDescription": "Threadbase demo: search by the words you remember to find a past agent session, even months later and from any agent, without changing your terminal, with every machine and agent in one list",
       "badges": [
         { "label": "iOS · TestFlight beta" },

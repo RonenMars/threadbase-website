@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { Badge } from "@/components/ui/badge";
@@ -56,6 +56,8 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
     dark: null,
     light: null,
   });
+  // One paused state for both theme videos, so a theme swap keeps it.
+  const [paused, setPaused] = useState(false);
   const [platform, setPlatform] = useState<"ios" | "android" | "desktop">(
     "desktop",
   );
@@ -67,7 +69,7 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
         ? (primaryCta?.href ?? "https://testflight.apple.com/join/FqdM3mFK")
         : "https://threadbase.sh/betas";
 
-  // Reduced motion: nothing plays, the poster stays.
+  // Reduced motion: nothing plays, the poster stays. Paused (WCAG 2.2.2): the same.
   useEffect(() => {
     const root = document.documentElement;
     const syncPlayback = () => {
@@ -77,7 +79,7 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
       for (const { theme } of HERO_VIDEOS) {
         const video = videoRefs.current[theme];
         if (!video) continue;
-        if (theme === active && !reducedMotion) {
+        if (theme === active && !reducedMotion && !paused) {
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -92,7 +94,7 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
     return () => {
       observer.disconnect();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, paused]);
 
   useEffect(() => {
     const platformFrame = window.requestAnimationFrame(() => {
@@ -201,31 +203,48 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
             },
           }}
         >
-          {HERO_VIDEOS.map(({ theme, base, visibility }) => (
-            <video
-              aria-describedby="hero-video-description"
-              aria-label={hero.videoLabel}
-              className={`hero-video mx-auto aspect-square h-auto w-[min(100%,48rem,85svh)] rounded-2xl border border-border-strong shadow-2xl ${visibility}`}
-              height={1080}
-              key={theme}
-              loop
-              muted
-              playsInline
-              poster={`${base}-poster.jpg`}
-              preload="none"
-              ref={(video) => {
-                videoRefs.current[theme] = video;
-              }}
-              width={1080}
+          <div className="hero-video relative mx-auto w-[min(100%,48rem,85svh)]">
+            {HERO_VIDEOS.map(({ theme, base, visibility }) => (
+              <video
+                aria-describedby="hero-video-description"
+                aria-label={hero.videoLabel}
+                className={`aspect-square h-auto w-full rounded-2xl border border-border-strong shadow-2xl ${visibility}`}
+                height={1080}
+                key={theme}
+                loop
+                muted
+                playsInline
+                poster={`${base}-poster.jpg`}
+                preload="none"
+                ref={(video) => {
+                  videoRefs.current[theme] = video;
+                }}
+                width={1080}
+              >
+                <source
+                  media="(max-width: 640px)"
+                  src={`${base}-540.mp4`}
+                  type="video/mp4"
+                />
+                <source src={`${base}.mp4`} type="video/mp4" />
+              </video>
+            ))}
+            {/* Always rendered: useReducedMotion is null on the server, so a
+                conditional would break hydration. CSS hides it where nothing plays. */}
+            <button
+              type="button"
+              aria-label={tHero("pauseVideoLabel")}
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+              className="absolute bottom-3 inset-e-3 inline-flex motion-reduce:hidden size-10 items-center justify-center rounded-full border border-border bg-bg-secondary/85 text-secondary shadow-lg backdrop-blur transition-[border-color,color] duration-300 ease-out hover:border-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
             >
-              <source
-                media="(max-width: 640px)"
-                src={`${base}-540.mp4`}
-                type="video/mp4"
-              />
-              <source src={`${base}.mp4`} type="video/mp4" />
-            </video>
-          ))}
+              {paused ? (
+                <Play aria-hidden="true" size={18} />
+              ) : (
+                <Pause aria-hidden="true" size={18} />
+              )}
+            </button>
+          </div>
           <p className="sr-only" id="hero-video-description">
             {hero.videoDescription}
           </p>

@@ -103,6 +103,7 @@
       "primaryButtonLabel": "احصلوا على التطبيق",
       "videoLabel": "عرض Threadbase",
       "scrollCueLabel": "مرّر إلى المزايا",
+      "pauseVideoLabel": "إيقاف فيديو العرض مؤقتًا",
       "videoDescription": "عرض Threadbase: البحث بالكلمات التي تتذكرها يجد جلسة وكيل سابقة، حتى بعد أشهر ومن أي وكيل، دون تغيير الطرفية، مع كل الأجهزة والوكلاء في قائمة واحدة",
       "badges": [
         { "label": "iOS · إصدار TestFlight التجريبي" },
