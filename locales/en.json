@@ -45,9 +45,7 @@
     }
   },
   "themeSwitcher": {
-    "ariaLabel": "Theme",
-    "light": "Light",
-    "dark": "Dark"
+    "ariaLabel": "Theme"
   },
   "consent": {
     "message": "We use Google Analytics to count visits to this website, but only if you accept. Anonymous Vercel analytics and speed measurements always run.",
@@ -631,7 +629,7 @@
         },
         {
           "label": "Cookies and similar storage.",
-          "body": "The website uses only the following. Language cookie: NEXT_LOCALE remembers the language you use. It is a first-party cookie, set when you visit, and lasts for your browser session, or up to one year if you pick a language with the language switcher. It is strictly necessary for the language you ask for, so it does not need your consent. Theme cookie: threadbase-theme remembers your light or dark choice. It is set only when you pick a theme in the theme menu; until then the site follows your device's setting and stores nothing. It is a first-party cookie that lasts up to one year and holds only that choice, so it does not need your consent. Browser storage, not cookies: tb-analytics-consent keeps your accept or decline choice. It stays in your browser, is never sent to us, and remains until you clear this site's data. Google Analytics cookies, only after you accept: _ga and _ga_ followed by our measurement ID. They are first-party cookies that last up to 2 years (browsers may shorten this) and tell one browser from another so visits can be counted. Vercel Web Analytics and Speed Insights set no cookies. The website stores nothing else on your device."
+          "body": "The website uses only the following. Language cookie: NEXT_LOCALE remembers the language you use. It is a first-party cookie, set when you visit, and lasts for your browser session, or up to one year if you pick a language with the language switcher. It is strictly necessary for the language you ask for, so it does not need your consent. Theme cookie: threadbase-theme remembers your light or dark choice. It is set only when you pick a theme with the theme button; until then the site follows your device's setting and stores nothing. It is a first-party cookie that lasts up to one year and holds only that choice, so it does not need your consent. Browser storage, not cookies: tb-analytics-consent keeps your accept or decline choice. It stays in your browser, is never sent to us, and remains until you clear this site's data. Google Analytics cookies, only after you accept: _ga and _ga_ followed by our measurement ID. They are first-party cookies that last up to 2 years (browsers may shorten this) and tell one browser from another so visits can be counted. Vercel Web Analytics and Speed Insights set no cookies. The website stores nothing else on your device."
         }
       ],
       "staysHeading": "What stays on your device",

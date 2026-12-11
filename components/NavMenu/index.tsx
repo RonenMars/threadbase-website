@@ -107,13 +107,7 @@ function CornerControls(): React.JSX.Element {
   const t = useTranslations("themeSwitcher");
   return (
     <div className="fixed inset-e-5 top-5 z-60 flex items-center gap-2">
-      <ThemeToggle
-        labels={{
-          ariaLabel: t("ariaLabel"),
-          light: t("light"),
-          dark: t("dark"),
-        }}
-      />
+      <ThemeToggle labels={{ ariaLabel: t("ariaLabel") }} />
       <LanguageSwitcher variant="compact" />
     </div>
   );
