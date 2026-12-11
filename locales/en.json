@@ -143,7 +143,7 @@
       "items": [
         {
           "title": "Walk away. We’ll tell you when the agent needs you.",
-          "description": "Threadbase watches the session and pushes you the moment the agent stops for input. Not a stream you have to babysit."
+          "description": "Threadbase watches the session and pushes your phone the moment the agent stops for input. Not a stream you have to babysit."
         },
         {
           "title": "Approve without a tiny terminal.",
