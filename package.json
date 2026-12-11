@@ -20,6 +20,7 @@
     "format": "biome format --write ."
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@base-ui/react": "^1.8.0",
     "@hookform/resolvers": "^5.9.1",
     "@next/third-parties": "^16.5.1",
