@@ -29,7 +29,11 @@ const FORBIDDEN = [
   [/\[skip-ci\]/i, "[skip-ci]"],
 ];
 
-const URL_RE = /https?:\/\/[^\s)"'<>\]]+/g;
+// Every link form Markdown, MDX or GitHub renders, not only http(s): markdown
+// link targets (relative ones included), angle autolinks, www. autolinks,
+// protocol-relative URLs and non-web schemes. The multiset must not change.
+const URL_RE =
+  /https?:\/\/[^\s)"'<>\]]+|\]\([^)\s]*|<[a-z][a-z0-9+.-]*:[^>\s]*>|\bwww\.[^\s)"'<>\]]+|(?<![:\w/])\/\/[^\s)"'<>\]]+|\b(?:data|vbscript|file|ftp|tel):[^\s)"'<>\]]*/gi;
 const EMAIL_RE = /[\w.+-]+@[\w-]+\.[\w.-]*\w/g;
 
 export class ValidationError extends Error {
@@ -44,7 +48,8 @@ export function sanitize(text) {
   return String(text)
     .replace(/\[skip-ci\]/gi, "")
     .replace(/(^|[^\w.+-])@([A-Za-z0-9][\w-]*)/g, "$1$2")
-    .replace(/(^|[^\w&])#(\d+)\b/g, "$1$2");
+    .replace(/(^|[^&])#(\d+)\b/g, "$1$2") // #5 and owner/repo#5, not &#39;
+    .replace(/\bGH-(\d+)/gi, "GH $1");
 }
 
 export function isAllowedPath(path) {

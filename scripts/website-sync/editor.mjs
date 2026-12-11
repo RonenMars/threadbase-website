@@ -312,6 +312,15 @@ function readLine(read) {
     .join(", ");
 }
 
+// "Fixes <issue URL>" in a merged PR body closes that issue. A zero-width
+// space inside each closing keyword stops GitHub matching it, whatever form
+// the reference takes, and reads the same.
+const breakClosingKeywords = (text) =>
+  text.replace(
+    /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b/gi,
+    (w) => `${w[0]}\u200b${w.slice(1)}`,
+  );
+
 /** Title and body of the editor PR. Everything quoted is sanitized again. */
 export function buildPr({ result, entries, read }) {
   const byId = new Map(entries.map((e) => [e.id, e]));
@@ -378,6 +387,6 @@ export function buildPr({ result, entries, read }) {
     title: sanitize(
       `chore(release-sync): update site copy to ${readLine(read)}`,
     ),
-    body: sanitize(out.join("\n")),
+    body: breakClosingKeywords(sanitize(out.join("\n"))),
   };
 }

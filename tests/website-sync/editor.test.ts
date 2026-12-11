@@ -268,6 +268,26 @@ describe("runEditor", () => {
     expect(body).not.toMatch(/\[skip-ci\]|@bob/);
   });
 
+  it("breaks GitHub closing keywords in the PR body so a merge closes no issue", async () => {
+    const { client } = fakeClient([
+      write([
+        edit({
+          reason:
+            "Fixes https://github.com/o/r/issues/5, closes o/r#6, Resolved GH-7",
+        }),
+      ]),
+      translate(),
+      review(true),
+    ]);
+    const result = await runEditor({ client, entries, files: files() });
+    const { body } = buildPr({
+      result,
+      entries,
+      read: { streamer: ["1.10.0"], ios: [], android: [] },
+    });
+    expect(body).not.toMatch(/\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\b/i);
+  });
+
   it.each([
     ["refusal", /refused/],
     ["max_tokens", /max_tokens/],

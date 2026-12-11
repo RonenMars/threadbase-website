@@ -40,6 +40,12 @@ describe("sanitize", () => {
       sanitize("fix [skip-ci] for @octo in #12, mail support@threadbase.sh"),
     ).toBe("fix  for octo in 12, mail support@threadbase.sh");
   });
+
+  it("defangs cross-repo and GH- references too", () => {
+    expect(sanitize("see owner/repo#5 and GH-7, keep &#39;")).toBe(
+      "see owner/repo5 and GH 7, keep &#39;",
+    );
+  });
 });
 
 describe("isAllowedPath", () => {
@@ -354,6 +360,21 @@ describe("validateChange", () => {
       const errors = validateChange(
         { [MDX]: `${withUrl}\n` },
         { [MDX]: "Docs at https://evil.example/docs here.\n" },
+      );
+      expect(errors.join()).toMatch(/URL/);
+    });
+
+    it.each([
+      ["a protocol-relative link", "See [docs](//evil.example/x)."],
+      ["a relative link", "See [docs](/somewhere-else)."],
+      ["a www. autolink", "See www.evil.example today."],
+      ["an angle autolink", "See <irc://evil.example>."],
+      ["a reference definition", "See [docs].\n\n[docs]: //evil.example/x"],
+      ["a data: URI", "See [x](data:text/html,hi)."],
+    ])("rejects %s added to MDX prose", (_, added) => {
+      const errors = validateChange(
+        { [MDX]: "Plain text.\n" },
+        { [MDX]: `Plain text. ${added}\n` },
       );
       expect(errors.join()).toMatch(/URL/);
     });
