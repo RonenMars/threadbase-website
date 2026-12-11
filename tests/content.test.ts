@@ -292,3 +292,25 @@ describe("privacy policy — push-token claim", () => {
     );
   });
 });
+
+/**
+ * The web app's device-key claim, guarded.
+ *
+ * Section 8 used to say pairing methods that need a secure device key are not
+ * available in the web app. tb-mobile's `services/e2ee/device-key.web.ts`
+ * does encrypted pairing in the browser, keeping the device key in IndexedDB,
+ * and the web build's QR scanner can fetch its decoder from jsDelivr. Both are
+ * Latin tokens that survive translation, so one check covers every locale.
+ */
+describe("privacy policy — web app storage and third parties", () => {
+  it.each(Object.entries(translations))(
+    "%s: section 8 names IndexedDB and jsDelivr",
+    (_locale, catalog) => {
+      const text = catalog.pages.privacy.webDetails
+        .map((detail) => detail.body)
+        .join(" ");
+      expect(text).toContain("IndexedDB");
+      expect(text).toContain("jsDelivr");
+    },
+  );
+});
