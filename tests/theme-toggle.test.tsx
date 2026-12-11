@@ -1,100 +1,76 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// biome-ignore-all lint/suspicious/noDocumentCookie: the tests read and write the theme cookie directly
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { THEME_COOKIE } from "@/lib/theme";
 import en from "@/locales/en.json";
 
 const labels = en.themeSwitcher;
 
-function stubMatchMedia(prefersDark: boolean): void {
-  vi.stubGlobal("matchMedia", () => ({ matches: prefersDark }));
+function trigger(): HTMLElement {
+  return screen.getByRole("button", { name: labels.ariaLabel });
 }
 
 beforeEach(() => {
-  localStorage.clear();
   document.documentElement.className = "dark";
 });
 
 afterEach(() => {
-  vi.unstubAllGlobals();
+  document.cookie = `${THEME_COOKIE}=; path=/; max-age=0`;
 });
 
 describe("ThemeToggle", () => {
-  it("renders one labelled trigger and keeps the menu closed", () => {
+  it("renders one labelled button and stores nothing until clicked", () => {
     render(<ThemeToggle labels={labels} />);
-    const trigger = screen.getByRole("button", { name: labels.ariaLabel });
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("button", { name: labels.light })).toBeNull();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(trigger()).toBeTruthy();
+    expect(document.cookie).not.toContain(THEME_COOKIE);
   });
 
-  it("lists Light, Dark and System, with the system choice pressed by default", () => {
-    stubMatchMedia(true);
+  it.each([
+    ["dark", "light"],
+    ["light", "dark"],
+  ])(
+    "switches from %s to %s on click and stores it in a cookie",
+    (from, to) => {
+      document.documentElement.className = from;
+      render(<ThemeToggle labels={labels} />);
+      fireEvent.click(trigger());
+
+      expect(document.cookie).toContain(`${THEME_COOKIE}=${to}`);
+      expect(document.documentElement).toHaveClass(to);
+      expect(document.documentElement).not.toHaveClass(from);
+    },
+  );
+
+  it("switches back on a second click", () => {
     render(<ThemeToggle labels={labels} />);
-    fireEvent.click(screen.getByRole("button", { name: labels.ariaLabel }));
+    fireEvent.click(trigger());
+    fireEvent.click(trigger());
 
-    expect(screen.getByRole("button", { name: labels.light })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    expect(screen.getByRole("button", { name: labels.dark })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    expect(screen.getByRole("button", { name: labels.system })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-  });
-
-  it("reflects a stored choice when opened", () => {
-    localStorage.setItem(THEME_STORAGE_KEY, "light");
-    render(<ThemeToggle labels={labels} />);
-    fireEvent.click(screen.getByRole("button", { name: labels.ariaLabel }));
-    expect(screen.getByRole("button", { name: labels.light })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-  });
-
-  it("applies and persists a choice, then closes and refocuses the trigger", () => {
-    stubMatchMedia(true);
-    render(<ThemeToggle labels={labels} />);
-    const trigger = screen.getByRole("button", { name: labels.ariaLabel });
-    fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("button", { name: labels.light }));
-
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
-    expect(document.documentElement).toHaveClass("light");
-    expect(document.documentElement).not.toHaveClass("dark");
-    expect(screen.queryByRole("button", { name: labels.light })).toBeNull();
-    expect(trigger).toHaveFocus();
-  });
-
-  it("choosing System clears the stored choice and follows the OS", () => {
-    localStorage.setItem(THEME_STORAGE_KEY, "light");
-    stubMatchMedia(true);
-    render(<ThemeToggle labels={labels} />);
-    fireEvent.click(screen.getByRole("button", { name: labels.ariaLabel }));
-    fireEvent.click(screen.getByRole("button", { name: labels.system }));
-
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
     expect(document.documentElement).toHaveClass("dark");
+    expect(document.cookie).toContain(`${THEME_COOKIE}=dark`);
   });
 
-  it("closes on Escape and returns focus to the trigger", () => {
+  it.each([
+    ["dark", "true"],
+    ["light", "false"],
+  ])("is pressed only while the dark theme is on (%s)", (cls, pressed) => {
+    document.documentElement.className = cls;
     render(<ThemeToggle labels={labels} />);
-    const trigger = screen.getByRole("button", { name: labels.ariaLabel });
-    fireEvent.click(trigger);
-    fireEvent.keyDown(window, { key: "Escape" });
-
-    expect(screen.queryByRole("button", { name: labels.light })).toBeNull();
-    expect(trigger).toHaveFocus();
+    expect(trigger()).toHaveAttribute("aria-pressed", pressed);
   });
 
-  it("closes when the pointer goes down outside", () => {
+  it("updates its pressed state on click and on an outside theme change", async () => {
     render(<ThemeToggle labels={labels} />);
-    fireEvent.click(screen.getByRole("button", { name: labels.ariaLabel }));
-    fireEvent.pointerDown(document.body);
-    expect(screen.queryByRole("button", { name: labels.light })).toBeNull();
+    fireEvent.click(trigger());
+    await waitFor(() =>
+      expect(trigger()).toHaveAttribute("aria-pressed", "false"),
+    );
+
+    document.documentElement.className = "dark";
+    await waitFor(() =>
+      expect(trigger()).toHaveAttribute("aria-pressed", "true"),
+    );
   });
 });
