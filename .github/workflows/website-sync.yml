@@ -1,0 +1,154 @@
+name: Website sync
+
+# Proposes site copy edits from new release notes and opens a PR for review.
+# It never merges, approves or enables auto-merge. Setup, safety model and
+# costs: docs/website-sync.md.
+#
+# Two jobs, each in its own environment limited to `main`:
+# - edit: the only job with the Anthropic key; read-only repo access. Runs the
+#   editor and uploads the change as a patch.
+# - publish: the only job with the GitHub App key. Runs no code from the patch:
+#   it copies the validator out of `main` first, applies the patch, re-checks
+#   it, then pushes `bot/release-sync` and opens the PR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show the proposed diff in the job summary but open no PR. The API calls still cost money.
+        type: boolean
+        default: true
+      count_tokens:
+        description: Only count call 1's input tokens (free) and stop.
+        type: boolean
+        default: false
+  # Off until one reviewed real run. Note that GitHub disables schedules in
+  # public repos after 60 days without repository activity.
+  # schedule:
+  #   - cron: "0 4 * * 0"
+
+concurrency:
+  group: website-sync
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  edit:
+    name: Edit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: website-ai
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      result: ${{ steps.run.outputs.result }}
+      draft: ${{ steps.run.outputs.draft }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run the editor
+        id: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          WEBSITE_SYNC_OUT: ${{ runner.temp }}/website-sync
+          COUNT_TOKENS: ${{ inputs.count_tokens && '--count-tokens' || '' }}
+        run: node scripts/website-sync/run.mjs "$COUNT_TOKENS"
+
+      - name: Re-check the code rules on the working tree
+        if: steps.run.outputs.result == 'edits'
+        run: node scripts/website-sync/validate.mjs
+
+      - name: Package the change
+        if: steps.run.outputs.result == 'edits'
+        run: |
+          git diff --binary > "$RUNNER_TEMP/website-sync/change.patch"
+          {
+            echo '## Diff'
+            echo '````diff'
+            git diff
+            echo '````'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.run.outputs.result == 'edits'
+        with:
+          name: website-sync
+          path: ${{ runner.temp }}/website-sync/
+          retention-days: 7
+
+  publish:
+    name: Open PR
+    needs: edit
+    # A scheduled run has no inputs, so `!inputs.dry_run` is true there.
+    if: needs.edit.outputs.result == 'edits' && !inputs.dry_run && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: website-publish
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The validator is dependency-free, so it runs without npm ci, and it is
+      # copied before the patch is applied, so the patch cannot change it.
+      - name: Copy the validator from main
+        run: cp scripts/website-sync/validate.mjs "$RUNNER_TEMP/validate.mjs"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: website-sync
+          path: ${{ runner.temp }}/website-sync
+
+      - name: Apply the patch and re-check it with the validator from main
+        run: |
+          git apply "$RUNNER_TEMP/website-sync/change.patch"
+          node "$RUNNER_TEMP/validate.mjs"
+
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Push bot/release-sync and open the PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          DRAFT: ${{ needs.edit.outputs.draft }}
+        run: |
+          set -euo pipefail
+          # Checked again here: never overwrite an open bot PR.
+          if [ -n "$(gh pr list --head bot/release-sync --state open --json number --jq '.[].number')" ]; then
+            echo "::notice::A bot/release-sync PR is already open; nothing pushed."
+            exit 0
+          fi
+          bot_id=$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          title=$(cat "$RUNNER_TEMP/website-sync/pr-title.txt")
+          git switch -c bot/release-sync
+          git add -A
+          git commit -m "$title"
+          # The branch belongs to this workflow and has no open PR (checked
+          # above), so a leftover branch from a closed PR is overwritten.
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:bot/release-sync
+          draft_flag=()
+          if [ "$DRAFT" = "true" ]; then draft_flag=(--draft); fi
+          gh pr create --base main --head bot/release-sync --title "$title" \
+            --body-file "$RUNNER_TEMP/website-sync/pr-body.md" "${draft_flag[@]}"

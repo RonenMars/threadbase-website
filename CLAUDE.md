@@ -74,6 +74,8 @@ CI can be skipped for trivial changes by adding `[skip-ci]` to the commit messag
 
 GitHub Actions runs lint, build, and vitest on Node 24 on every push and PR to `main`. Visual regression tests are manual-only (not in CI).
 
+`website-sync.yml` proposes copy edits from release notes as PRs on `bot/release-sync`; its setup, safety rules and state file are in [docs/website-sync.md](docs/website-sync.md).
+
 ## Environment Variables
 
 Copy `.env.example` to `.env.local` and fill in values. `MAILERLITE_API_KEY` is required by `app/api/subscribe/route.ts` (newsletter subscription form).
