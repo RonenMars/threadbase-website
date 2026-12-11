@@ -22,10 +22,11 @@ on:
         description: Only count call 1's input tokens (free) and stop.
         type: boolean
         default: false
-  # Off until one reviewed real run. Note that GitHub disables schedules in
-  # public repos after 60 days without repository activity.
-  # schedule:
-  #   - cron: "0 4 * * 0"
+  # A scheduled run has no inputs, so it is a real run and may open the PR.
+  # GitHub disables schedules in public repos after 60 days without
+  # repository activity.
+  schedule:
+    - cron: "0 4 * * 0"
 
 concurrency:
   group: website-sync

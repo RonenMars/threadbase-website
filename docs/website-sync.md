@@ -62,8 +62,10 @@ From Actions → Website sync → Run workflow, on `main`:
    The job summary shows the proposed PR body and diff.
 3. **Real run** (`dry_run: false`): opens the PR.
 
-The schedule (`0 4 * * 0`, Sundays 04:00 UTC) is committed but commented out.
-Turn it on only after one real run has been reviewed.
+The schedule (`0 4 * * 0`, Sundays 04:00 UTC) is on.
+A scheduled run has no inputs, so it is a real run: it costs money and opens the PR when the model proposes edits.
+It was turned on before any real run had produced a PR, so the first PR it opens is also the first time the publish job runs on real data; review that one closely.
+To turn it off, comment out the `schedule:` block in `.github/workflows/website-sync.yml`.
 GitHub disables scheduled workflows in a public repo after 60 days without repository activity; re-enable it from the Actions tab if that happens.
 
 ## Model and costs
