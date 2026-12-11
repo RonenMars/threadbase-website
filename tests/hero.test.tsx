@@ -160,13 +160,11 @@ describe("Hero", () => {
         expect(play.mock.contexts).toEqual([light]);
       });
 
-      it("is not rendered under reduced motion, where nothing plays", () => {
+      it("is hidden by CSS under reduced motion, keeping the server markup", () => {
         motion.reduced = true;
         playbackSpies();
         renderWithIntl(<Hero />);
-        expect(
-          screen.queryByRole("button", { name: en.home.hero.pauseVideoLabel }),
-        ).not.toBeInTheDocument();
+        expect(pauseButton()).toHaveClass("motion-reduce:hidden");
       });
 
       it.each([

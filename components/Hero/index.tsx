@@ -229,21 +229,21 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
                 <source src={`${base}.mp4`} type="video/mp4" />
               </video>
             ))}
-            {reducedMotion ? null : (
-              <button
-                type="button"
-                aria-label={tHero("pauseVideoLabel")}
-                aria-pressed={paused}
-                onClick={() => setPaused((p) => !p)}
-                className="absolute bottom-3 inset-e-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-bg-secondary/85 text-secondary shadow-lg backdrop-blur transition-[border-color,color] duration-300 ease-out hover:border-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
-              >
-                {paused ? (
-                  <Play aria-hidden="true" size={18} />
-                ) : (
-                  <Pause aria-hidden="true" size={18} />
-                )}
-              </button>
-            )}
+            {/* Always rendered: useReducedMotion is null on the server, so a
+                conditional would break hydration. CSS hides it where nothing plays. */}
+            <button
+              type="button"
+              aria-label={tHero("pauseVideoLabel")}
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+              className="absolute bottom-3 inset-e-3 inline-flex motion-reduce:hidden size-10 items-center justify-center rounded-full border border-border bg-bg-secondary/85 text-secondary shadow-lg backdrop-blur transition-[border-color,color] duration-300 ease-out hover:border-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+            >
+              {paused ? (
+                <Play aria-hidden="true" size={18} />
+              ) : (
+                <Pause aria-hidden="true" size={18} />
+              )}
+            </button>
           </div>
           <p className="sr-only" id="hero-video-description">
             {hero.videoDescription}
