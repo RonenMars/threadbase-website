@@ -30,6 +30,12 @@ export default defineConfig({
           new URL("./tests/mocks/next-intl-server.ts", import.meta.url),
         ),
       },
+      {
+        find: /^fumadocs-mdx\/next$/,
+        replacement: fileURLToPath(
+          new URL("./tests/mocks/fumadocs-mdx-next.ts", import.meta.url),
+        ),
+      },
     ],
     tsconfigPaths: true,
   },
