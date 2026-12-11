@@ -1,6 +1,11 @@
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/Hero";
+import ar from "@/locales/ar.json";
+import en from "@/locales/en.json";
+import he from "@/locales/he.json";
+import ru from "@/locales/ru.json";
 import { renderWithIntl } from "@/tests/test-utils";
 
 const motion = vi.hoisted(() => ({ reduced: false }));
@@ -108,6 +113,80 @@ describe("Hero", () => {
         expect(play.mock.contexts.at(-1)).toBe(light);
       });
       expect(pause.mock.contexts.at(-1)).toBe(dark);
+    });
+    describe("pause control (WCAG 2.2.2)", () => {
+      const pauseButton = () =>
+        screen.getByRole("button", { name: en.home.hero.pauseVideoLabel });
+
+      it("is a keyboard-reachable toggle that pauses and resumes the playing video", () => {
+        const { play, pause } = playbackSpies();
+        renderWithIntl(<Hero />);
+        const [dark] = screen.getAllByLabelText("Threadbase demo");
+        const button = pauseButton();
+
+        expect(button.tagName).toBe("BUTTON");
+        expect(button).toHaveAttribute("aria-pressed", "false");
+
+        pause.mockClear();
+        fireEvent.click(button);
+        expect(button).toHaveAttribute("aria-pressed", "true");
+        expect(pause.mock.contexts).toContain(dark);
+
+        play.mockClear();
+        fireEvent.click(button);
+        expect(button).toHaveAttribute("aria-pressed", "false");
+        expect(play.mock.contexts).toEqual([dark]);
+      });
+
+      it("stays paused across a light/dark video swap", async () => {
+        const { play, pause } = playbackSpies();
+        renderWithIntl(<Hero />);
+        const [dark, light] = screen.getAllByLabelText("Threadbase demo");
+
+        fireEvent.click(pauseButton());
+        play.mockClear();
+        pause.mockClear();
+        document.documentElement.classList.add("light");
+
+        await waitFor(() => {
+          expect(pause.mock.contexts).toEqual(
+            expect.arrayContaining([dark, light]),
+          );
+        });
+        expect(play).not.toHaveBeenCalled();
+        expect(pauseButton()).toHaveAttribute("aria-pressed", "true");
+
+        fireEvent.click(pauseButton());
+        expect(play.mock.contexts).toEqual([light]);
+      });
+
+      it("is not rendered under reduced motion, where nothing plays", () => {
+        motion.reduced = true;
+        playbackSpies();
+        renderWithIntl(<Hero />);
+        expect(
+          screen.queryByRole("button", { name: en.home.hero.pauseVideoLabel }),
+        ).not.toBeInTheDocument();
+      });
+
+      it.each([
+        ["en", en],
+        ["ru", ru],
+        ["he", he],
+        ["ar", ar],
+      ])("has a translated accessible name in %s", (locale, messages) => {
+        playbackSpies();
+        render(
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <Hero />
+          </NextIntlClientProvider>,
+        );
+        const name = messages.home.hero.pauseVideoLabel;
+        expect(name).toBeTruthy();
+        if (locale !== "en")
+          expect(name).not.toBe(en.home.hero.pauseVideoLabel);
+        expect(screen.getByRole("button", { name })).toBeInTheDocument();
+      });
     });
   });
 

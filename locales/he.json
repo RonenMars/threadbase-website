@@ -103,6 +103,7 @@
       "primaryButtonLabel": "קבלו את האפליקציה",
       "videoLabel": "הדגמת Threadbase",
       "scrollCueLabel": "גללו אל היכולות",
+      "pauseVideoLabel": "השהיית סרטון ההדגמה",
       "videoDescription": "הדגמת Threadbase: חיפוש לפי המילים שזוכרים מוצא סשן קודם של סוכן, גם אחרי חודשים ומכל סוכן, בלי לשנות את הטרמינל, וכל המכונות והסוכנים ברשימה אחת",
       "badges": [
         { "label": "iOS · בטא TestFlight" },
