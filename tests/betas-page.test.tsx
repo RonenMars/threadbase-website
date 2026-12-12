@@ -21,10 +21,13 @@ describe("BetasPage", () => {
     renderWithIntl(<BetasPage />);
     const ios = screen.getByRole("link", { name: /join testflight/i });
     const android = screen.getByRole("link", { name: /join android beta/i });
+    const web = screen.getByRole("link", { name: /open the web app/i });
     expect(ios).toHaveAttribute("target", "_blank");
     expect(ios).toHaveAttribute("rel", "noopener noreferrer");
     expect(android).not.toHaveAttribute("target");
     expect(android).not.toHaveAttribute("rel");
+    expect(web).toHaveAttribute("href", "https://app.threadbase.sh");
+    expect(web).toHaveAttribute("target", "_blank");
   });
 
   it("keeps the site footer", () => {

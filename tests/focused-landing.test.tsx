@@ -52,7 +52,7 @@ describe("focused campaign pages", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("keeps only the two source-of-truth beta join links on the sub-page", () => {
+  it("keeps only the two source-of-truth phone beta join links on the sub-page", () => {
     navigation.pathname = "/en/lp/beta";
     const { container } = renderWithIntl(
       <>
@@ -62,7 +62,9 @@ describe("focused campaign pages", () => {
     );
     const anchors = Array.from(container.querySelectorAll("a"));
     expect(anchors.map((anchor) => anchor.getAttribute("href"))).toEqual(
-      BETA_PLATFORM_CONFIG.map((platform) => platform.primaryHref),
+      BETA_PLATFORM_CONFIG.filter(({ id }) => id !== "web").map(
+        (platform) => platform.primaryHref,
+      ),
     );
     for (const anchor of anchors) {
       expect(anchor).toHaveAttribute("target", "_blank");

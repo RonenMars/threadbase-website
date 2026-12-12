@@ -4,6 +4,7 @@ import {
   DeviceMobileCamera,
   AppleLogo,
   ArrowSquareOut,
+  Browser,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -14,6 +15,7 @@ import { getBetasPageContent } from "@/lib/translated-content";
 const PLATFORM_ICONS: Record<string, React.ElementType> = {
   ios: AppleLogo,
   android: DeviceMobileCamera,
+  web: Browser,
 };
 
 export function BetasPage(): React.JSX.Element {
@@ -26,7 +28,7 @@ export function BetasPage(): React.JSX.Element {
       description={content.intro}
       wide
     >
-      <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 xl:grid-cols-3">
         {content.platforms.map((platform, idx) => (
           <PlatformCard key={platform.id} platform={platform} index={idx} />
         ))}

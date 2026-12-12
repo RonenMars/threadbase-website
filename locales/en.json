@@ -73,7 +73,8 @@
     },
     "betaPlatforms": {
       "ios": "iOS TestFlight",
-      "android": "Android beta"
+      "android": "Android beta",
+      "web": "Web beta"
     }
   },
   "footer": {
@@ -89,7 +90,8 @@
       "github": "GitHub",
       "privacy": "Privacy Policy",
       "support": "Support",
-      "issues": "Report a bug"
+      "issues": "Report a bug",
+      "web": "Web app"
     }
   },
   "floatingDock": {
@@ -111,6 +113,9 @@
         },
         {
           "label": "Android · closed testing"
+        },
+        {
+          "label": "Web · beta"
         },
         {
           "label": "macOS · Linux · Windows streamer"
@@ -290,7 +295,7 @@
     },
     "finalCta": {
       "heading": "Leave the desk. Keep the session.",
-      "description": "Join the iOS or Android beta, or subscribe for product updates.",
+      "description": "Join the iOS, Android, or web beta, or subscribe for product updates.",
       "ctaLabel": "Join the Beta",
       "newsletter": {
         "heading": "Stay in the loop.",
@@ -344,6 +349,9 @@
         },
         {
           "label": "Android — closed beta"
+        },
+        {
+          "label": "Web app — beta"
         }
       ],
       "operatorNote": "Configure Claude CLI flags per machine from the phone, switch model and effort mid-session, back up and restore streamer metadata, and check server and notification health without opening a terminal."
@@ -353,7 +361,7 @@
     "betas": {
       "kicker": "Threadbase beta programs",
       "headline": "Join the Beta",
-      "intro": "Threadbase is available in early access on both iOS and Android. Pick your platform and get the mobile companion for Claude Code, Codex, and GitHub Copilot on your device.",
+      "intro": "Threadbase is available in early access on iOS, Android, and the web. Pick your platform and get the companion for Claude Code, Codex, and GitHub Copilot on your phone or in your browser.",
       "platforms": [
         {
           "eyebrow": "iOS · TestFlight",
@@ -394,6 +402,27 @@
             {
               "title": "Opt in on Google Play",
               "body": "On your Android device, follow the opt-in link on the beta page, tap \"Become a tester\", then install from the Play Store."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Web · Browser",
+          "name": "Web Beta",
+          "tagline": "Open at app.threadbase.sh",
+          "description": "The web app is Threadbase running in your browser. There is nothing to install and no invite, but each streamer needs an HTTPS address and has to allow the web app first.",
+          "primaryCta": "Open the web app",
+          "steps": [
+            {
+              "title": "Put the streamer behind HTTPS",
+              "body": "Use an HTTPS tunnel or proxy, such as Cloudflare Tunnel or Tailscale Serve. Browsers block the web app from calling a plain http address."
+            },
+            {
+              "title": "Allow the web app",
+              "body": "Add browser_cors: https://app.threadbase.sh to ~/.threadbase/server.yaml, then restart the streamer. A restart ends live sessions."
+            },
+            {
+              "title": "Open it and pair",
+              "body": "Open the web app and pair with the QR code or pairing link from your streamer. Encrypted pairing needs streamer 1.92.0 or newer."
             }
           ]
         }
@@ -796,6 +825,7 @@
       "subheadline": "Monitor and control your existing AI coding sessions from your phone.",
       "ctaLabel": "Join the beta",
       "betaHeading": "Pick your phone. Join the beta.",
+      "betaIntro": "Threadbase is available in early access on both iOS and Android. Pick your platform and get the mobile companion for Claude Code, Codex, and GitHub Copilot on your device.",
       "strengths": [
         {
           "title": "Your existing sessions. Anywhere.",

@@ -10,6 +10,7 @@ describe("FinalCta", () => {
     expect(
       screen.getByRole("button", { name: "Join the Beta" }),
     ).toHaveAttribute("href", "/betas");
+    expect(screen.getByText(/iOS, Android, or web beta/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText("you@company.com")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Subscribe" }),

@@ -13,14 +13,14 @@ import {
   Bug,
   ArrowUpRight,
 } from "lucide-react";
-import { AppleLogo, AndroidLogo } from "@phosphor-icons/react";
+import { AppleLogo, AndroidLogo, Browser } from "@phosphor-icons/react";
 import { Divide as Hamburger } from "hamburger-react";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, type Locale, getTextDirection } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import type { NavLink } from "@/lib/content";
+import { WEB_APP_URL, type BetaPlatform, type NavLink } from "@/lib/content";
 import { getNavLinks } from "@/lib/translated-content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -141,6 +141,12 @@ function SiteNavMenu(): React.JSX.Element {
           href: "/android-beta",
           Icon: AndroidLogo,
         },
+        {
+          id: "web",
+          label: t("betaPlatforms.web"),
+          href: WEB_APP_URL,
+          Icon: Browser,
+        },
       ] as const,
     [t],
   );
@@ -199,18 +205,17 @@ function SiteNavMenu(): React.JSX.Element {
 
   const close = useCallback(() => setOpen(false), []);
 
-  // On mobile, replace "Beta Programs" with two platform-specific items in priority order
+  // On mobile, replace "Beta Programs" with platform-specific items in priority order
   const navLinks = React.useMemo(() => {
     if (mobilePlatform === "desktop") return links;
 
-    const [primary, secondary] =
-      mobilePlatform === "android"
-        ? [betaPlatforms[1], betaPlatforms[0]]
-        : [betaPlatforms[0], betaPlatforms[1]];
+    const [ios, android, web] = betaPlatforms;
+    const ordered =
+      mobilePlatform === "android" ? [android, ios, web] : betaPlatforms;
 
     return links.flatMap((link) => {
       if (!link.betaIcons) return [link];
-      return [primary, secondary].map((platform) => ({
+      return ordered.map((platform) => ({
         id: "betas" as const,
         label: platform.label,
         href: platform.href,
@@ -349,7 +354,7 @@ function NavPanelItem({
   isDesktop: boolean;
   itemVariants: ReturnType<typeof getItemVariants>;
   betaPlatforms: ReadonlyArray<{
-    id: "ios" | "android";
+    id: BetaPlatform["id"];
     label: string;
     href: string;
     Icon: React.ElementType;

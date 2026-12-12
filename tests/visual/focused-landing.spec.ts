@@ -73,7 +73,7 @@ for (const { locale, width } of [
         ),
       ),
     ).toEqual(
-      BETA_PLATFORM_CONFIG.map((platform) =>
+      BETA_PLATFORM_CONFIG.filter(({ id }) => id !== "web").map((platform) =>
         locale !== "en" && platform.primaryHref.startsWith("/")
           ? `/${locale}${platform.primaryHref}`
           : platform.primaryHref,

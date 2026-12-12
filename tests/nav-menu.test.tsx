@@ -176,6 +176,10 @@ describe("NavMenu", () => {
       const ios = screen.getByRole("link", {
         name: enTranslations.nav.betaPlatforms.ios,
       });
+      const web = screen.getByRole("link", {
+        name: enTranslations.nav.betaPlatforms.web,
+      });
+      expect(web).toHaveAttribute("href", "https://app.threadbase.sh");
 
       // Each row is one <li>; the icon is the row's own svg, not a shared ancestor's.
       const iconOf = (link: HTMLElement): string | undefined =>
@@ -183,11 +187,13 @@ describe("NavMenu", () => {
 
       const androidIcon = iconOf(android);
       const iosIcon = iconOf(ios);
+      const webIcon = iconOf(web);
 
       expect(androidIcon).toBeDefined();
       expect(iosIcon).toBeDefined();
+      expect(webIcon).toBeDefined();
       // Both rows resolved to the generic Beaker before the per-platform icon fix.
-      expect(androidIcon).not.toBe(iosIcon);
+      expect(new Set([androidIcon, iosIcon, webIcon]).size).toBe(3);
     });
   });
 });
