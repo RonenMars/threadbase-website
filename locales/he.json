@@ -2,12 +2,12 @@
   "metadata": {
     "site": {
       "title": "Threadbase — ממשיכים עם Claude Code, Codex, ו-GitHub Copilot",
-      "description": "צפו, חדשו, אשרו, חפשו והגיבו לסשנים של Claude Code, Codex, ו-GitHub Copilot מהטלפון — בכל המכונות שחוברו."
+      "description": "צפו, חדשו, אשרו, חפשו והגיבו לסשנים של Claude Code, Codex, ו-GitHub Copilot מהטלפון או מהדפדפן — בכל המכונות שחוברו."
     },
     "routes": {
       "betas": {
         "title": "Threadbase — תוכניות בטא",
-        "description": "הצטרפו לבטא של Threadbase ב-iOS דרך TestFlight או ב-Android דרך Google Play. קבלו גישה מוקדמת לאפליקציית הליווי הניידת של Claude Code, Codex, ו-GitHub Copilot."
+        "description": "הצטרפו לבטא של Threadbase ב-iOS דרך TestFlight, ב-Android דרך Google Play או בווב ב-app.threadbase.sh. קבלו גישה מוקדמת לאפליקציית הליווי של Claude Code, Codex, ו-GitHub Copilot."
       },
       "androidBeta": {
         "title": "Threadbase — בטא Android",
@@ -15,7 +15,7 @@
       },
       "solutions": {
         "title": "Threadbase — משטחים נוספים",
-        "description": "משטחי Electron, VS Code ו-IntelliJ עבור Threadbase. בקרוב."
+        "description": "אפליקציית הווב של Threadbase כבר בבטא. משטחי Electron, VS Code ו-IntelliJ עבור Threadbase — בקרוב."
       },
       "support": {
         "title": "תמיכה — Threadbase",
@@ -463,7 +463,7 @@
     "solutions": {
       "eyebrow": "משטחים נוספים",
       "heading": "משטחים נוספים",
-      "body": "Threadbase מספק גם משטחי Electron, VS Code ו-IntelliJ. העמוד הייעודי שלהם יגיע בקרוב.",
+      "body": "Threadbase רץ גם בדפדפן, בבטא, ב-app.threadbase.sh, ומספק גם משטחי Electron, VS Code ו-IntelliJ. העמוד הייעודי שלהם יגיע בקרוב.",
       "backLink": "חזרה ל-Threadbase"
     },
     "support": {
@@ -476,22 +476,22 @@
       "contactAfterEmail": ". אנחנו קוראים את הודעות התמיכה ישירות, ונשתמש בכתובת האימייל רק כדי להשיב לבקשה.",
       "topicsHeading": "במה אפשר לעזור",
       "topics": [
-        "שאלות על התקנה או חיבור של אפליקציית Threadbase",
-        "עזרה עם ה-streamer השולחני, חיבור ב-QR או חיבורים לשרתים",
+        "שאלות על התקנה או חיבור של אפליקציית Threadbase, או על פתיחת אפליקציית הווב",
+        "עזרה עם ה-streamer השולחני, חיבור ב-QR או חיבורים לשרתים, כולל HTTPS וגישה מהדפדפן (CORS) לאפליקציית הווב",
         "דיווחי באגים, קריסות, בעיות נוטיפיקציות או התנהגות לא צפויה",
-        "שאלות פרטיות, טיפול בנתונים ותמיכת App Store"
+        "שאלות פרטיות, טיפול בנתונים ותמיכת App Store או Google Play"
       ],
       "requestHeading": "מה לכלול",
       "requestIntro": "אפשר לשלוח הודעה קצרה, אבל הפרטים האלה עוזרים לנו לבדוק מהר יותר:",
       "requestDetails": [
-        "דגם המכשיר וגרסת iOS",
+        "דגם המכשיר וגרסת iOS או Android, ובאפליקציית הווב: הדפדפן, הגרסה שלו ומערכת ההפעלה",
         "גרסת אפליקציית Threadbase, אם ידועה",
         "מה ניסיתם לעשות",
         "כל הודעת שגיאה שהופיעה",
         "האם הבעיה קורה בכל פעם או רק לפעמים"
       ],
       "privacyHeading": "פרטיות ונתונים",
-      "privacyBeforeLink": "Threadbase הוא לקוח דק ל-streamers שאתם מארחים בעצמכם. כברירת מחדל האפליקציה מתחברת ישירות אליהם; ממסר אופציונלי נמצא בבטא, וגרסאות יציבות של ה-streamer משאירות אותו כבוי. האפליקציה לא מפעילה שירות אנליטיקה, איסוף דיווחי קריסות או טלמטריה משלה. קראו את",
+      "privacyBeforeLink": "Threadbase הוא לקוח דק ל-streamers שאתם מארחים בעצמכם. כברירת מחדל האפליקציה מתחברת ישירות אליהם; ממסר אופציונלי נמצא בבטא, וגרסאות יציבות של ה-streamer משאירות אותו כבוי. אנחנו מארחים את הקבצים של אפליקציית הווב, אבל הסשנים שלכם לעולם לא עוברים דרך השרת המארח. באפליקציה אין אנליטיקת מוצר, והיא שולחת דיווחי קריסה רק אם הפעלתם אבחון אנונימי או שלחתם דיווח בעצמכם; אפליקציית הווב לא שולחת אותם כלל. קראו את",
       "privacyLink": "מדיניות הפרטיות",
       "privacyAfterLink": "לסיכום המלא של הטיפול בנתונים.",
       "supportEmailLabel": "אימייל תמיכה:"
