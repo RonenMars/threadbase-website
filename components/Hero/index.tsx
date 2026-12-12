@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { HeroContent } from "@/lib/content";
+import { WEB_APP_URL, type HeroContent } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import { getHeroContent } from "@/lib/translated-content";
 import { GlitchTitle } from "./GlitchTitle";
@@ -67,7 +67,7 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
       ? "https://threadbase.sh/android-beta"
       : platform === "ios"
         ? (primaryCta?.href ?? "https://testflight.apple.com/join/FqdM3mFK")
-        : "https://threadbase.sh/betas";
+        : WEB_APP_URL;
 
   // Reduced motion: nothing plays, the poster stays. Paused (WCAG 2.2.2): the same.
   useEffect(() => {

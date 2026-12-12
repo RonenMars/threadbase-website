@@ -35,7 +35,7 @@ describe("Hero", () => {
     const root = screen.getByRole("banner") ?? document.body;
     expect(root.textContent).toContain("Find what your agents already solved.");
     expect(root.textContent).toContain(
-      "One searchable history of every coding-agent session on your machines. Approve and answer from your phone.",
+      "One searchable history of every coding-agent session on your machines. Approve and answer from your phone or browser.",
     );
   });
 
@@ -210,7 +210,7 @@ describe("Hero", () => {
   it("renders both CTAs", () => {
     renderWithIntl(<Hero />);
     const betaCta = screen.getByRole("button", { name: /get the app/i });
-    expect(betaCta).toHaveAttribute("href", "https://threadbase.sh/betas");
+    expect(betaCta).toHaveAttribute("href", "https://app.threadbase.sh");
     const streamerCta = screen.getByRole("button", {
       name: /install the streamer/i,
     });
