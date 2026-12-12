@@ -133,6 +133,19 @@ describe("i18n content catalogs", () => {
     );
   });
 
+  // The quick-tunnel script only proves a test page loads, then tears down, and
+  // it is not in the npm package, so it must not be sold as remote access.
+  it("does not promise a bundled tunnel, and states the web app's requirements in every locale", () => {
+    for (const [locale, { home }] of Object.entries(translations)) {
+      expect(JSON.stringify(home), locale).not.toMatch(/quick[- ]tunnel/i);
+      const streamerCon = home.honestCons.items[1].description;
+      for (const fact of ["HTTPS", "browser_cors", "1.92.0"]) {
+        expect(streamerCon, locale).toContain(fact);
+      }
+      expect(home.faq.items, locale).toHaveLength(10);
+    }
+  });
+
   it("disclaims every AI tool vendor the product names, in every locale", () => {
     for (const [locale, catalog] of Object.entries(translations)) {
       for (const vendor of ["Anthropic", "OpenAI", "Cursor"]) {
