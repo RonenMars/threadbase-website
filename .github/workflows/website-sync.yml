@@ -63,6 +63,10 @@ jobs:
         id: run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional: with both keys set, the model calls are traced in Langfuse.
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           WEBSITE_SYNC_OUT: ${{ runner.temp }}/website-sync
           COUNT_TOKENS: ${{ inputs.count_tokens && '--count-tokens' || '' }}

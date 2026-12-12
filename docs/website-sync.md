@@ -46,6 +46,7 @@ The defences do not rely on the model behaving:
 2. **Environments** (repo Settings → Environments), both with deployment branches limited to `main`:
    - `website-ai`: secret `ANTHROPIC_API_KEY`.
    - `website-publish`: variable `RELEASE_SYNC_APP_CLIENT_ID`, secret `RELEASE_SYNC_APP_PRIVATE_KEY` (the whole `.pem`).
+     It must be the `.pem` the GitHub App's Credentials page gives (`BEGIN RSA PRIVATE KEY`), not an OpenSSH key: `actions/create-github-app-token` rejects that format.
 3. **State file:** before merging this workflow, check that `.github/website-sync-state.json` still holds the latest streamer version and mobile builds, and update it if they moved, so the first run starts from now.
 
 The `main` ruleset needs no change: the App pushes `bot/release-sync`, not `main`, and the PR is merged by hand.
@@ -74,6 +75,14 @@ All three calls use `claude-opus-5-5` with adaptive thinking (effort high for wr
 They send the `server-side-fallback-2026-07-01` beta with `fallbacks: "default"`: if the model declines a request, the API retries it on its default fallback model.
 The model that actually answered is shown per call in the usage table.
 A refusal or a `max_tokens` stop fails the run.
+
+## Reading the model conversation (Langfuse)
+
+Optional tracing sends each model call's prompt, reply and token counts to Langfuse, grouped as one `website-sync` trace per run with a link back to the Actions run.
+It is off unless both keys are set, and a tracing failure only logs a warning.
+To turn it on, add to the `website-ai` environment the secrets `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` and, for the EU or US region or a self-hosted server, the variable `LANGFUSE_BASE_URL`.
+What leaves the runner is the same public release notes and site copy that already go to Anthropic, never visitor data.
+`count_tokens` runs make no model call, so they send no trace.
 
 The site's privacy policy is unaffected: the workflow sends Anthropic only public release notes and site copy, never visitor data.
 

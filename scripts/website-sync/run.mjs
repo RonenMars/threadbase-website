@@ -23,6 +23,7 @@ import {
   writerRequest,
 } from "./editor.mjs";
 import { collectEntries, fetchAllReleases } from "./sources.mjs";
+import { initTracing, shutdownTracing } from "./trace.mjs";
 import {
   checkState,
   LOCALE_FILES,
@@ -122,7 +123,13 @@ async function main() {
     return output("result", "counted");
   }
 
-  const result = await runEditor({ client, entries, files });
+  await initTracing();
+  let result;
+  try {
+    result = await runEditor({ client, entries, files });
+  } finally {
+    await shutdownTracing();
+  }
   if (result.status === "no-edits") {
     // No PR and no state change: the same entries are re-read next run.
     summary(

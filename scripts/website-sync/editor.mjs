@@ -3,6 +3,7 @@
 // tests can use a fake one.
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { startGeneration } from "./trace.mjs";
 import { applyEdits, sanitize, ValidationError } from "./validate.mjs";
 
 export const MODEL = "claude-opus-5-5";
@@ -90,6 +91,7 @@ export function writerRequest(entries, files, feedback = []) {
 
 async function callModel(client, step, { system, content, schema, effort }) {
   const format = betaZodOutputFormat(schema);
+  const generation = startGeneration(step, { model: MODEL, system, content });
   const msg = await client.beta.messages
     .stream({
       model: MODEL,
@@ -102,6 +104,17 @@ async function callModel(client, step, { system, content, schema, effort }) {
       messages: [{ role: "user", content }],
     })
     .finalMessage();
+  generation.end(
+    msg.content
+      .filter((b) => b.type === "text")
+      .map((b) => b.text)
+      .join(""),
+    {
+      input: msg.usage.input_tokens,
+      output: msg.usage.output_tokens,
+      cache_read_input_tokens: msg.usage.cache_read_input_tokens ?? 0,
+    },
+  );
   if (msg.stop_reason === "refusal")
     throw new ModelStopError(
       `${step}: the model refused (${msg.stop_details?.category ?? "no category"})`,
