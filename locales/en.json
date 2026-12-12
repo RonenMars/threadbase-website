@@ -106,13 +106,23 @@
       "pauseVideoLabel": "Pause the demo video",
       "videoDescription": "Threadbase demo: search by the words you remember to find a past agent session, even months later and from any agent, without changing your terminal, with every machine and agent in one list",
       "badges": [
-        { "label": "iOS · TestFlight beta" },
-        { "label": "Android · closed testing" },
-        { "label": "macOS · Linux · Windows streamer" }
+        {
+          "label": "iOS · TestFlight beta"
+        },
+        {
+          "label": "Android · closed testing"
+        },
+        {
+          "label": "macOS · Linux · Windows streamer"
+        }
       ],
       "ctas": [
-        { "label": "Join TestFlight" },
-        { "label": "Install the streamer" }
+        {
+          "label": "Join TestFlight"
+        },
+        {
+          "label": "Install the streamer"
+        }
       ]
     },
     "howItWorks": {
@@ -179,16 +189,16 @@
     },
     "security": {
       "heading": "Your streamer. Threadbase can't read your sessions.",
-      "description": "Threadbase runs on a streamer you install, and by default your phone talks straight to it — no Threadbase server in between. Sessions are end-to-end encrypted by default — Noise IK, X25519 and ChaCha20-Poly1305 — between your phone and each streamer. Every phone gets its own scoped credentials. Revoke one, and it's gone. Verify a machine's fingerprint with tb-streamer identity before you trust it.",
+      "description": "Threadbase runs on a streamer you install, and by default your phone talks straight to it — no Threadbase server in between. Sessions are end-to-end encrypted by default — Noise IK, X25519 and ChaCha20-Poly1305 — between your phone or browser and each streamer. Every phone or browser gets its own scoped credentials. Revoke one, and it's gone. Verify a machine's fingerprint with tb-streamer identity before you trust it.",
       "cantSeeHeading": "What we can't see",
       "cantSee": [
-        "Your prompts, transcripts, approvals, and files are never readable by Threadbase. They don't touch a Threadbase server unless you turn on the optional relay, and even then they pass through it only as encrypted bytes.",
+        "Your prompts, transcripts, approvals, and files are never readable by Threadbase. We host the web app's static files, but your session traffic goes only to your own streamer, unless you turn on the optional relay, and even then it passes through only as encrypted bytes.",
         "No analytics in the app. On this website, Google Analytics runs only if you accept its banner, and Vercel Analytics counts visits without cookies.",
         "Anonymous diagnostics — crash reports and basic stability data — are off by default and only ever sent because you switched them on.",
         "Feedback you write in Settings goes out when you tap send, and nothing else does.",
-        "Keys live in the Keychain and Keystore."
+        "On iOS and Android, keys live in the Keychain and Keystore. In the web app they live in your browser's storage, which protects them less."
       ],
-      "scopeNote": "This boundary describes the coding-session path. Pairing, notification delivery, and the local coding-agent process are separate parts of the architecture. The optional Threadbase Relay is a side service for people who want the simplest setup, with no tunnel, port forwarding, or VPN; it is off by default. If you turn it on, it can see that a connection happened — your IP address, timing, and sizes — but not what is inside it. The privacy policy has the details.",
+      "scopeNote": "This boundary describes the coding-session path. Pairing, notification delivery, and the local coding-agent process are separate parts of the architecture. So is the web app's code: we host it at app.threadbase.sh, and although that host never receives your sessions, whoever controls it could change the code your browser loads. The optional Threadbase Relay is a side service for people who want the simplest setup, with no tunnel, port forwarding, or VPN; it is off by default. If you turn it on, it can see that a connection happened — your IP address, timing, and sizes — but not what is inside it. The privacy policy has the details.",
       "highlights": [
         "End-to-end encrypted by default",
         "Per-device credentials, one-tap revoke",
@@ -207,15 +217,15 @@
         },
         {
           "title": "You run the streamer",
-          "description": "Install the local streamer on every machine you want to reach and keep it accessible from your phone. Reaching it from outside your network is on you — a Cloudflare quick-tunnel helper is included, a guided setup isn’t yet."
+          "description": "Install the local streamer on every machine you want to reach and keep it accessible from your phone. Reaching it from outside your network is on you: bring your own tunnel, such as Cloudflare or Tailscale, or turn on the optional relay. The web app always needs an HTTPS address, its origin allowed in browser_cors, and streamer 1.92.0 or newer for encrypted pairing, and it can't use the relay yet."
         },
         {
           "title": "Distribution is still beta",
-          "description": "iOS ships through TestFlight; Android ships through closed testing on Google Play."
+          "description": "iOS ships through TestFlight; Android ships through closed testing on Google Play. The web app at app.threadbase.sh needs no invite, but it is a beta too."
         },
         {
           "title": "Platform edges",
-          "description": "On Windows, sessions started outside Threadbase can’t report their working directory. Homebrew on Linux is x86_64 only — use npm on arm64. iOS Live Activities are opt-in on the streamer and need your own APNs credentials."
+          "description": "On Windows, sessions started outside Threadbase can’t report their working directory. Homebrew on Linux is x86_64 only — use npm on arm64. iOS Live Activities are opt-in on the streamer and need your own APNs credentials. The web app has no push notifications, Live Activities, or biometric lock, and it keeps API keys in the browser's local storage."
         },
         {
           "title": "Some prompts still need the terminal",
@@ -242,19 +252,35 @@
         },
         {
           "question": "Do I have to open ports?",
-          "answer": "No. Pairing over your LAN works out of the box. A bundled Cloudflare quick-tunnel helper gets you off-LAN without touching your router."
+          "answer": "No. Pairing over your LAN works out of the box in the phone app. From another network, use a tunnel you set up, such as Cloudflare or Tailscale, or turn on the optional relay. Neither touches your router."
         },
         {
           "question": "What if my phone is offline when the agent asks?",
-          "answer": "The push waits, and the session waits. Nothing times out because your phone was offline — open the app and you'll see what happened."
+          "answer": "The push waits, and the session waits. Nothing times out because your phone was offline — open the app and you'll see what happened. The web app has no push, so open it to see what's waiting."
         },
         {
           "question": "Which platforms run the streamer?",
           "answer": "macOS, Linux, and Windows. See the honest list above for the platform-specific edges."
         },
         {
+          "question": "Is there a web version?",
+          "answer": "Yes, a beta at app.threadbase.sh. It is the Threadbase app running in your browser, and it talks to the streamers you run. Each streamer needs an HTTPS address and has to allow the web app first: add browser_cors: https://app.threadbase.sh to ~/.threadbase/server.yaml, then restart the streamer. A restart ends live sessions."
+        },
+        {
+          "question": "Which browsers does the web app support?",
+          "answer": "Encrypted pairing needs Chrome or Edge 133, Firefox 130, or Safari 17, or anything newer. A browser that can't hold the encryption key is refused, not paired without encryption. Voice dictation depends on your browser's own speech recognition."
+        },
+        {
+          "question": "Is the web app end-to-end encrypted?",
+          "answer": "Yes, when you pair with the QR code or pairing link: it uses the same Noise handshake as the phone app and needs streamer 1.92.0 or newer. Adding a streamer by typing its URL and API key skips that handshake and relies on HTTPS alone. Your browser also loads the app's code from our host, so whoever controls that host could change it. You can host the web build yourself to avoid that."
+        },
+        {
+          "question": "Can the web app reach a streamer on my LAN?",
+          "answer": "Only over HTTPS. Browsers block a secure page from calling a plain http address such as http://192.168.1.5:8766, so put the streamer behind an HTTPS tunnel or proxy, such as Cloudflare Tunnel or Tailscale Serve. The phone app can use the LAN address directly."
+        },
+        {
           "question": "Why is Sentry in the app?",
-          "answer": "Two things you control: the feedback form in Settings, and Anonymous diagnostics — crash reports and basic stability data tagged with a random installation ID, off by default. Nothing is sent until you turn it on or tap send."
+          "answer": "Two things you control: the feedback form in Settings, and Anonymous diagnostics — crash reports and basic stability data tagged with a random installation ID, off by default. Nothing is sent until you turn it on or tap send. The web app sends nothing to Sentry."
         },
         {
           "question": "What does it cost?",
@@ -310,9 +336,15 @@
         "#    Pair each from the same app. Swipe between sessions."
       ],
       "links": [
-        { "label": "Linux" },
-        { "label": "Windows" },
-        { "label": "Android — closed beta" }
+        {
+          "label": "Linux"
+        },
+        {
+          "label": "Windows"
+        },
+        {
+          "label": "Android — closed beta"
+        }
       ],
       "operatorNote": "Configure Claude CLI flags per machine from the phone, switch model and effort mid-session, back up and restore streamer metadata, and check server and notification health without opening a terminal."
     }
@@ -595,7 +627,7 @@
         },
         {
           "label": "What is stored in your browser.",
-          "body": "The web app stores your streamer URLs and API keys in your browser's local storage on your device. Browser local storage is not a secure credential store: the operating system's secure credential storage does not protect it, and other software or people with access to your browser profile may be able to read it. If you pair with encryption, the web app also creates a device key and keeps it in your browser's IndexedDB storage, in a form the page's own code cannot export. Safari and every browser on iOS cannot keep a key that way, so there it is stored wrapped by a second key the browser holds. Code running on the web app's site could copy a key stored that way, and the app warns you when this applies. The browser loads the web app's code from Vercel each time you open it, so a change to that code, by us or by anyone who gained control of where it is hosted, would change what it does with these credentials."
+          "body": "The web app stores your streamer URLs, API keys, and per-device access tokens in your browser's local storage on your device. Browser local storage is not a secure credential store: the operating system's secure credential storage does not protect it, and other software or people with access to your browser profile may be able to read it. If you pair with encryption, the web app also creates a device key and keeps it in your browser's IndexedDB storage, in a form the page's own code cannot export. Safari and every browser on iOS cannot keep a key that way, so there it is stored wrapped by a second key the browser holds. Code running on the web app's site could copy a key stored that way, and the app warns you when this applies. The browser loads the web app's code from Vercel each time you open it, so a change to that code, by us or by anyone who gained control of where it is hosted, would change what it does with these credentials."
         },
         {
           "label": "What works differently in the web app.",
@@ -643,10 +675,10 @@
         "Your prompts and draft prompts.",
         "Claude Code, Codex, GitHub Copilot, and other agent conversation content.",
         "Terminal output and session content, apart from the prompt-derived title and truncated terminal excerpt an iOS Live Activity carries, described in section 2.",
-        "Your streamer URLs, API keys, and pairing credentials (in the iOS Keychain / Android Keystore). In the web app they are kept in your browser's local storage instead, which is not a secure credential store (section 8).",
+        "Your streamer URLs, API keys, per-device access tokens, and encryption device keys (in the iOS Keychain / Android Keystore). In the web app, your browser's local storage holds them instead, which is not a secure credential store, except for the encryption device key, which is kept in IndexedDB (section 8).",
         "Your session names, favorites, and app settings."
       ],
-      "uninstallBody": "Uninstalling the app removes the Threadbase data stored in the app's own container. Some credentials held by the operating system's secure credential storage — such as the iOS Keychain — can survive an uninstall and be restored if you reinstall; to delete a server's credentials, remove that server inside the app first. Crash reports or feedback you submitted before uninstalling are not stored on your device and are governed by the retention terms above.",
+      "uninstallBody": "Uninstalling the app removes the Threadbase data stored in the app's own container. Some credentials held by the operating system's secure credential storage — such as the iOS Keychain — can survive an uninstall and be restored if you reinstall; to delete a server's credentials, first choose Forget this device for that server inside the app, then remove the server. Crash reports or feedback you submitted before uninstalling are not stored on your device and are governed by the retention terms above.",
       "notCollectHeading": "What we do not collect",
       "notCollectBody": "This paragraph describes the Threadbase apps. The threadbase.sh website is covered separately in section 9. Threadbase does not use advertising, tracking, fingerprinting, or behavioral telemetry. It does not include a product-analytics SDK. It does not automatically capture your screen, console output, or network request contents. With Anonymous diagnostics enabled, only fixed API route templates and response byte counts are collected as described in section 3. The only data that leaves your device is the core streamer traffic you direct (which, if you turn on the optional relay, passes through it end-to-end encrypted, as described in section 7), the optional push-notification token, and only with your action or opt-in consent, the crash reports, feedback, screenshots, diagnostics, and newsletter subscription described above. Separately, when Live Activities are enabled, the streamer sends the prompt-derived title and terminal excerpt described in section 2 to Apple's push service; that data travels from your streamer, not from your device. In the web app there is no push token, crash reporting, or diagnostics; loading it sends Vercel the request details described in section 8.",
       "localLogsHeading": "Local streamer operational logs",
@@ -695,7 +727,10 @@
           "permission": "Photo library",
           "why": "Attaching photos from your library to your sessions, and attaching a screenshot to feedback."
         },
-        { "permission": "Microphone", "why": "Dictating prompts by voice." },
+        {
+          "permission": "Microphone",
+          "why": "Dictating prompts by voice."
+        },
         {
           "permission": "Speech recognition",
           "why": "Converting your speech to text. On iOS Threadbase requests on-device recognition, subject to the device's available speech model; on Android it uses the system speech service and may send audio to Google."
@@ -710,15 +745,15 @@
         },
         {
           "permission": "Browser permissions (web app)",
-          "why": "In the web app, your browser asks before Threadbase can use the camera (scanning a QR code, attaching photos), the microphone (dictation), or notifications, and you can withdraw each one in the browser's site settings. Choosing a photo uses the browser's file picker. The web app never asks for biometrics."
+          "why": "In the web app, your browser asks before Threadbase can use the camera (scanning a QR code), the microphone (dictation), or notifications, and you can withdraw each one in the browser's site settings. Choosing a photo uses the browser's file picker. The web app never asks for biometrics."
         }
       ],
       "controlHeading": "Your control",
       "yourControl": [
         "Anonymous diagnostics is off by default; enable or disable it any time in Settings.",
         "Feedback and exported diagnostics are sent when you initiate them; optional automatic diagnostics, including API route templates and response sizes, require your consent.",
-        "Removing a server deletes its credentials from your device, and asks that streamer to delete its push token — though not if the streamer is unreachable at that moment. To be certain, go to Paired devices in Settings and revoke the device — that deletes its push token immediately, right from the app.",
-        "Uninstalling the app removes the data stored in its own container; credentials held by the operating system's secure credential storage, such as the iOS Keychain, can survive it — remove a server in the app to delete its credentials.",
+        "Removing a server deletes its API key and access token from your device but keeps its encryption device key; to delete that key too, choose Forget this device on the Server Status screen before you remove the server. Removing a server also asks that streamer to delete its push token — though not if the streamer is unreachable at that moment. To be certain, go to Paired devices in Settings and revoke the device — that deletes its push token immediately, right from the app.",
+        "Uninstalling the app removes the data stored in its own container; credentials held by the operating system's secure credential storage, such as the iOS Keychain, can survive it — in the app, choose Forget this device for a server and then remove it to delete its credentials.",
         "If you used the web app on a computer other people share, clear this site's data in the browser when you finish. If anyone else could have read the API key, rotate it: in Paired devices in Settings, choose Revoke and rotate key. Devices paired without encryption will need to pair again.",
         "The optional Threadbase Relay is off by default. You turn it on or off on your streamer, and with it off the app reaches your streamer at its own address.",
         "Google Analytics on the website is opt-in, and you can withdraw consent at any time with Cookie settings in the website footer (section 9).",

@@ -4,7 +4,7 @@ import { Faq } from "@/components/Faq";
 import { renderWithIntl } from "@/tests/test-utils";
 
 describe("Faq", () => {
-  it("renders six questions and a support link", () => {
+  it("renders ten questions, including the four web-app ones, and a support link", () => {
     renderWithIntl(<Faq />);
     expect(
       screen.getByRole("heading", { name: /frequently asked questions/i }),
@@ -19,6 +19,17 @@ describe("Faq", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/why is sentry in the app\?/i)).toBeInTheDocument();
     expect(screen.getByText(/what does it cost\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/is there a web version\?/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/which browsers does the web app support\?/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/is the web app end-to-end encrypted\?/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/can the web app reach a streamer on my lan\?/i),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("term")).toHaveLength(10);
     const supportLink = screen.getByRole("link", { name: /^support$/i });
     expect(supportLink).toHaveAttribute("href", "/support");
   });

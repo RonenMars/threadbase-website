@@ -29,6 +29,16 @@ describe("SecuritySection", () => {
     );
   });
 
+  it("scopes the web app: we host its files, not its traffic, and its keys sit in the browser", () => {
+    renderWithIntl(<SecuritySection />);
+    const text = document.body.textContent;
+    expect(text).toContain("We host the web app's static files");
+    expect(text).toContain("could change the code your browser loads");
+    expect(text).toContain(
+      "In the web app they live in your browser's storage",
+    );
+  });
+
   it("lists what Threadbase can't see", () => {
     renderWithIntl(<SecuritySection />);
     expect(
