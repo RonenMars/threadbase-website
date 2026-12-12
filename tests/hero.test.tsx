@@ -197,10 +197,11 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders 3 platform badges", () => {
+  it("renders 4 platform badges", () => {
     renderWithIntl(<Hero />);
     expect(screen.getByText(/iOS · TestFlight beta/)).toBeInTheDocument();
     expect(screen.getByText(/Android · closed testing/)).toBeInTheDocument();
+    expect(screen.getByText(/Web · beta/)).toBeInTheDocument();
     expect(
       screen.getByText(/macOS · Linux · Windows streamer/),
     ).toBeInTheDocument();

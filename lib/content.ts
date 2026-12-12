@@ -131,7 +131,7 @@ export interface NavLink extends NavLinkConfig {
 }
 
 export interface BetaPlatform {
-  id: "ios" | "android";
+  id: "ios" | "android" | "web";
   eyebrow: string;
   name: string;
   tagline: string;
@@ -172,6 +172,8 @@ export interface AndroidBetaContent {
   closing: string;
 }
 
+export const WEB_APP_URL = "https://app.threadbase.sh";
+
 export const HERO_CTA_CONFIG = [
   {
     href: "https://testflight.apple.com/join/FqdM3mFK",
@@ -202,6 +204,9 @@ export const QUICK_START_LINK_CONFIG = [
   {
     href: "/android-beta",
   },
+  {
+    href: "/betas",
+  },
 ] as const;
 
 export const NAV_LINK_CONFIG = [
@@ -224,7 +229,10 @@ export const NAV_LINK_CONFIG = [
   },
 ] as const satisfies NavLinkConfig[];
 
-export const FOOTER_LINK_CONFIG = NAV_LINK_CONFIG;
+export const FOOTER_LINK_CONFIG = [
+  ...NAV_LINK_CONFIG,
+  { id: "web", href: WEB_APP_URL, external: true },
+] as const;
 
 export const BETA_PLATFORM_CONFIG = [
   {
@@ -234,6 +242,10 @@ export const BETA_PLATFORM_CONFIG = [
   {
     id: "android",
     primaryHref: "/android-beta",
+  },
+  {
+    id: "web",
+    primaryHref: WEB_APP_URL,
   },
 ] as const;
 

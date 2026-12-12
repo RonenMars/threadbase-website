@@ -11,17 +11,19 @@ import {
 export function FocusedBeta(): React.JSX.Element {
   const content = getFocusedLandingContent(useTranslations("pages.lp"));
   const betas = getBetasPageContent(useTranslations("pages.betas"));
+  // This campaign page is for phones ("Pick your phone"); /betas also has the web app.
+  const phones = betas.platforms.filter(({ id }) => id !== "web");
 
   return (
     <PageShell
       kicker={betas.kicker}
       heading={content.betaHeading}
-      description={betas.intro}
+      description={content.betaIntro}
       wide
       showFooter={false}
     >
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        {betas.platforms.map((platform, index) => (
+        {phones.map((platform, index) => (
           <PlatformCard
             key={platform.id}
             platform={platform}

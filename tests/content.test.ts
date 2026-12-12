@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BETA_PLATFORM_CONFIG,
   FEATURE_CONFIG,
   FOOTER_LINK_CONFIG,
   HERO_CTA_CONFIG,
@@ -161,6 +162,7 @@ describe("i18n content catalogs", () => {
       hrefs.some((href) => href.includes("github.com/RonenMars/threadbase")),
     ).toBe(true);
     expect(hrefs).toContain("/betas");
+    expect(hrefs).toContain("https://app.threadbase.sh");
     expect(hrefs).toContain("/docs");
     expect(hrefs).toContain("/blog");
     expect(hrefs.some((href) => href.includes("/issues"))).toBe(true);
@@ -169,6 +171,28 @@ describe("i18n content catalogs", () => {
     expect(QUICK_START_LINK_CONFIG.map((link) => link.href)).toContain(
       "/android-beta",
     );
+  });
+
+  it("gives every beta platform a card, and the web card its setup, in every locale", () => {
+    for (const [locale, catalog] of Object.entries(translations)) {
+      const { platforms } = catalog.pages.betas;
+      expect(platforms, locale).toHaveLength(BETA_PLATFORM_CONFIG.length);
+      const web = platforms[
+        BETA_PLATFORM_CONFIG.findIndex(({ id }) => id === "web")
+      ].steps
+        .map((step) => `${step.title} ${step.body}`)
+        .join(" ");
+      expect(web, locale).toContain("HTTPS");
+      expect(web, locale).toContain("browser_cors: https://app.threadbase.sh ");
+      expect(web, locale).toContain("1.92.0");
+    }
+  });
+
+  // Without a left-to-right mark, RTL text shows "~/.threadbase" as "threadbase./~".
+  it.each(["he", "ar"] as const)("marks home paths as LTR in %s", (locale) => {
+    const copy = JSON.stringify(translations[locale]);
+    expect(copy).toContain("\u200e~/");
+    expect(copy).not.toMatch(/(?<!\u200e)~\//);
   });
 
   // The privacy and support pages .map() over these keys via t.raw(). A key missing

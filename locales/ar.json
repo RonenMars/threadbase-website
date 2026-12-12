@@ -73,7 +73,8 @@
     },
     "betaPlatforms": {
       "ios": "iOS TestFlight",
-      "android": "الإصدار التجريبي لـ Android"
+      "android": "الإصدار التجريبي لـ Android",
+      "web": "الإصدار التجريبي للويب"
     }
   },
   "footer": {
@@ -89,7 +90,8 @@
       "github": "GitHub",
       "privacy": "سياسة الخصوصية",
       "support": "الدعم",
-      "issues": "الإبلاغ عن خطأ"
+      "issues": "الإبلاغ عن خطأ",
+      "web": "تطبيق الويب"
     }
   },
   "floatingDock": {
@@ -111,6 +113,9 @@
         },
         {
           "label": "Android · اختبار مغلق"
+        },
+        {
+          "label": "الويب · إصدار تجريبي"
         },
         {
           "label": "macOS · Linux · Windows streamer"
@@ -264,7 +269,7 @@
         },
         {
           "question": "هل توجد نسخة ويب؟",
-          "answer": "نعم، نسخة تجريبية على app.threadbase.sh. إنها تطبيق Threadbase يعمل في متصفحكم ويتصل بمكوّنات streamer التي تشغّلونها. يحتاج كل streamer إلى عنوان HTTPS، ويجب أن يسمح بتطبيق الويب أولًا: أضيفوا browser_cors: https://app.threadbase.sh إلى ~/.threadbase/server.yaml ثم أعيدوا تشغيل الـ streamer. إعادة التشغيل تُنهي السيشنات النشطة."
+          "answer": "نعم، نسخة تجريبية على app.threadbase.sh. إنها تطبيق Threadbase يعمل في متصفحكم ويتصل بمكوّنات streamer التي تشغّلونها. يحتاج كل streamer إلى عنوان HTTPS، ويجب أن يسمح بتطبيق الويب أولًا: أضيفوا browser_cors: https://app.threadbase.sh إلى ‎~/.threadbase/server.yaml ثم أعيدوا تشغيل الـ streamer. إعادة التشغيل تُنهي السيشنات النشطة."
         },
         {
           "question": "ما المتصفحات التي يدعمها تطبيق الويب؟",
@@ -290,7 +295,7 @@
     },
     "finalCta": {
       "heading": "ابتعدوا عن المكتب. سيواصل السيشن العمل.",
-      "description": "انضمّوا إلى الإصدار التجريبي على iOS أو Android، أو اشتركوا لتلقي تحديثات المنتج.",
+      "description": "انضمّوا إلى الإصدار التجريبي على iOS أو Android أو الويب، أو اشتركوا لتلقي تحديثات المنتج.",
       "ctaLabel": "انضمّوا إلى الإصدار التجريبي",
       "newsletter": {
         "heading": "ابقوا على اطلاع.",
@@ -344,6 +349,9 @@
         },
         {
           "label": "Android — إصدار تجريبي مغلق"
+        },
+        {
+          "label": "تطبيق الويب — إصدار تجريبي"
         }
       ],
       "operatorNote": "اضبطوا رايات Claude CLI لكل جهاز من الهاتف، وبدّلوا النموذج ومستوى الجهد أثناء الجلسة، وانسخوا بيانات streamer الوصفية احتياطيًا واستعيدوها، وتحققوا من سلامة الخادم والإشعارات دون فتح طرفية."
@@ -353,7 +361,7 @@
     "betas": {
       "kicker": "برامج Threadbase التجريبية",
       "headline": "انضمّوا إلى الإصدار التجريبي",
-      "intro": "يتوفر Threadbase بوصول مبكر على iOS وAndroid. اختاروا منصتكم واحصلوا على التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot على الهاتف.",
+      "intro": "يتوفر Threadbase بوصول مبكر على iOS وAndroid والويب. اختاروا منصتكم واحصلوا على التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot على الهاتف أو في المتصفح.",
       "platforms": [
         {
           "eyebrow": "iOS · TestFlight",
@@ -394,6 +402,27 @@
             {
               "title": "أكّدوا الاشتراك في Google Play",
               "body": "على جهاز Android، اتبعوا رابط الاشتراك في صفحة الإصدار التجريبي، واضغطوا \"أريد أن أصبح مختبِرًا\"، ثم ثبّتوا التطبيق من Play Store."
+            }
+          ]
+        },
+        {
+          "eyebrow": "الويب · المتصفح",
+          "name": "الإصدار التجريبي للويب",
+          "tagline": "متاح على app.threadbase.sh",
+          "description": "تطبيق الويب هو Threadbase يعمل في متصفحكم. لا حاجة إلى التثبيت ولا إلى دعوة، لكن كل streamer يحتاج إلى عنوان HTTPS، ويجب أن يسمح بتطبيق الويب أولًا.",
+          "primaryCta": "افتحوا تطبيق الويب",
+          "steps": [
+            {
+              "title": "ضعوا الـ streamer خلف HTTPS",
+              "body": "استخدموا نفق أو وكيل HTTPS، مثل Cloudflare Tunnel أو Tailscale Serve. تمنع المتصفحات تطبيق الويب من الاتصال بعنوان http عادي."
+            },
+            {
+              "title": "اسمحوا بتطبيق الويب",
+              "body": "أضيفوا browser_cors: https://app.threadbase.sh إلى ‎~/.threadbase/server.yaml ثم أعيدوا تشغيل الـ streamer. إعادة التشغيل تُنهي السيشنات النشطة."
+            },
+            {
+              "title": "افتحوه واقرنوا",
+              "body": "افتحوا تطبيق الويب واقرنوا برمز QR أو رابط الإقران من الـ streamer الخاص بكم. يتطلب الإقران المشفّر streamer بالإصدار 1.92.0 أو أحدث."
             }
           ]
         }
@@ -796,6 +825,7 @@
       "subheadline": "راقب جلسات البرمجة الحالية وتحكّم بها من هاتفك.",
       "ctaLabel": "انضم إلى النسخة التجريبية",
       "betaHeading": "اختر هاتفك. انضم إلى النسخة التجريبية.",
+      "betaIntro": "يتوفر Threadbase بوصول مبكر على iOS وAndroid. اختاروا منصتكم واحصلوا على التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot على الهاتف.",
       "strengths": [
         {
           "title": "جلساتك الحالية. أينما كنت.",

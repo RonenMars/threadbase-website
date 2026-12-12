@@ -222,6 +222,7 @@ export function getFocusedLandingContent(t: Translator) {
     subheadline: t("subheadline"),
     ctaLabel: t("ctaLabel"),
     betaHeading: t("betaHeading"),
+    betaIntro: t("betaIntro"),
     strengths: rawArray<{ title: string; body: string }>(t, "strengths"),
     noWrapper: t("noWrapper"),
     providersLabel: t("providersLabel"),

@@ -23,7 +23,7 @@ describe("QuickStart", () => {
     expect(screen.getByText(/brew install tb-streamer/)).toBeInTheDocument();
   });
 
-  it("renders Linux, Windows, and Android inline links below the code block", () => {
+  it("renders Linux, Windows, Android, and web inline links below the code block", () => {
     renderWithIntl(<QuickStart />);
     expect(screen.getByRole("link", { name: /^linux$/i })).toBeInTheDocument();
     expect(
@@ -32,6 +32,9 @@ describe("QuickStart", () => {
     expect(
       screen.getByRole("link", { name: /android.*closed beta/i }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /web app.*beta/i }),
+    ).toHaveAttribute("href", "/betas");
   });
 
   it("does NOT render the platform tab bar", () => {

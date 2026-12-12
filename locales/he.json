@@ -73,7 +73,8 @@
     },
     "betaPlatforms": {
       "ios": "iOS TestFlight",
-      "android": "בטא Android"
+      "android": "בטא Android",
+      "web": "בטא ווב"
     }
   },
   "footer": {
@@ -89,7 +90,8 @@
       "github": "GitHub",
       "privacy": "מדיניות פרטיות",
       "support": "תמיכה",
-      "issues": "דיווח על באג"
+      "issues": "דיווח על באג",
+      "web": "אפליקציית הווב"
     }
   },
   "floatingDock": {
@@ -111,6 +113,9 @@
         },
         {
           "label": "Android · בדיקות סגורות"
+        },
+        {
+          "label": "ווב · בטא"
         },
         {
           "label": "macOS · Linux · Windows streamer"
@@ -264,7 +269,7 @@
         },
         {
           "question": "יש גרסת ווב?",
-          "answer": "כן, בטא ב-app.threadbase.sh. זו אפליקציית Threadbase שרצה בדפדפן שלכם ומדברת עם ה-streamers שאתם מריצים. כל streamer צריך כתובת HTTPS, וצריך קודם לאפשר בו את אפליקציית הווב: הוסיפו browser_cors: https://app.threadbase.sh לקובץ ~/.threadbase/server.yaml והפעילו מחדש את ה-streamer. הפעלה מחדש מסיימת סשנים פעילים."
+          "answer": "כן, בטא ב-app.threadbase.sh. זו אפליקציית Threadbase שרצה בדפדפן שלכם ומדברת עם ה-streamers שאתם מריצים. כל streamer צריך כתובת HTTPS, וצריך קודם לאפשר בו את אפליקציית הווב: הוסיפו browser_cors: https://app.threadbase.sh לקובץ ‎~/.threadbase/server.yaml והפעילו מחדש את ה-streamer. הפעלה מחדש מסיימת סשנים פעילים."
         },
         {
           "question": "באילו דפדפנים אפליקציית הווב תומכת?",
@@ -290,7 +295,7 @@
     },
     "finalCta": {
       "heading": "מתרחקים מהשולחן. הסשן ממשיך.",
-      "description": "הצטרפו לבטא ב-iOS או ב-Android, או הירשמו לעדכוני מוצר.",
+      "description": "הצטרפו לבטא ב-iOS, ב-Android או בווב, או הירשמו לעדכוני מוצר.",
       "ctaLabel": "הצטרפו לבטא",
       "newsletter": {
         "heading": "הישארו מעודכנים.",
@@ -344,6 +349,9 @@
         },
         {
           "label": "Android — בטא סגורה"
+        },
+        {
+          "label": "אפליקציית הווב — בטא"
         }
       ],
       "operatorNote": "אפשר להגדיר דגלים של Claude CLI לכל מכונה מהטלפון, להחליף מודל ורמת מאמץ באמצע סשן, לגבות ולשחזר מטא-דאטה של ה-streamer, ולבדוק את תקינות השרת והנוטיפיקציות בלי לפתוח טרמינל."
@@ -353,7 +361,7 @@
     "betas": {
       "kicker": "תוכניות הבטא של Threadbase",
       "headline": "הצטרפו לבטא",
-      "intro": "Threadbase זמין בגישה מוקדמת גם ב-iOS וגם ב-Android. בחרו פלטפורמה וקבלו את אפליקציית הליווי הניידת של Claude Code, Codex, ו-GitHub Copilot למכשיר.",
+      "intro": "Threadbase זמין בגישה מוקדמת ב-iOS, ב-Android ובווב. בחרו פלטפורמה וקבלו את אפליקציית הליווי של Claude Code, Codex, ו-GitHub Copilot בטלפון או בדפדפן.",
       "platforms": [
         {
           "eyebrow": "iOS · TestFlight",
@@ -394,6 +402,27 @@
             {
               "title": "אשרו הצטרפות ב-Google Play",
               "body": "במכשיר ה-Android, פתחו את קישור ההצטרפות בעמוד הבטא, הקישו \"רוצה להיות בודק/ת\", ואז התקינו מה-Play Store."
+            }
+          ]
+        },
+        {
+          "eyebrow": "ווב · דפדפן",
+          "name": "בטא ווב",
+          "tagline": "פתוחה ב-app.threadbase.sh",
+          "description": "אפליקציית הווב היא Threadbase שרצה בדפדפן שלכם. אין מה להתקין ולא צריך הזמנה, אבל כל streamer צריך כתובת HTTPS, וצריך קודם לאפשר בו את אפליקציית הווב.",
+          "primaryCta": "פתחו את אפליקציית הווב",
+          "steps": [
+            {
+              "title": "שימו את ה-streamer מאחורי HTTPS",
+              "body": "השתמשו במנהרה או בפרוקסי עם HTTPS, כמו Cloudflare Tunnel או Tailscale Serve. דפדפנים חוסמים את אפליקציית הווב מלפנות לכתובת http רגילה."
+            },
+            {
+              "title": "אפשרו את אפליקציית הווב",
+              "body": "הוסיפו browser_cors: https://app.threadbase.sh לקובץ ‎~/.threadbase/server.yaml והפעילו מחדש את ה-streamer. הפעלה מחדש מסיימת סשנים פעילים."
+            },
+            {
+              "title": "פתחו וחברו",
+              "body": "פתחו את אפליקציית הווב והתחברו עם קוד ה-QR או קישור החיבור מה-streamer שלכם. חיבור מוצפן דורש streamer בגרסה 1.92.0 ומעלה."
             }
           ]
         }
@@ -796,6 +825,7 @@
       "subheadline": "עקבו אחר סשני הקוד הקיימים שלכם ושלטו בהם מהטלפון.",
       "ctaLabel": "הצטרפו לבטא",
       "betaHeading": "בחרו את הטלפון שלכם. הצטרפו לבטא.",
+      "betaIntro": "Threadbase זמין בגישה מוקדמת גם ב-iOS וגם ב-Android. בחרו פלטפורמה וקבלו את אפליקציית הליווי הניידת של Claude Code, Codex, ו-GitHub Copilot למכשיר.",
       "strengths": [
         {
           "title": "הסשנים הקיימים שלכם. מכל מקום.",
