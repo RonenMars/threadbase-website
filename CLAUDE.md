@@ -82,7 +82,7 @@ Copy `.env.example` to `.env.local` and fill in values. `MAILERLITE_API_KEY` is 
 
 ## Product claims
 
-By default Threadbase has no hosted service: the app talks only to streamers the user runs, and the site leads with "Threadbase can't read your sessions." An optional relay exists as a side service, off by default. Several pieces of site copy state the boundary as fact, so before writing or changing anything about relays, hosted backends, self-hosting, or sub-processors, read [docs/no-hosted-service.md](docs/no-hosted-service.md) — it lists where those claims live and the rule for wording them.
+We host the web app's static files at app.threadbase.sh, but by default no session traffic goes through a Threadbase server: the app, on a phone or in a browser, talks only to streamers the user runs, and the site leads with "Threadbase can't read your sessions." An optional relay exists as a side service, off by default. Several pieces of site copy state the boundary as fact, so before writing or changing anything about relays, hosted backends, self-hosting, or sub-processors, read [docs/no-hosted-service.md](docs/no-hosted-service.md) — it lists where those claims live and the rule for wording them.
 
 ## Issue status updates
 

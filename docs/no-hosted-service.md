@@ -1,6 +1,10 @@
 # Hosted services and the "Threadbase can't read your sessions" claim
 
-**Status as of 2026-10-08: there is an optional hosted service, the Threadbase Relay, and it is off by default.** By default the app talks only to streamers the user runs, and nothing routes through a Threadbase-operated server.
+**Status as of 2026-12-12: we host two things, and neither receives a session it can read.**
+
+- **The web app's static files**, at app.threadbase.sh (beta). This is delivery only: the browser downloads the app from us, then talks straight to streamers the user runs. The host never receives session traffic, but whoever controls it could change the code a browser loads, and the site says so.
+- **The Threadbase Relay**, optional and off by default. By default no session traffic goes through a Threadbase-operated server.
+
 The relay is a side service for people who want the simplest setup, with no tunnel, port forwarding or VPN.
 It only exists for a user who turns it on.
 That holds for stable streamer releases only: the `next` channel turned the relay on by default in [streamer #1067](https://github.com/RonenMars/threadbase-streamer/pull/1067), and the app's per-server relay switch is on by default, so every "by default" and "turn it on" claim listed here must change before #1067 reaches the streamer's `main`.
@@ -15,10 +19,12 @@ The site leads with **"Threadbase can't read your sessions."** and the default s
 It replaced "Nothing leaves your machines.", which was never true as an absolute: sessions stream to the phone, push tokens go to Expo, and the relay carries encrypted traffic for anyone who turns it on.
 Every statement about the relay has to stay true for both kinds of user, the one who never turns it on and the one who does.
 
+- Keep **delivery** and **traffic** apart. "We host the web app's files" and "your sessions go only to your own streamer" are both true, so never write "we host nothing" or "there is no Threadbase server".
+- Do not give the web app the phone app's guarantees. It has no Keychain or Keystore, push, Live Activities or biometric lock, it cannot use the relay, and a streamer added by URL and API key relies on HTTPS alone, without the Noise handshake.
 - Say **"by default"** or **"unless you turn on the optional relay"** rather than an absolute the relay breaks.
 - Say what the relay can and cannot see. It cannot read prompts, transcripts, approvals, files or terminal output, and holds no key that could. It can see connection metadata: the client's IP address, a route id derived from the streamer's public key, request method and path, timing and byte counts.
 - Never replace a true statement with a vague one. "Your data is private" is worse than the specific sentence.
-- Do not claim the relay is available to users until the app and streamer ship it. At the time of writing the streamer's `relay` feature flag is off by default and described as "in development".
+- Call the relay a beta, and never imply it is on. On the streamer's `main` the `relay` feature flag is off until the user says yes (`src/feature-flags.ts`).
 
 ## Where the claims live
 
@@ -29,11 +35,17 @@ All in `locales/*.json` unless noted, with he/ar/ru counterparts that must chang
 | `home.hero.subheadline` | Makes no privacy or relay claim since the 2026-11-02 search-first rewrite (it used to end with "Threadbase can't read your sessions."). Keep it that way, or add the claim to this table. |
 | `pages.lp.strengths[2].body`, `pages.lp.technicalDetails` | Connections to the user's machine are end-to-end encrypted and direct by default. Expandable details say that phones paired with encryption use Noise, that each paired device gets its own token (not "revocable": a revoked phone keeps the shared API key, threadbase-streamer#1319), that only a paired device allowed to control sessions can take one over, and that an optional relay can carry the encrypted connection. They also say ordinary push notifications never carry prompts or output while optional iOS Live Activities carry a session title and a short output excerpt (matching `pages.privacy.pushBody`). |
 | `home.security.heading` | Leads with "Threadbase can't read your sessions." |
-| `home.security.description` | By default the phone talks straight to the streamer; no Threadbase server in between. |
-| `home.security.cantSee[0]` | Never readable by Threadbase; touches a Threadbase server only if the optional relay is on, and then only as encrypted bytes. |
-| `home.security.scopeNote` | Describes the relay as an optional, off-by-default side service and what it can see. |
-| `home.faq.items[5].answer` | "Self-host the streamer on your own machines." Still true as written; revisit when the relay's pricing or limits are decided. |
-| `pages.support.privacyBeforeLink` | Thin client for streamers you host; connects straight to them by default; optional relay in beta, off in stable streamer releases. |
+| `home.security.description` | By default the phone talks straight to the streamer; no Threadbase server in between. Also carries the encryption claim the hero used to make: end-to-end encrypted by default (Noise IK, X25519, ChaCha20-Poly1305) between a phone or browser and each streamer. |
+| `home.security.cantSee[0]` | Never readable by Threadbase. We host the web app's static files, but session traffic goes only to the user's streamer unless the optional relay is on, and then only as encrypted bytes. |
+| `home.security.cantSee[4]` | Keys live in the Keychain and Keystore on iOS and Android, and in browser storage, which protects them less, in the web app. |
+| `home.security.scopeNote` | Says we host the web app's code and what controlling that host would allow. Describes the relay as an optional, off-by-default side service and what it can see. |
+| `home.honestCons.items[1]`, `items[3]` | The user brings their own tunnel or turns on the relay; the web app needs HTTPS and `browser_cors`, can't use the relay, and has no push, Live Activities or biometric lock. |
+| `home.faq.items[1].answer` | No open ports: LAN pairing works in the phone app; from another network, the user's own tunnel or the optional relay. |
+| `home.faq.items[4]`–`items[7]` | The web app: where it runs, which browsers, when it is end-to-end encrypted and who could change its code, and why a LAN streamer needs HTTPS. |
+| `home.faq.items[8].answer` | Anonymous diagnostics is off by default; the web app sends nothing to Sentry. |
+| `home.faq.items[9].answer` | "Self-host the streamer on your own machines." Still true as written; revisit when the relay's pricing or limits are decided. |
+| `pages.support.privacyBeforeLink` | Thin client for streamers you host; connects straight to them by default; optional relay in beta, off in stable streamer releases. We host the web app's files, but sessions never pass through that host. Crash reports are opt-in, and the web app sends none. |
+| `pages.privacy.subProcessors` | Expo, Apple, Sentry, MailerLite, Fly.io, Vercel and Google. A new hosted piece usually means a new entry here. |
 | `pages.privacy` | Section 7 covers the relay; Fly.io is listed as a sub-processor; section 1, the traffic list and "What we do not collect" are scoped to "by default". Section 8 covers the web app (browser storage, no Sentry, no push, no biometric lock, browser permissions). Section 9 covers website analytics (Google Analytics 4 after consent, Vercel Web Analytics and Speed Insights); Google is listed as a sub-processor and Vercel's entry covers analytics as well as hosting. Its retention entry (2 months event data, 14 months cookie and identifier data) and its Google signals entry (off) mirror the GA4 property settings; change them together with the property. |
 | `content/docs/index.mdx` | Callout describes the optional relay and what it sees. |
 | `.agents/product-marketing.md` | "self-hosted by default (optional relay)" in the proof points. |
