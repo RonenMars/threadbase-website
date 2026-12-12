@@ -25,7 +25,7 @@ npm start
 
 ## Related
 
-- [`threadbase-mobile`](https://github.com/RonenMars/threadbase-mobile) — iOS + Android client
+- [`threadbase-mobile`](https://github.com/RonenMars/threadbase-mobile) — iOS and Android client, also built for the web at [app.threadbase.sh](https://app.threadbase.sh) (beta)
 - [`threadbase-electron`](https://github.com/RonenMars/threadbase-electron) — Desktop client
 - [`threadbase-vscode`](https://github.com/RonenMars/threadbase-vscode) — VS Code extension
 - [`threadbase-intellij`](https://github.com/RonenMars/threadbase-intellij) — JetBrains plugin

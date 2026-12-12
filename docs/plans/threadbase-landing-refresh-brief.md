@@ -1,5 +1,11 @@
 # threadbase.sh refresh — feature hierarchy, copy, design, execution
 
+> **Dated plan, kept as written. Do not copy claims from it without checking them.** Since September 2026:
+> "no relay" and "there isn't one" (a Threadbase server) are out of date, because an optional relay exists and we host the web app's files at app.threadbase.sh;
+> "keys in Keychain/Keystore" and push cover the phone apps only;
+> the "quick-tunnel helper" in the FAQ list is not a streamer feature, so users bring their own tunnel.
+> Current wording rules are in [`docs/no-hosted-service.md`](../no-hosted-service.md), and current positioning is in `.agents/product-marketing.md`.
+
 Inputs: the 2026-09-05 feature scan (`threadbase-feature-scan.md`), `docs/FEATURES.md` (mobile, `docs/features` branch), the README-vs-site filter you pasted, and the current site sections (Hero, FeaturesGrid ×4, HowItWorks, QuickStart, SecuritySection, HonestCons, FinalCta, Newsletter, Footer). Everything claimed below is scan-verified unless marked.
 
 Voice: the site's own — short sentences, developer-to-developer, candid (HonestCons is a brand asset, not a disclaimer). No hype adjectives.
@@ -160,6 +166,6 @@ Threadbase can send crash reports and basic stability data to help us find bugs.
 
 *Reporting one crash, or sending feedback:* you can report a specific crash or send feedback without turning on Anonymous diagnostics; that sends only that report. Technical details are attached to feedback only if you check "Include technical diagnostics" for that report, or if Anonymous diagnostics is already on. Screenshots are attached only when you pick one. Email is included only if you enter it.
 
-*Where it goes:* reports are processed by Sentry (see sub-processors). On the web version, Sentry is configured not to use your IP address as an identifier. [Verify §17 of the spec is implemented — SDK config and Sentry project setting — before this sentence ships.]
+*Where it goes:* reports are processed by Sentry (see sub-processors). On the web version, Sentry is configured not to use your IP address as an identifier. [Verify §17 of the spec is implemented — SDK config and Sentry project setting — before this sentence ships.] [2026-12-12: do not use the web sentence. The web app sends nothing to Sentry. It applies only if the web build gets a Sentry DSN, the SDK does not send the IP, and the project's IP setting is on.]
 
 Also update: mobile `README.md` privacy table, `docs/FEATURES.md` (one line: "Anonymous diagnostics — opt-in crash reports and stability data with a random installation ID; off by default. [shipped]"), and the privacy date via the content-hash bump.
