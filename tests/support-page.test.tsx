@@ -23,6 +23,10 @@ describe("Support page", () => {
       screen.getByText(/bug reports, crashes, notification problems/i),
     ).toBeInTheDocument();
     expect(
+      screen.getByText(/HTTPS and browser access \(CORS\) for the web app/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/the web app sends none/)).toBeInTheDocument();
+    expect(
       screen.getAllByRole("link", { name: /privacy policy/i })[0],
     ).toHaveAttribute("href", "/privacy-policy");
   });

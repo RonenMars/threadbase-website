@@ -228,6 +228,32 @@ describe("i18n content catalogs", () => {
   });
 });
 
+describe("web app in support, solutions and metadata", () => {
+  // The support page said the app has no crash reporting, while the privacy
+  // policy describes opt-in Anonymous diagnostics. Pin the opt-in by name.
+  const DIAGNOSTICS = {
+    en: "only if you turn on Anonymous diagnostics",
+    ru: "только если вы включите анонимную диагностику",
+    he: "רק אם הפעלתם אבחון אנונימי",
+    ar: "إلا إذا فعّلتم التشخيصات المجهولة",
+  };
+
+  it.each(Object.entries(translations))("%s", (locale, catalog) => {
+    const { support, solutions } = catalog.pages;
+    expect(support.privacyBeforeLink).toContain(
+      DIAGNOSTICS[locale as keyof typeof DIAGNOSTICS],
+    );
+    expect(support.topics.join(" ")).toMatch(/HTTPS.*CORS/);
+    expect(support.requestDetails[0]).toMatch(/iOS.*Android/);
+    expect(solutions.body).toContain("app.threadbase.sh");
+
+    const { betas, lpBeta } = catalog.metadata.routes;
+    expect(betas.description).toContain("app.threadbase.sh");
+    // The /lp/beta campaign page is for phones only.
+    expect(lpBeta.description).not.toContain("app.threadbase.sh");
+  });
+});
+
 /**
  * The uninstall claim, guarded.
  *
