@@ -53,6 +53,19 @@ If the QR code has scrolled away, or the streamer runs as a background service, 
 tb-streamer pair
 ```
 
+### No camera? Paste the link instead
+
+Pairing does not need a camera.
+`tb-streamer pair` also prints a `Pair URL:` line that starts with `threadbase://pair?`.
+In the Threadbase app or the web app at `app.threadbase.sh`, choose **Type / paste manually**, paste the whole link into **Token**, and check the confirmation.
+It asks "Is this the computer you meant?" and shows an identity code.
+Run `tb-streamer identity` on the computer: the codes must match, which protects you from a link that came from someone else's server.
+Then tap **Add server**.
+
+The link works once and expires after 180 seconds, and until then it is a secret, so do not paste it into chat or tickets.
+It may carry the machine's LAN address, so a phone or browser on a different network cannot reach it.
+The web app also needs the streamer to allow its origin: set `THREADBASE_ALLOW_BROWSER_CORS` or `browser_cors:` in `~/.threadbase/server.yaml`.
+
 ## 4. Pair more machines (optional)
 
 Run the streamer on each machine you want to reach — a Linux box, a Windows PC, or a second Mac — and pair each one from the same app.
