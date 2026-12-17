@@ -915,10 +915,7 @@
       ],
       "permissionsHeading": "Разрешения, которые использует приложение",
       "permissionsCaption": "Разрешения, используемые приложением",
-      "permissionsHeaders": [
-        "Разрешение",
-        "Зачем"
-      ],
+      "permissionsHeaders": ["Разрешение", "Зачем"],
       "permissions": [
         {
           "permission": "Камера",

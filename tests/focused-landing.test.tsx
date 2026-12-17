@@ -48,7 +48,9 @@ describe("focused campaign pages", () => {
     expect(
       screen.getByRole("heading", { name: "Continue from your phone" }),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Open the App Store link")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Open the App Store link"),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /open menu/i }),
     ).not.toBeInTheDocument();

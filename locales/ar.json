@@ -915,10 +915,7 @@
       ],
       "permissionsHeading": "الأذونات التي يستخدمها التطبيق",
       "permissionsCaption": "الأذونات التي يستخدمها التطبيق",
-      "permissionsHeaders": [
-        "الإذن",
-        "السبب"
-      ],
+      "permissionsHeaders": ["الإذن", "السبب"],
       "permissions": [
         {
           "permission": "الكاميرا",

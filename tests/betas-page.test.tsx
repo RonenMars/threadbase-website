@@ -19,7 +19,9 @@ const platform: BetaPlatform = {
 describe("BetasPage", () => {
   it("opens only external join links in a new tab", () => {
     renderWithIntl(<BetasPage />);
-    const ios = screen.getByRole("link", { name: /download on the app store/i });
+    const ios = screen.getByRole("link", {
+      name: /download on the app store/i,
+    });
     const android = screen.getByRole("link", { name: /join android beta/i });
     const web = screen.getByRole("link", { name: /open the web app/i });
     expect(ios).toHaveAttribute("target", "_blank");

@@ -915,10 +915,7 @@
       ],
       "permissionsHeading": "Permissions the app uses",
       "permissionsCaption": "Permissions used by the app",
-      "permissionsHeaders": [
-        "Permission",
-        "Why"
-      ],
+      "permissionsHeaders": ["Permission", "Why"],
       "permissions": [
         {
           "permission": "Camera",

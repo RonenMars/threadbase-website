@@ -915,10 +915,7 @@
       ],
       "permissionsHeading": "ההרשאות שבהן האפליקציה משתמשת",
       "permissionsCaption": "הרשאות שבהן האפליקציה משתמשת",
-      "permissionsHeaders": [
-        "הרשאה",
-        "למה"
-      ],
+      "permissionsHeaders": ["הרשאה", "למה"],
       "permissions": [
         {
           "permission": "מצלמה",
