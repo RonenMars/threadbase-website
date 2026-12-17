@@ -1,3 +1,4 @@
+import type { Question } from "@/components/QuestionList";
 export interface SiteMetadata {
   title: string;
   description: string;
@@ -147,6 +148,8 @@ export interface BetasPageContent {
   headline: string;
   intro: string;
   platforms: BetaPlatform[];
+  faqHeading: string;
+  faq: Question[];
 }
 
 export interface BetaStep {
@@ -170,6 +173,8 @@ export interface AndroidBetaContent {
     body: string;
   };
   closing: string;
+  faqHeading: string;
+  faq: Question[];
 }
 
 export const WEB_APP_URL = "https://app.threadbase.sh";

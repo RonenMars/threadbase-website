@@ -10,6 +10,7 @@ import {
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { PageShell } from "@/components/PageShell";
+import { QuestionList } from "@/components/QuestionList";
 import { SectionHeading } from "@/components/SectionHeading";
 import { track } from "@/lib/analytics";
 import { getAndroidBetaContent } from "@/lib/translated-content";
@@ -100,6 +101,7 @@ export function AndroidBeta(): React.JSX.Element {
       </aside>
 
       <p className="mt-8 text-sm leading-7 text-muted">{content.closing}</p>
+      <QuestionList heading={content.faqHeading} items={content.faq} />
     </PageShell>
   );
 }

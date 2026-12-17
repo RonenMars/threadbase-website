@@ -52,4 +52,16 @@ describe("AndroidBetaPage", () => {
     renderWithIntl(await AndroidBetaPage(EN));
     expect(screen.getByText(/app not available/i)).toBeInTheDocument();
   });
+
+  it("answers every Android beta question under its heading", async () => {
+    renderWithIntl(await AndroidBetaPage(EN));
+    const { faqHeading, faq } = enTranslations.pages.androidBeta;
+    expect(
+      screen.getByRole("heading", { name: faqHeading, level: 2 }),
+    ).toBeInTheDocument();
+    for (const { question, answer } of faq) {
+      expect(screen.getByText(question)).toBeInTheDocument();
+      expect(screen.getByText(answer)).toBeInTheDocument();
+    }
+  });
 });

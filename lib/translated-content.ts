@@ -192,6 +192,8 @@ export function getBetasPageContent(t: Translator): BetasPageContent {
         href: config.primaryHref,
       },
     })),
+    faqHeading: t("faqHeading"),
+    faq: rawArray(t, "faq"),
   };
 }
 
@@ -212,6 +214,8 @@ export function getAndroidBetaContent(t: Translator): AndroidBetaContent {
       body: t("fallback.body"),
     },
     closing: t("closing"),
+    faqHeading: t("faqHeading"),
+    faq: rawArray(t, "faq"),
   };
 }
 
