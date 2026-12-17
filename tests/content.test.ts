@@ -47,7 +47,7 @@ describe("i18n content catalogs", () => {
   it("keeps hero structure in lib/content.ts", () => {
     expect(HERO_CTA_CONFIG).toHaveLength(2);
     expect(HERO_CTA_CONFIG[0]).toMatchObject({
-      href: "https://testflight.apple.com/join/FqdM3mFK",
+      href: "https://apps.apple.com/app/id6762130307",
       variant: "primary",
     });
     expect(HERO_CTA_CONFIG[1]).toMatchObject({

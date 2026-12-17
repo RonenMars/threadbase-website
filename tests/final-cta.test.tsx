@@ -7,10 +7,11 @@ import { renderWithIntl } from "@/tests/test-utils";
 describe("FinalCta", () => {
   it("keeps the beta CTA and newsletter form", () => {
     renderWithIntl(<FinalCta />);
-    expect(
-      screen.getByRole("button", { name: "Join the Beta" }),
-    ).toHaveAttribute("href", "/betas");
-    expect(screen.getByText(/iOS, Android, or web beta/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Get the app" })).toHaveAttribute(
+      "href",
+      "/betas",
+    );
+    expect(screen.getByText(/Android or web beta/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText("you@company.com")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Subscribe" }),

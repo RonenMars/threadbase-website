@@ -66,7 +66,7 @@ export function Hero({ hero: heroProp }: HeroProps): React.JSX.Element {
     platform === "android"
       ? "https://threadbase.sh/android-beta"
       : platform === "ios"
-        ? (primaryCta?.href ?? "https://testflight.apple.com/join/FqdM3mFK")
+        ? (primaryCta?.href ?? "https://apps.apple.com/app/id6762130307")
         : WEB_APP_URL;
 
   // Reduced motion: nothing plays, the poster stays. Paused (WCAG 2.2.2): the same.

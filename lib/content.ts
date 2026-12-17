@@ -181,7 +181,7 @@ export const WEB_APP_URL = "https://app.threadbase.sh";
 
 export const HERO_CTA_CONFIG = [
   {
-    href: "https://testflight.apple.com/join/FqdM3mFK",
+    href: "https://apps.apple.com/app/id6762130307",
     variant: "primary",
   },
   {
@@ -248,7 +248,7 @@ export const FOOTER_LINK_CONFIG = [
 export const BETA_PLATFORM_CONFIG = [
   {
     id: "ios",
-    primaryHref: "https://testflight.apple.com/join/FqdM3mFK",
+    primaryHref: "https://apps.apple.com/app/id6762130307",
   },
   {
     id: "android",

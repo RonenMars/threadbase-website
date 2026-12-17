@@ -7,7 +7,7 @@
     "routes": {
       "betas": {
         "title": "Threadbase — תוכניות בטא",
-        "description": "הצטרפו לבטא של Threadbase ב-iOS דרך TestFlight, ב-Android דרך Google Play או בווב ב-app.threadbase.sh. קבלו גישה מוקדמת לאפליקציית הליווי של Claude Code, Codex, ו-GitHub Copilot."
+        "description": "הורידו את Threadbase ל-iOS מה-App Store, או הצטרפו לבטא ב-Android דרך Google Play או בווב ב-app.threadbase.sh. המלווה ל-Claude Code, ל-Codex ול-GitHub Copilot."
       },
       "androidBeta": {
         "title": "Threadbase — בטא Android",
@@ -31,7 +31,7 @@
       },
       "lpBeta": {
         "title": "Threadbase — תוכניות בטא",
-        "description": "הצטרפו לבטא של Threadbase ב-iOS דרך TestFlight או ב-Android דרך Google Play. קבלו גישה מוקדמת לאפליקציית הליווי הניידת של Claude Code, Codex, ו-GitHub Copilot."
+        "description": "הורידו את Threadbase ל-iOS מה-App Store, או הצטרפו לבטא של Android דרך Google Play. המלווה הנייד ל-Claude Code, ל-Codex ול-GitHub Copilot."
       }
     }
   },
@@ -72,7 +72,7 @@
       "issues": "דיווח על באג"
     },
     "betaPlatforms": {
-      "ios": "iOS TestFlight",
+      "ios": "iOS App Store",
       "android": "בטא Android",
       "web": "בטא ווב"
     }
@@ -109,7 +109,7 @@
       "videoDescription": "הדגמת Threadbase: חיפוש לפי המילים שזוכרים מוצא סשן קודם של סוכן, גם אחרי חודשים ומכל סוכן, בלי לשנות את הטרמינל, וכל המכונות והסוכנים ברשימה אחת",
       "badges": [
         {
-          "label": "iOS · בטא TestFlight"
+          "label": "iOS · App Store"
         },
         {
           "label": "Android · בדיקות סגורות"
@@ -123,7 +123,7 @@
       ],
       "ctas": [
         {
-          "label": "הצטרפו ל-TestFlight"
+          "label": "הורידו מה-App Store"
         },
         {
           "label": "התקינו את הסטרימר"
@@ -225,8 +225,8 @@
           "description": "צריך להתקין streamer מקומי על כל מכונה שאליה רוצים לגשת, ולשמור אותה נגישה מהטלפון. הגישה אליה מחוץ לרשת שלכם היא באחריותכם: השתמשו במנהרה משלכם, כמו Cloudflare או Tailscale, או הפעילו את הממסר האופציונלי. אפליקציית הווב תמיד צריכה כתובת HTTPS, את ה-origin שלה ב-browser_cors ו-streamer בגרסה 1.92.0 ומעלה לחיבור מוצפן, והיא עדיין לא יכולה להשתמש בממסר."
         },
         {
-          "title": "ההפצה עדיין בערוצי בטא",
-          "description": "iOS מופץ דרך TestFlight ו-Android דרך בדיקות סגורות ב-Google Play. לאפליקציית הווב ב-app.threadbase.sh לא צריך הזמנה, אבל גם היא בטא."
+          "title": "Android והווב עדיין בבטא",
+          "description": "iOS זמינה ב-App Store. Android מופצת דרך בדיקה סגורה ב-Google Play, ואפליקציית הווב ב-app.threadbase.sh לא דורשת הזמנה אבל היא בגרסת בטא."
         },
         {
           "title": "מגבלות של פלטפורמות",
@@ -295,8 +295,8 @@
     },
     "finalCta": {
       "heading": "מתרחקים מהשולחן. הסשן ממשיך.",
-      "description": "הצטרפו לבטא ב-iOS, ב-Android או בווב, או הירשמו לעדכוני מוצר.",
-      "ctaLabel": "הצטרפו לבטא",
+      "description": "הורידו את אפליקציית iOS, הצטרפו לבטא של Android או של הווב, או הירשמו לעדכוני מוצר.",
+      "ctaLabel": "הורידו את האפליקציה",
       "newsletter": {
         "heading": "הישארו מעודכנים.",
         "body": "חדשות ועדכוני מוצר מ-Threadbase, ישירות לתיבת הדואר שלכם.",
@@ -361,26 +361,26 @@
     "betas": {
       "kicker": "תוכניות הבטא של Threadbase",
       "headline": "הצטרפו לבטא",
-      "intro": "Threadbase זמין בגישה מוקדמת ב-iOS, ב-Android ובווב. בחרו פלטפורמה וקבלו את אפליקציית הליווי של Claude Code, Codex, ו-GitHub Copilot בטלפון או בדפדפן.",
+      "intro": "Threadbase זמינה ב-App Store ל-iOS, ובגישה מוקדמת ב-Android ובווב. בחרו פלטפורמה וקבלו את המלווה ל-Claude Code, ל-Codex ול-GitHub Copilot בטלפון או בדפדפן.",
       "platforms": [
         {
-          "eyebrow": "iOS · TestFlight",
-          "name": "בטא iOS",
-          "tagline": "זמין עכשיו דרך TestFlight",
-          "description": "בטא iOS פתוחה ומוכנה להתקנה דרך TestFlight של Apple. בלי המתנה, בלי אישור — פשוט הקישו על הקישור ב-iPhone או ב-iPad.",
-          "primaryCta": "הצטרפו ל-TestFlight",
+          "eyebrow": "iOS · App Store",
+          "name": "iOS",
+          "tagline": "זמינה ב-App Store",
+          "description": "Threadbase ל-iPhone ול-iPad זמינה ב-App Store. התקינו אותה כמו כל אפליקציה אחרת.",
+          "primaryCta": "הורידו מה-App Store",
           "steps": [
             {
-              "title": "התקינו את TestFlight",
-              "body": "אם הוא עדיין לא מותקן, הורידו את TestFlight מה-App Store — זו אפליקציית הבטא הרשמית של Apple."
+              "title": "פתחו את הקישור ל-App Store",
+              "body": "הקישו על הקישור שלמעלה ב-iPhone או ב-iPad. הוא יפתח את Threadbase ב-App Store."
             },
             {
-              "title": "הקישו על קישור ההזמנה",
-              "body": "פתחו את הקישור \"הצטרפו ל-TestFlight\" למעלה ב-iPhone או ב-iPad. TestFlight ייפתח ויציג את הבטא של Threadbase."
+              "title": "התקינו את Threadbase",
+              "body": "הקישו על \"קבל\" כדי להוריד ולהתקין את האפליקציה."
             },
             {
-              "title": "התקינו והפעילו",
-              "body": "הקישו \"התקנה\" ב-TestFlight. אחרי ההתקנה, פתחו את Threadbase וסרקו את קוד ה-QR שה-streamer מציג בתחנת העבודה."
+              "title": "פתחו וצמדו",
+              "body": "פתחו את Threadbase וסרקו את קוד ה-QR שה-streamer מציג בתחנת העבודה שלכם."
             }
           ]
         },
@@ -447,7 +447,7 @@
         },
         {
           "question": "איך מדווחים על באג?",
-          "answer": "שלחו מייל לתמיכה עם מה שעשיתם, מה ציפיתם שיקרה וגרסת האפליקציה, שמופיעה באפליקציה לטלפון תחת הגדרות ואז אודות. ב-iOS אפשר גם לשלוח משוב עם צילום מסך מתוך TestFlight."
+          "answer": "שלחו מייל לתמיכה עם מה שעשיתם, מה ציפיתם שיקרה וגרסת האפליקציה, שמופיעה באפליקציה לטלפון תחת הגדרות ואז אודות."
         },
         {
           "question": "באילו שפות האפליקציה זמינה?",
@@ -475,7 +475,7 @@
         },
         {
           "question": "Threadbase בחינם?",
-          "answer": "כן. שתי האפליקציות הן בטא בחינם: בטא ציבורית ב-TestFlight ל-iOS ובטא ב-Google Play ל-Android שכל אחד יכול להצטרף אליה. גם ה-streamer מותקן בחינם מ-npm או מ-Homebrew."
+          "answer": "כן. אפליקציית iOS חינמית ב-App Store, וכל אחד יכול להצטרף לבטא החינמית של Android ב-Google Play. ה-streamer חינמי להתקנה מ-npm או מ-Homebrew."
         }
       ]
     },
@@ -994,7 +994,7 @@
       "subheadline": "עקבו אחר סשני הקוד הקיימים שלכם ושלטו בהם מהטלפון.",
       "ctaLabel": "הצטרפו לבטא",
       "betaHeading": "בחרו את הטלפון שלכם. הצטרפו לבטא.",
-      "betaIntro": "Threadbase זמין בגישה מוקדמת גם ב-iOS וגם ב-Android. בחרו פלטפורמה וקבלו את אפליקציית הליווי הניידת של Claude Code, Codex, ו-GitHub Copilot למכשיר.",
+      "betaIntro": "Threadbase זמינה ב-App Store ל-iOS ובגישה מוקדמת ב-Android. בחרו פלטפורמה וקבלו את המלווה הנייד ל-Claude Code, ל-Codex ול-GitHub Copilot במכשיר שלכם.",
       "strengths": [
         {
           "title": "הסשנים הקיימים שלכם. מכל מקום.",

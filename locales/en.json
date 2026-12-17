@@ -7,7 +7,7 @@
     "routes": {
       "betas": {
         "title": "Threadbase — Beta Programs",
-        "description": "Join the Threadbase beta on iOS via TestFlight, Android via Google Play, or the web at app.threadbase.sh. Get early access to the companion for Claude Code, Codex, and GitHub Copilot."
+        "description": "Get Threadbase for iOS on the App Store, or join the beta on Android via Google Play or on the web at app.threadbase.sh. The companion for Claude Code, Codex, and GitHub Copilot."
       },
       "androidBeta": {
         "title": "Threadbase — Android beta",
@@ -31,7 +31,7 @@
       },
       "lpBeta": {
         "title": "Threadbase — Beta Programs",
-        "description": "Join the Threadbase beta on iOS via TestFlight or Android via Google Play. Get early access to the mobile companion for Claude Code, Codex, and GitHub Copilot."
+        "description": "Get Threadbase for iOS on the App Store, or join the Android beta via Google Play. The mobile companion for Claude Code, Codex, and GitHub Copilot."
       }
     }
   },
@@ -72,7 +72,7 @@
       "issues": "Report a bug"
     },
     "betaPlatforms": {
-      "ios": "iOS TestFlight",
+      "ios": "iOS App Store",
       "android": "Android beta",
       "web": "Web beta"
     }
@@ -109,7 +109,7 @@
       "videoDescription": "Threadbase demo: search by the words you remember to find a past agent session, even months later and from any agent, without changing your terminal, with every machine and agent in one list",
       "badges": [
         {
-          "label": "iOS · TestFlight beta"
+          "label": "iOS · App Store"
         },
         {
           "label": "Android · closed testing"
@@ -123,7 +123,7 @@
       ],
       "ctas": [
         {
-          "label": "Join TestFlight"
+          "label": "Download on the App Store"
         },
         {
           "label": "Install the streamer"
@@ -225,8 +225,8 @@
           "description": "Install the local streamer on every machine you want to reach and keep it accessible from your phone. Reaching it from outside your network is on you: bring your own tunnel, such as Cloudflare or Tailscale, or turn on the optional relay. The web app always needs an HTTPS address, its origin allowed in browser_cors, and streamer 1.92.0 or newer for encrypted pairing, and it can't use the relay yet."
         },
         {
-          "title": "Distribution is still beta",
-          "description": "iOS ships through TestFlight; Android ships through closed testing on Google Play. The web app at app.threadbase.sh needs no invite, but it is a beta too."
+          "title": "Android and web are still beta",
+          "description": "iOS is on the App Store. Android ships through closed testing on Google Play, and the web app at app.threadbase.sh needs no invite but is a beta."
         },
         {
           "title": "Platform edges",
@@ -295,8 +295,8 @@
     },
     "finalCta": {
       "heading": "Leave the desk. Keep the session.",
-      "description": "Join the iOS, Android, or web beta, or subscribe for product updates.",
-      "ctaLabel": "Join the Beta",
+      "description": "Get the iOS app, join the Android or web beta, or subscribe for product updates.",
+      "ctaLabel": "Get the app",
       "newsletter": {
         "heading": "Stay in the loop.",
         "body": "Product news and updates from Threadbase, straight to your inbox.",
@@ -361,26 +361,26 @@
     "betas": {
       "kicker": "Threadbase beta programs",
       "headline": "Join the Beta",
-      "intro": "Threadbase is available in early access on iOS, Android, and the web. Pick your platform and get the companion for Claude Code, Codex, and GitHub Copilot on your phone or in your browser.",
+      "intro": "Threadbase is on the App Store for iOS, and in early access on Android and the web. Pick your platform and get the companion for Claude Code, Codex, and GitHub Copilot on your phone or in your browser.",
       "platforms": [
         {
-          "eyebrow": "iOS · TestFlight",
-          "name": "iOS Beta",
-          "tagline": "Available now via TestFlight",
-          "description": "The iOS beta is open and ready to install through Apple's TestFlight program. No waiting, no approval — just tap the link on your iPhone or iPad.",
-          "primaryCta": "Join TestFlight",
+          "eyebrow": "iOS · App Store",
+          "name": "iOS",
+          "tagline": "Available on the App Store",
+          "description": "Threadbase for iPhone and iPad is on the App Store. Install it like any other app.",
+          "primaryCta": "Download on the App Store",
           "steps": [
             {
-              "title": "Install TestFlight",
-              "body": "If you don't have it already, download TestFlight from the App Store — it's Apple's official beta distribution app."
+              "title": "Open the App Store link",
+              "body": "Tap the link above on your iPhone or iPad. It opens Threadbase in the App Store."
             },
             {
-              "title": "Tap the invite link",
-              "body": "Open the \"Join TestFlight\" link above on your iPhone or iPad. TestFlight will open and show the Threadbase beta."
+              "title": "Install Threadbase",
+              "body": "Tap \"Get\" to download and install the app."
             },
             {
-              "title": "Install and launch",
-              "body": "Tap \"Install\" in TestFlight. Once installed, open Threadbase and scan the QR code shown by the streamer on your workstation."
+              "title": "Open and pair",
+              "body": "Open Threadbase and scan the QR code shown by the streamer on your workstation."
             }
           ]
         },
@@ -447,7 +447,7 @@
         },
         {
           "question": "How do I report a bug?",
-          "answer": "Email support with what you were doing, what you expected to happen, and your app version, which the phone app shows under Settings, then About. On iOS you can also send feedback with a screenshot from TestFlight."
+          "answer": "Email support with what you were doing, what you expected to happen, and your app version, which the phone app shows under Settings, then About."
         },
         {
           "question": "Which languages does the app support?",
@@ -475,7 +475,7 @@
         },
         {
           "question": "Is Threadbase free?",
-          "answer": "Yes. Both apps are free betas: a public TestFlight beta on iOS and a Google Play beta on Android that anyone can join. The streamer is free to install from npm or Homebrew."
+          "answer": "Yes. The iOS app is free on the App Store, and anyone can join the free Android beta on Google Play. The streamer is free to install from npm or Homebrew."
         }
       ]
     },
@@ -994,7 +994,7 @@
       "subheadline": "Monitor and control your existing AI coding sessions from your phone.",
       "ctaLabel": "Join the beta",
       "betaHeading": "Pick your phone. Join the beta.",
-      "betaIntro": "Threadbase is available in early access on both iOS and Android. Pick your platform and get the mobile companion for Claude Code, Codex, and GitHub Copilot on your device.",
+      "betaIntro": "Threadbase is on the App Store for iOS and in early access on Android. Pick your platform and get the mobile companion for Claude Code, Codex, and GitHub Copilot on your device.",
       "strengths": [
         {
           "title": "Your existing sessions. Anywhere.",

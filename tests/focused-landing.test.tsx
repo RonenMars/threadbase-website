@@ -48,7 +48,9 @@ describe("focused campaign pages", () => {
     expect(
       screen.getByRole("heading", { name: "Continue from your phone" }),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Install TestFlight")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Open the App Store link"),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /open menu/i }),
     ).not.toBeInTheDocument();
@@ -72,7 +74,7 @@ describe("focused campaign pages", () => {
       expect(anchor).toHaveAttribute("target", "_blank");
       expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
     }
-    expect(screen.getByText("Install TestFlight")).toBeInTheDocument();
+    expect(screen.getByText("Open the App Store link")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /open menu/i }),
     ).not.toBeInTheDocument();

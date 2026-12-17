@@ -138,7 +138,7 @@ function SiteNavMenu(): React.JSX.Element {
         {
           id: "ios",
           label: t("betaPlatforms.ios"),
-          href: "https://testflight.apple.com/join/FqdM3mFK",
+          href: "https://apps.apple.com/app/id6762130307",
           Icon: AppleLogo,
         },
         {
