@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { FocusedLanding } from "@/components/FocusedLanding";
@@ -17,6 +18,13 @@ export async function generateMetadata({
   };
 }
 
-export default function FocusedLandingRoute(): React.JSX.Element {
-  return <FocusedLanding />;
+export default async function FocusedLandingRoute({
+  params,
+}: PageProps): Promise<React.JSX.Element> {
+  const { locale } = await params;
+  return (
+    <ClientMessages locale={locale} include={["lp"]}>
+      <FocusedLanding />
+    </ClientMessages>
+  );
 }

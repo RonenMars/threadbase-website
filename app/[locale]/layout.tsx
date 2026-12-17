@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import {
@@ -14,10 +10,10 @@ import {
   type Locale,
 } from "@/i18n/routing";
 import { Analytics } from "@/components/Analytics";
+import { ClientMessages } from "@/components/ClientMessages";
 import { NavMenu } from "@/components/NavMenu";
 import { ThemeScript } from "@/components/ThemeScript";
 import { fontVariables } from "@/lib/fonts";
-import type enMessages from "@/locales/en.json";
 
 type LocaleLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -78,19 +74,6 @@ export default async function LocaleLayout({
   // rendering, silently defeating generateStaticParams.
   setRequestLocale(locale);
 
-  // Namespaces only server components read stay out of the client payload,
-  // which is inlined into every page's HTML: pages.privacy alone was half of it.
-  const {
-    metadata: _metadata,
-    pages: {
-      privacy: _privacy,
-      support: _support,
-      solutions: _solutions,
-      ...clientPages
-    },
-    ...clientMessages
-  } = (await getMessages()) as typeof enMessages;
-  const translations = { ...clientMessages, pages: clientPages };
   const tc = await getTranslations({ locale, namespace: "consent" });
 
   return (
@@ -104,10 +87,10 @@ export default async function LocaleLayout({
         <ThemeScript />
       </head>
       <body className="bg-bg-primary font-sans text-primary antialiased">
-        <NextIntlClientProvider locale={locale} messages={translations}>
+        <ClientMessages locale={locale}>
           <NavMenu />
           {children}
-        </NextIntlClientProvider>
+        </ClientMessages>
         <Analytics
           privacyHref={
             locale === defaultLocale

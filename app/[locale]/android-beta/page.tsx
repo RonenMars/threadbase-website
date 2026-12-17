@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AndroidBeta } from "@/components/AndroidBeta";
@@ -24,6 +25,13 @@ export async function generateMetadata({
   };
 }
 
-export default function AndroidBetaPage(): React.JSX.Element {
-  return <AndroidBeta />;
+export default async function AndroidBetaPage({
+  params,
+}: PageProps): Promise<React.JSX.Element> {
+  const { locale } = await params;
+  return (
+    <ClientMessages locale={locale} include={["androidBeta"]}>
+      <AndroidBeta />
+    </ClientMessages>
+  );
 }

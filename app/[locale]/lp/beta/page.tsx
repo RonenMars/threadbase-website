@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { FocusedBeta } from "@/components/FocusedLanding/Beta";
@@ -20,6 +21,13 @@ export async function generateMetadata({
   };
 }
 
-export default function FocusedBetaRoute(): React.JSX.Element {
-  return <FocusedBeta />;
+export default async function FocusedBetaRoute({
+  params,
+}: PageProps): Promise<React.JSX.Element> {
+  const { locale } = await params;
+  return (
+    <ClientMessages locale={locale} include={["lp", "betas"]}>
+      <FocusedBeta />
+    </ClientMessages>
+  );
 }

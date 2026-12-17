@@ -21,20 +21,22 @@ function post(slug: string, day: number, draft = false): BlogPost {
   };
 }
 
+const EN = { params: Promise.resolve({ locale: "en" as const }) };
+
 describe("Home page", () => {
   beforeEach(() => {
     posts.length = 0;
   });
 
-  it("renders the search-first hero headline", () => {
-    renderWithIntl(<Home />);
+  it("renders the search-first hero headline", async () => {
+    renderWithIntl(await Home(EN));
     expect(document.body.textContent).toContain(
       "Find what your agents already solved.",
     );
   });
 
-  it("renders the shorter narrative in order: workflows → security → beta → quick start → final CTA", () => {
-    renderWithIntl(<Home />);
+  it("renders the shorter narrative in order: workflows → security → beta → quick start → final CTA", async () => {
+    renderWithIntl(await Home(EN));
     const headings = screen
       .getAllByRole("heading", { level: 2 })
       .map((h) => h.textContent ?? "");
@@ -62,23 +64,23 @@ describe("Home page", () => {
     expect(finalCtaIdx).toBeGreaterThan(quickIdx);
   });
 
-  it("does not render any testimonial pull-quote (removed until we have real ones)", () => {
-    renderWithIntl(<Home />);
+  it("does not render any testimonial pull-quote (removed until we have real ones)", async () => {
+    renderWithIntl(await Home(EN));
     expect(
       screen.queryByText(/redirected a 20-minute test run/i),
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/Ronen Mars, builder/i)).not.toBeInTheDocument();
   });
 
-  it("renders the brew install command in the quick start", () => {
-    renderWithIntl(<Home />);
+  it("renders the brew install command in the quick start", async () => {
+    renderWithIntl(await Home(EN));
     expect(
       screen.getAllByText(/brew install tb-streamer/).length,
     ).toBeGreaterThan(0);
   });
 
-  it("does NOT render any of the old removed sections", () => {
-    renderWithIntl(<Home />);
+  it("does NOT render any of the old removed sections", async () => {
+    renderWithIntl(await Home(EN));
     // No platform picker
     expect(
       screen.queryByText(/choose your environment/i),
@@ -96,15 +98,15 @@ describe("Home page", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("shows no blog block while there is no published post", () => {
+  it("shows no blog block while there is no published post", async () => {
     posts.push(post("hidden", 1, true));
-    renderWithIntl(<Home />);
+    renderWithIntl(await Home(EN));
     expect(
       screen.queryByRole("heading", { name: "Threadbase Engineering" }),
     ).not.toBeInTheDocument();
   });
 
-  it("lists the three newest published posts between quick start and the FAQ", () => {
+  it("lists the three newest published posts between quick start and the FAQ", async () => {
     posts.push(
       post("a", 1),
       post("b", 2),
@@ -112,7 +114,7 @@ describe("Home page", () => {
       post("d", 4),
       post("secret", 5, true),
     );
-    renderWithIntl(<Home />);
+    renderWithIntl(await Home(EN));
 
     const hrefs = screen
       .getAllByRole("link")
