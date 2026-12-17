@@ -1,9 +1,11 @@
 "use client";
 
+import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { isEnglishOnlyPath } from "@/lib/content";
 import { getFooterContent } from "@/lib/translated-content";
 
 export function Footer(): React.JSX.Element {
@@ -22,17 +24,22 @@ export function Footer(): React.JSX.Element {
             <span>{footer.licenseText}</span>
           </div>
           <nav className="flex flex-wrap gap-4 text-secondary">
-            {footer.links.map((link) => (
-              <Link
-                className="transition-colors hover:text-primary"
-                href={link.href}
-                key={link.label}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {footer.links.map((link) => {
+              const LinkComponent = isEnglishOnlyPath(link.href)
+                ? NextLink
+                : Link;
+              return (
+                <LinkComponent
+                  className="transition-colors hover:text-primary"
+                  href={link.href}
+                  key={link.label}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                >
+                  {link.label}
+                </LinkComponent>
+              );
+            })}
             <CookieSettingsButton
               className="transition-colors hover:text-primary"
               label={cookieSettings}

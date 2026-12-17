@@ -209,6 +209,12 @@ export const QUICK_START_LINK_CONFIG = [
   },
 ] as const;
 
+// English-only sections outside app/[locale]. The locale-aware Link would
+// prefix them on ar/he/ru pages, and next.config.ts 307s that back.
+export function isEnglishOnlyPath(href: string): boolean {
+  return /^\/(docs|blog)(\/|$)/.test(href);
+}
+
 export const NAV_LINK_CONFIG = [
   { id: "home", href: "/" },
   { id: "betas", href: "/betas", betaIcons: true },
