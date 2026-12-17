@@ -9,6 +9,7 @@ import {
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { PageShell } from "@/components/PageShell";
+import { QuestionList } from "@/components/QuestionList";
 import type { BetaPlatform } from "@/lib/content";
 import { getBetasPageContent } from "@/lib/translated-content";
 
@@ -33,6 +34,7 @@ export function BetasPage(): React.JSX.Element {
           <PlatformCard key={platform.id} platform={platform} index={idx} />
         ))}
       </div>
+      <QuestionList heading={content.faqHeading} items={content.faq} />
     </PageShell>
   );
 }

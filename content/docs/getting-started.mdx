@@ -75,3 +75,116 @@ Run the streamer on each machine you want to reach — a Linux box, a Windows PC
   By default the streamer listens on every network interface, so any device on your LAN can reach it.
   On untrusted networks, bind it to this machine only with `tb-streamer serve --host 127.0.0.1`.
 </Callout>
+
+## Run it on a server or a second computer
+
+A streamer on a server works the same way as on your laptop.
+Install it there, start it inside `tmux` or `screen` so it keeps running after the SSH session ends, and print the pairing details with `tb-streamer pair`.
+Scan the QR code from the terminal, or paste the `Pair URL:` link into the app, and check that the identity code matches what `tb-streamer identity` prints on that machine.
+The phone needs a route to the machine's address: the same network, your own VPN, or an HTTPS tunnel.
+
+## Reach it from outside your network
+
+The phone app reaches a streamer on your local network by its LAN address.
+From anywhere else, pick one of these:
+
+- **Your own VPN**, such as Tailscale: add the computer's VPN address in the app.
+- **An HTTPS tunnel or proxy**, such as Cloudflare Tunnel or Tailscale Serve.
+  The web app needs one of these for every streamer, because it can only call HTTPS addresses.
+- **The Threadbase relay**, a beta for the phone apps that is off by default.
+  `tb-streamer serve` asks about it on first run; turn it on later with `tb-streamer relay enable` and off with `tb-streamer relay disable`, and either change takes effect when the streamer next starts.
+  The relay carries encrypted traffic between your phone and the streamer and cannot read prompts, transcripts, approvals, files or terminal output.
+  It does see connection metadata: your IP address, request paths, sizes and timing.
+
+Pairing still needs the phone to reach the streamer directly, so pair while both are on the same network.
+
+## See your paired devices
+
+`tb-streamer devices list` shows every phone and browser paired with this streamer and when each one was last seen.
+A device listed as `pending`, last seen `never`, has paired but not connected yet.
+If that pairing never finished, revoke it with `tb-streamer devices revoke <deviceId>` and pair again.
+
+## Keep it running
+
+`tb-streamer serve` runs in the foreground and stops when you close its terminal.
+
+- **Homebrew (macOS and Linux):** `brew services start tb-streamer` runs it in the background and starts it again when you log in.
+  `brew services stop tb-streamer` and `brew services restart tb-streamer` stop and restart it.
+- **npm:** keep `tb-streamer serve` running in a terminal, for example inside `tmux` or `screen`.
+
+## Update the streamer
+
+Update it the same way you installed it, then restart it so the new version takes over:
+
+- **npm:** run `npm install -g @threadbase-sh/streamer` again, then restart `tb-streamer serve`.
+- **Homebrew:** run `brew upgrade tb-streamer`, then `brew services restart tb-streamer`.
+
+`tb-streamer update` can also install new releases from GitHub, once you set it up with an `update.yaml` file in `~/.threadbase`.
+Without that file it does nothing.
+
+## Commands at a glance
+
+- `tb-streamer serve` starts the streamer. `--port` picks another port, and `--host` the address it listens on.
+- `tb-streamer pair` prints a fresh pairing QR code and link while the streamer is running.
+- `tb-streamer identity` prints this streamer's identity code, to compare with the one the app shows when you pair by link.
+- `tb-streamer devices list`, `devices revoke` and `devices delete` list, revoke and erase paired devices.
+- `tb-streamer relay enable` and `tb-streamer relay disable` turn the optional relay on and off.
+- `tb-streamer codex [path]` starts a Codex session in a folder through the streamer and attaches this terminal to it, so the same session also shows in the app.
+- `tb-streamer handoff setup` turns Hand off to Terminal on or off, which moves sessions you started in the app into tmux.
+- `tb-streamer cache clear` deletes the local conversation cache, and the streamer rebuilds it from disk on its next start.
+
+## Files the streamer keeps
+
+The streamer keeps its files in `~/.threadbase`:
+
+- `server.yaml` holds its settings: the API key, `browser_cors`, agent paths such as `claude_executable`, and relay settings.
+  Treat it like a password, because the API key in it is equivalent to a shell on this machine.
+- `logs/` holds its log files.
+- `runtime.db` holds the paired-device registry that `tb-streamer devices` reads and changes.
+
+Your agents' own session files stay where each agent keeps them; the streamer reads them and does not move them.
+
+## Troubleshooting
+
+### The app can't reach the streamer
+
+Check that the streamer is still running and that your phone is on the same network as the computer, or can reach the address you added through a VPN such as Tailscale or an HTTPS tunnel.
+A phone can't use `localhost` or `127.0.0.1`: on the phone those addresses point at the phone itself, so use the computer's network address instead.
+A firewall on the computer has to let the phone reach port `8766`.
+
+### Another program already uses port 8766
+
+Start the streamer on a free port, for example `tb-streamer serve --port 8767`.
+Then edit the server's address in the app, or pair again so the app gets the new one.
+
+### The QR code or pair link stopped working
+
+A pair code works once and expires after 180 seconds.
+Run `tb-streamer pair` for a fresh one.
+If the app says the address is already in your list, the computer is paired already: open it from the server list instead of adding it again.
+
+### An agent is missing
+
+When the streamer can't find an agent, it reports that the agent "could not be located" and sessions for that agent cannot start.
+Install the agent so its command is on the `PATH` of the shell that starts the streamer, or set its full path with `claude_executable`, `codex_executable` or `copilot_executable` in `~/.threadbase/server.yaml`, then restart the streamer.
+
+### The web app can't connect
+
+The web app needs an HTTPS address for each streamer, because browsers block an HTTPS page from calling a plain `http` address.
+The streamer also has to allow the web app's origin: add `browser_cors: https://app.threadbase.sh` to `~/.threadbase/server.yaml`, or set `THREADBASE_ALLOW_BROWSER_CORS`, and restart the streamer.
+
+### A prompt in the terminal has no buttons in the app
+
+Some prompts don't become question cards.
+Open the **Raw keys** menu in the session to send **Esc**, **Tab**, **Shift Tab** and **Enter** straight to the terminal, and use the question card whenever there is one.
+If the menu says it is unavailable, update the streamer.
+
+### Notifications don't arrive
+
+In the phone app, check that notifications are allowed for Threadbase and that **Quiet Hours** is off, then send a test notification from the app's notification settings.
+
+### Where are the logs?
+
+If you run `tb-streamer serve` in a terminal, its output is in that terminal.
+The streamer also writes log files to `~/.threadbase/logs`.
+Read through them before sending them to [support](/support), and remove anything you'd rather keep private.

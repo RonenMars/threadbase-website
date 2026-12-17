@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
+import { SectionHeading } from "@/components/SectionHeading";
 import {
   formatDate,
   partLabel,
   postPath,
   RSS_PATH,
+  SERIES,
+  SERIES_PATH,
   SITE_URL,
   visiblePosts,
 } from "@/lib/blog";
@@ -60,6 +63,58 @@ export default function BlogIndexPage(): React.JSX.Element {
           </li>
         ))}
       </ul>
+      <section>
+        <SectionHeading>About this blog</SectionHeading>
+        <div className="mt-6 space-y-4 leading-7 text-secondary">
+          <p>
+            This is where the team building Threadbase writes about how it is
+            made. Threadbase streams Claude Code, Codex and GitHub Copilot CLI
+            sessions from your own computers to your phone or browser, so you
+            can answer an agent&apos;s question, approve a tool call or send the
+            next prompt without sitting at your desk. The articles go behind the
+            product: the decisions, the problems that took longest to solve, and
+            the detours along the way.
+          </p>
+          <p>
+            The first set of articles is{" "}
+            <Link
+              className="text-primary underline underline-offset-4"
+              href={SERIES_PATH}
+            >
+              {SERIES.name}
+            </Link>
+            , four parts by Ronen Mars on how Threadbase started, how it works,
+            what was hard, and how it is used day to day. New articles are
+            listed here when they are published.
+          </p>
+          <p>
+            Threadbase touches a lot of ground for a small app: a streamer that
+            runs next to coding agents on macOS, Linux and Windows, apps for
+            iPhone, Android and the browser, end-to-end encryption between them,
+            and the work of following sessions that live in terminals and log
+            files. Those are the subjects you can expect here, written by the
+            people who built them.
+          </p>
+          <p>
+            Follow along with the{" "}
+            <a
+              className="text-primary underline underline-offset-4"
+              href={RSS_PATH}
+            >
+              RSS feed
+            </a>
+            , or set Threadbase up yourself with the{" "}
+            <Link
+              className="text-primary underline underline-offset-4"
+              href="/docs"
+            >
+              documentation
+            </Link>
+            : install the streamer on the computer where your agents run, then
+            pair the app with the QR code it prints.
+          </p>
+        </div>
+      </section>
     </PageShell>
   );
 }

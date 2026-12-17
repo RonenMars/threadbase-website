@@ -21,6 +21,57 @@ Threadbase has two parts:
   Your sessions and history stay on your machines.
 </Callout>
 
+## How a session reaches your phone
+
+The streamer runs each agent session in a terminal on your computer and serves it on port `8766`.
+The app connects to that address, directly by default, and shows the session as it runs.
+When you answer a question or send a prompt, the app hands it to the streamer, which passes it into the session as if you had typed it.
+Session history stays in the agent's own files on your computer, and the app asks the streamer for it when you open a session.
+
+Pairing with the QR code or the pairing link sets up an end-to-end encrypted connection with the Noise handshake (X25519 and ChaCha20-Poly1305), and each paired device gets its own token.
+Push notifications never carry prompts or output.
+Optional iOS Live Activities carry a session title and a short excerpt of its output.
+
+## What you can do from the app
+
+- Follow every session on each paired computer as it runs, and read back its history.
+- Answer the agent's questions on question cards, and approve or deny a tool request straight from the notification with **Allow** and **Deny**.
+- Start a new session in any folder on the computer, then type or dictate the first prompt.
+- Attach files to a prompt, mention files in your project with `@`, and use your agent's skills.
+- Queue the next prompt while the agent is still working on the last one.
+- Send **Esc**, **Tab**, **Shift Tab** and **Enter** from the **Raw keys** menu when a prompt in the terminal has no question card.
+- Lock the phone app with Face ID or a fingerprint, set **Quiet Hours** for notifications, and pick a theme.
+- On iPhone, turn on Live Activities to follow a running session from the Lock Screen and the Dynamic Island.
+
+## Supported agents
+
+The streamer runs Claude Code, Codex and GitHub Copilot CLI.
+It looks for `claude`, `codex` and `copilot` on the `PATH` of the shell that starts it.
+If an agent lives somewhere else, set its full path in `~/.threadbase/server.yaml` with `claude_executable`, `codex_executable` or `copilot_executable`, then restart the streamer.
+
+## Where it runs
+
+- **The streamer:** macOS, Linux and Windows. An npm install needs Node.js 22, 23 or 24.
+- **iPhone:** iOS 16.4 or later, through the public TestFlight beta.
+- **Android:** the Google Play beta, open to anyone who joins.
+- **The web app:** a beta at `app.threadbase.sh`, in your browser.
+  We host its files, and the browser then talks straight to your streamer.
+  It needs an HTTPS address for each streamer and the streamer's permission (`browser_cors`).
+  It cannot use the relay, and it has no push notifications, Live Activities or biometric lock.
+
+## What Threadbase doesn't do
+
+Threadbase doesn't run your agents in the cloud.
+They run on your computer, with your own agent subscription or API key, your files and your agent's own settings, exactly as they would in a terminal.
+The streamer starts and follows them, and the app lets you watch and steer them from somewhere else.
+It doesn't change what an agent is allowed to do either: tool approvals still come from the agent, and the app only gives you a way to answer them away from your desk.
+
+## Get help
+
+Start with [Troubleshooting](/docs/getting-started#troubleshooting) for the common problems: a phone that can't reach the streamer, a busy port, an expired QR code or a missing agent.
+If that doesn't solve it, the [support page](/support) answers more questions and has the address to write to.
+Include your app version, which the phone app shows under **Settings**, then **About**, and the streamer's output around the time it went wrong.
+
 ## Next steps
 
 <Cards>

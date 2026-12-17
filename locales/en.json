@@ -426,6 +426,57 @@
             }
           ]
         }
+      ],
+      "faqHeading": "Questions about the betas",
+      "faq": [
+        {
+          "question": "Do I need anything on my computer?",
+          "answer": "Yes. Threadbase connects to the streamer, a small server that runs next to your coding agents. Install it with npm install -g @threadbase-sh/streamer or with Homebrew, then run tb-streamer serve. It needs Node.js 22, 23 or 24, and it prints a QR code that the app scans to pair."
+        },
+        {
+          "question": "Which coding agents does it work with?",
+          "answer": "Claude Code, Codex and GitHub Copilot. The streamer starts their sessions through each agent's own command-line tool, so install the ones you use on the same computer and sign in to them there."
+        },
+        {
+          "question": "Can I use the phone app and the web app together?",
+          "answer": "Yes. Pair each of them with the same streamer and both see the same sessions. One app can also list several streamers, such as a laptop and a desktop."
+        },
+        {
+          "question": "Do my sessions pass through Threadbase?",
+          "answer": "Not by default. The app talks straight to your streamer. We host the web app's files, but your sessions don't go through that host. An optional relay for the phone apps is in beta, and stable streamer releases keep it off; if you turn it on, it carries only encrypted traffic that Threadbase can't read."
+        },
+        {
+          "question": "How do I report a bug?",
+          "answer": "Email support with what you were doing, what you expected to happen, and your app version, which the phone app shows under Settings, then About. On iOS you can also send feedback with a screenshot from TestFlight."
+        },
+        {
+          "question": "Which languages does the app support?",
+          "answer": "English, Hebrew, Arabic and Russian."
+        },
+        {
+          "question": "Do I have to be on the same Wi-Fi?",
+          "answer": "Only when you connect by your computer's local network address. To reach it from anywhere else, use a VPN such as Tailscale or an HTTPS tunnel, or, in the phone apps, turn on the optional relay."
+        },
+        {
+          "question": "What happens when an agent needs my approval?",
+          "answer": "The phone app sends a notification with Allow and Deny, so you can answer without opening the session. When an agent asks a question, it shows up as a card you can answer in the app."
+        },
+        {
+          "question": "Can I lock the app?",
+          "answer": "Yes. The phone app can ask for Face ID or a fingerprint before it opens, so someone holding your unlocked phone still can't read your sessions."
+        },
+        {
+          "question": "Can the streamer keep running after I close the terminal?",
+          "answer": "Yes, if you installed it with Homebrew: brew services start tb-streamer runs it in the background on macOS and Linux and starts it again when you log in. With an npm install, keep tb-streamer serve running in a terminal, for example inside tmux or screen."
+        },
+        {
+          "question": "Can I dictate prompts?",
+          "answer": "Yes. Tap Start dictation in a session and speak your prompt instead of typing it. The phone apps ask for microphone access the first time, and you can turn it off again in your phone's settings."
+        },
+        {
+          "question": "Is Threadbase free?",
+          "answer": "Yes. Both apps are free betas: a public TestFlight beta on iOS and a Google Play beta on Android that anyone can join. The streamer is free to install from npm or Homebrew."
+        }
       ]
     },
     "androidBeta": {
@@ -458,7 +509,70 @@
         "title": "If you see “App not available”",
         "body": "Wait another 15 minutes and retry — Play's permission cache occasionally lags. If it persists after 30 minutes, double-check you joined the group with the same Google account you're using on the phone."
       },
-      "closing": "Once you're installed, you don't need to do anything else — your install counts toward the 12-tester gate just by staying on your phone."
+      "closing": "Once you're installed, you don't need to do anything else — your install counts toward the 12-tester gate just by staying on your phone.",
+      "faqHeading": "Questions about the Android beta",
+      "faq": [
+        {
+          "question": "Do I need a computer running the streamer?",
+          "answer": "To use the app, yes. Threadbase connects to tb-streamer on the computer where your coding agents run. Install it with npm install -g @threadbase-sh/streamer or with Homebrew, run tb-streamer serve, and scan the QR code it prints. You can install the beta first and pair later: the install still counts."
+        },
+        {
+          "question": "Will the beta update itself?",
+          "answer": "Yes. Google Play updates beta builds like any other app, unless you have turned off automatic updates."
+        },
+        {
+          "question": "Can I install it on more than one device?",
+          "answer": "Yes. Any Android device signed in to the Google account you joined the group with can install it from the same opt-in link."
+        },
+        {
+          "question": "How is it different from the iPhone app?",
+          "answer": "It is the same app: QR pairing, approving permission requests from a notification, voice dictation, search and the terminal view. Live Activities are an iOS feature, so they are iPhone only."
+        },
+        {
+          "question": "Pairing fails. What should I check?",
+          "answer": "Make sure tb-streamer is running and that your phone is on the same network as the computer, or can reach it through a VPN. Pairing codes expire after three minutes, so run tb-streamer pair for a fresh one if it has been a while."
+        },
+        {
+          "question": "How do I leave the beta?",
+          "answer": "Open the Play Store opt-in link again and choose to leave the program, then uninstall Threadbase if you no longer want it. If you can, keep it for a while first: Google counts testers who keep the app for 14 days."
+        },
+        {
+          "question": "Do I have to be on the same Wi-Fi?",
+          "answer": "Only when you connect by your computer's local network address. To reach it from anywhere else, use a VPN such as Tailscale or an HTTPS tunnel, or, in the phone apps, turn on the optional relay."
+        },
+        {
+          "question": "What happens when an agent needs my approval?",
+          "answer": "The phone app sends a notification with Allow and Deny, so you can answer without opening the session. When an agent asks a question, it shows up as a card you can answer in the app."
+        },
+        {
+          "question": "Can I lock the app?",
+          "answer": "Yes. The phone app can ask for Face ID or a fingerprint before it opens, so someone holding your unlocked phone still can't read your sessions."
+        },
+        {
+          "question": "Can I change how the app looks?",
+          "answer": "Yes. Pick dark, light, or follow the system, or choose a theme such as Catppuccin, Nord, One Dark, Rosé Pine Dawn or Tokyo Night Light."
+        },
+        {
+          "question": "Can I connect to more than one computer?",
+          "answer": "Yes. Pair the app with the streamer on each computer, and the app lists all of them. You choose which servers it displays, so a laptop and a desktop can sit side by side."
+        },
+        {
+          "question": "Can I start a new session from my phone?",
+          "answer": "Yes. Pick a folder on your computer and start a new session there, then give the agent its first prompt by typing or by voice. The session runs on your computer, exactly as if you had started it in a terminal."
+        },
+        {
+          "question": "Can I give the agent files?",
+          "answer": "Yes. Attach files to a prompt, mention files in your project with @, and use your agent's skills from the app, the same way you would at your desk."
+        },
+        {
+          "question": "Can I dictate prompts?",
+          "answer": "Yes. Tap Start dictation in a session and speak your prompt instead of typing it. The phone apps ask for microphone access the first time, and you can turn it off again in your phone's settings."
+        },
+        {
+          "question": "The agent is waiting on a prompt the app shows no buttons for",
+          "answer": "Open the Raw keys menu in the session. It sends Esc, Tab, Shift Tab and Enter straight to the terminal, so you can move through a prompt the app does not turn into a question card. Use the question card whenever there is one. If the menu is unavailable, update the streamer."
+        }
+      ]
     },
     "solutions": {
       "eyebrow": "Other surfaces",
@@ -494,7 +608,62 @@
       "privacyBeforeLink": "Threadbase is a thin client for streamers you host yourself. By default the app connects straight to them; an optional relay is in beta, and stable streamer releases keep it off. We host the web app's files, but your sessions never pass through that host. The app has no product analytics, and it sends crash reports only if you turn on Anonymous diagnostics or send one yourself; the web app sends none. Read the",
       "privacyLink": "privacy policy",
       "privacyAfterLink": "for the full data handling summary.",
-      "supportEmailLabel": "Support email:"
+      "supportEmailLabel": "Support email:",
+      "faqHeading": "Common problems and quick fixes",
+      "faq": [
+        {
+          "question": "The app says it can't reach my server.",
+          "answer": "Check that tb-streamer is still running on your computer and that your phone is on the same network, or can reach the address you added through a VPN such as Tailscale. The streamer listens on port 8766 by default. A phone can't use localhost or 127.0.0.1, because on the phone those addresses point at the phone itself: use your computer's network address instead."
+        },
+        {
+          "question": "My pairing QR code expired or was rejected.",
+          "answer": "Each pairing code works once and expires after three minutes. With the server running, run tb-streamer pair on your computer to print a fresh code, then scan it from the app."
+        },
+        {
+          "question": "A coding agent is missing, or its sessions won't start.",
+          "answer": "The streamer looks for the claude, codex and copilot commands on your PATH. When one is missing, it reports that the agent could not be located and that sessions for it cannot start. Install that agent's command-line tool, or set its full path as claude_executable, codex_executable or copilot_executable in ~/.threadbase/server.yaml, then restart the streamer."
+        },
+        {
+          "question": "The web app can't connect to my streamer.",
+          "answer": "The web app needs an HTTPS address for each streamer, and the streamer has to allow it first: add browser_cors: https://app.threadbase.sh to ~/.threadbase/server.yaml and restart the streamer. Browsers block the web app from calling a plain http address."
+        },
+        {
+          "question": "Where do I find the streamer's logs?",
+          "answer": "If you run tb-streamer serve in a terminal, its output is in that terminal. The streamer also writes log files to ~/.threadbase/logs. Read through them before sending and remove anything you'd rather keep private."
+        },
+        {
+          "question": "How do I update the streamer?",
+          "answer": "Update it the same way you installed it. For npm, run npm install -g @threadbase-sh/streamer again; for Homebrew, run brew upgrade tb-streamer. Then restart the streamer so the new version takes over."
+        },
+        {
+          "question": "Which app version am I using?",
+          "answer": "In the phone app, open Settings, then About. It shows the version and build number, with a button that copies them for your email."
+        },
+        {
+          "question": "The app says the address is already in my list.",
+          "answer": "Each server address can be added once. To pair with it again, delete the existing entry from that server's menu in the app first, then scan a fresh code from tb-streamer pair."
+        },
+        {
+          "question": "Another program already uses port 8766.",
+          "answer": "Start the streamer on a free port instead, for example tb-streamer serve --port 8767. Then edit the server's address in the app, or pair again so the app gets the new one."
+        },
+        {
+          "question": "Notifications don't arrive on my phone.",
+          "answer": "Check that your phone allows notifications from Threadbase and that Quiet Hours is off in the app. The app's notification settings can send a test notification, which tells you whether the problem is on the phone or further up the chain."
+        },
+        {
+          "question": "How do I see which devices are paired?",
+          "answer": "Run tb-streamer devices list on your computer. It lists the phones and browsers paired with that streamer, so you can check for one you no longer use before writing to us."
+        },
+        {
+          "question": "The agent is waiting on a prompt the app shows no buttons for",
+          "answer": "Open the Raw keys menu in the session. It sends Esc, Tab, Shift Tab and Enter straight to the terminal, so you can move through a prompt the app does not turn into a question card. Use the question card whenever there is one. If the menu is unavailable, update the streamer."
+        },
+        {
+          "question": "Can I stop other devices on my network from reaching the streamer?",
+          "answer": "Yes. By default the streamer listens on every network interface, so any device on your network can reach it. On a network you don't trust, start it with tb-streamer serve --host 127.0.0.1 so only this computer can reach it."
+        }
+      ]
     },
     "privacy": {
       "kicker": "Threadbase privacy",

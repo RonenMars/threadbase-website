@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link, type Locale } from "@/i18n/routing";
 import { BulletList } from "@/components/BulletList";
 import { PageShell } from "@/components/PageShell";
+import { type Question, QuestionList } from "@/components/QuestionList";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SUPPORT_EMAIL } from "@/lib/content";
 import { localeAlternates } from "@/lib/seo";
@@ -80,6 +81,11 @@ export default async function SupportPage({
           <BulletList items={requestDetails} />
         </section>
       </div>
+
+      <QuestionList
+        heading={t("faqHeading")}
+        items={t.raw("faq") as Question[]}
+      />
 
       <SectionHeading>{t("privacyHeading")}</SectionHeading>
       <p className="mt-6 leading-8 text-secondary">

@@ -208,6 +208,9 @@ describe("i18n content catalogs", () => {
     ["pages.privacy", "trafficCategories"],
     ["pages.privacy", "webDetails"],
     ["pages.privacy", "yourControl"],
+    ["pages.androidBeta", "faq"],
+    ["pages.betas", "faq"],
+    ["pages.support", "faq"],
     ["pages.support", "requestDetails"],
     ["pages.support", "topics"],
   ])("%s.%s is a non-empty array in every locale", (namespace, key) => {
