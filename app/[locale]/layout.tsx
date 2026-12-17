@@ -17,6 +17,7 @@ import { Analytics } from "@/components/Analytics";
 import { NavMenu } from "@/components/NavMenu";
 import { ThemeScript } from "@/components/ThemeScript";
 import { fontVariables } from "@/lib/fonts";
+import type enMessages from "@/locales/en.json";
 
 type LocaleLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -77,7 +78,19 @@ export default async function LocaleLayout({
   // rendering, silently defeating generateStaticParams.
   setRequestLocale(locale);
 
-  const translations = await getMessages();
+  // Namespaces only server components read stay out of the client payload,
+  // which is inlined into every page's HTML: pages.privacy alone was half of it.
+  const {
+    metadata: _metadata,
+    pages: {
+      privacy: _privacy,
+      support: _support,
+      solutions: _solutions,
+      ...clientPages
+    },
+    ...clientMessages
+  } = (await getMessages()) as typeof enMessages;
+  const translations = { ...clientMessages, pages: clientPages };
   const tc = await getTranslations({ locale, namespace: "consent" });
 
   return (
