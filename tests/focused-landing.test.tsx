@@ -14,13 +14,15 @@ vi.mock("next/navigation", async (importOriginal) => ({
   usePathname: () => navigation.pathname,
 }));
 
+const EN = { params: Promise.resolve({ locale: "en" as const }) };
+
 describe("focused campaign pages", () => {
-  it("links both landing CTAs only to the beta sub-page and omits the platform cards", () => {
+  it("links both landing CTAs only to the beta sub-page and omits the platform cards", async () => {
     navigation.pathname = "/en/lp";
     const { container } = renderWithIntl(
       <>
         <NavMenu />
-        <FocusedLandingRoute />
+        {await FocusedLandingRoute(EN)}
       </>,
     );
     expect(
@@ -52,12 +54,12 @@ describe("focused campaign pages", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("keeps only the two source-of-truth phone beta join links on the sub-page", () => {
+  it("keeps only the two source-of-truth phone beta join links on the sub-page", async () => {
     navigation.pathname = "/en/lp/beta";
     const { container } = renderWithIntl(
       <>
         <NavMenu />
-        <FocusedBetaRoute />
+        {await FocusedBetaRoute(EN)}
       </>,
     );
     const anchors = Array.from(container.querySelectorAll("a"));

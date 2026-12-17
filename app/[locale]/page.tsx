@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/ClientMessages";
 import type { Metadata } from "next";
 import { Faq } from "@/components/Faq";
 import { FeaturesGrid } from "@/components/FeaturesGrid";
@@ -25,7 +26,12 @@ export async function generateMetadata({
   return { alternates: localeAlternates(locale, "") };
 }
 
-export default function Home(): React.JSX.Element {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<React.JSX.Element> {
+  const { locale } = await params;
   // Plain fields only: the MDX body in a post cannot cross to a Client Component.
   const recentPosts = visiblePosts(blogPosts)
     .slice(0, 3)
@@ -39,21 +45,23 @@ export default function Home(): React.JSX.Element {
     }));
 
   return (
-    <div className="app-shell min-h-screen">
-      <main>
-        <Hero />
-        <FeaturesGrid />
-        <PhoneStrip />
-        <SecuritySection />
-        <HonestCons />
-        <QuickStart />
-        <SocialProofLine />
-        <RecentPosts posts={recentPosts} />
-        <Faq />
-        <FinalCta />
-      </main>
-      <Footer />
-      <FloatingDock />
-    </div>
+    <ClientMessages locale={locale} include={["home"]}>
+      <div className="app-shell min-h-screen">
+        <main>
+          <Hero />
+          <FeaturesGrid />
+          <PhoneStrip />
+          <SecuritySection />
+          <HonestCons />
+          <QuickStart />
+          <SocialProofLine />
+          <RecentPosts posts={recentPosts} />
+          <Faq />
+          <FinalCta />
+        </main>
+        <Footer />
+        <FloatingDock />
+      </div>
+    </ClientMessages>
   );
 }

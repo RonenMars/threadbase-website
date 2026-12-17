@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import {
@@ -14,6 +10,7 @@ import {
   type Locale,
 } from "@/i18n/routing";
 import { Analytics } from "@/components/Analytics";
+import { ClientMessages } from "@/components/ClientMessages";
 import { NavMenu } from "@/components/NavMenu";
 import { ThemeScript } from "@/components/ThemeScript";
 import { fontVariables } from "@/lib/fonts";
@@ -77,7 +74,6 @@ export default async function LocaleLayout({
   // rendering, silently defeating generateStaticParams.
   setRequestLocale(locale);
 
-  const translations = await getMessages();
   const tc = await getTranslations({ locale, namespace: "consent" });
 
   return (
@@ -91,10 +87,10 @@ export default async function LocaleLayout({
         <ThemeScript />
       </head>
       <body className="bg-bg-primary font-sans text-primary antialiased">
-        <NextIntlClientProvider locale={locale} messages={translations}>
+        <ClientMessages locale={locale}>
           <NavMenu />
           {children}
-        </NextIntlClientProvider>
+        </ClientMessages>
         <Analytics
           privacyHref={
             locale === defaultLocale

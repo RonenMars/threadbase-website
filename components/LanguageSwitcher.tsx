@@ -2,10 +2,26 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, locales, type Locale } from "@/i18n/routing";
+import {
+  defaultLocale,
+  getPathname,
+  locales,
+  type Locale,
+} from "@/i18n/routing";
 import { usePathname } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
+import { isEnglishOnlyPath } from "@/lib/content";
 import { cn } from "@/lib/utils";
+
+// A plain <a> without next-intl's forced prefix, so English links to "/x", not
+// "/en/x" (a 307). Switching locale swaps the root layout, so it is a full load
+// either way, and rememberLocale sets the cookie before it. English-only pages
+// (blog) have no translation, so other locales go to their home page.
+function localeHref(pathname: string, locale: Locale): string {
+  const href =
+    locale !== defaultLocale && isEnglishOnlyPath(pathname) ? "/" : pathname;
+  return getPathname({ href, locale });
+}
 
 function rememberLocale(locale: Locale, from: Locale): void {
   track("language_switch", { from, to: locale });
@@ -39,10 +55,10 @@ export function LanguageSwitcher({
   return (
     <nav aria-label={t("ariaLabel")} className="flex flex-wrap gap-1.5">
       {locales.map((targetLocale) => (
-        <Link
+        <a
           key={targetLocale}
-          href={pathname}
-          locale={targetLocale}
+          href={localeHref(pathname, targetLocale)}
+          hrefLang={targetLocale}
           aria-current={targetLocale === locale ? "true" : undefined}
           aria-label={t(`localeLabels.${targetLocale}`)}
           onClick={() => rememberLocale(targetLocale, locale)}
@@ -53,7 +69,7 @@ export function LanguageSwitcher({
           )}
         >
           {targetLocale.toUpperCase()}
-        </Link>
+        </a>
       ))}
     </nav>
   );
@@ -120,10 +136,10 @@ function CompactLanguageSwitcher({
           className="absolute inset-e-0 mt-2 flex min-w-28 flex-col gap-1 rounded-lg border border-border bg-bg-secondary p-1 shadow-2xl"
         >
           {selectableLocales.map((targetLocale) => (
-            <Link
+            <a
               key={targetLocale}
-              href={pathname}
-              locale={targetLocale}
+              href={localeHref(pathname, targetLocale)}
+              hrefLang={targetLocale}
               aria-current={targetLocale === locale ? "true" : undefined}
               aria-label={getLocaleLabel(targetLocale)}
               onClick={() => {
@@ -136,7 +152,7 @@ function CompactLanguageSwitcher({
               )}
             >
               <span>{targetLocale.toUpperCase()}</span>
-            </Link>
+            </a>
           ))}
         </nav>
       ) : null}

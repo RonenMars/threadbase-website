@@ -15,12 +15,18 @@ import {
 } from "lucide-react";
 import { AppleLogo, AndroidLogo, Browser } from "@phosphor-icons/react";
 import { Divide as Hamburger } from "hamburger-react";
+import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, type Locale, getTextDirection } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { WEB_APP_URL, type BetaPlatform, type NavLink } from "@/lib/content";
+import {
+  WEB_APP_URL,
+  isEnglishOnlyPath,
+  type BetaPlatform,
+  type NavLink,
+} from "@/lib/content";
 import { getNavLinks } from "@/lib/translated-content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -363,6 +369,7 @@ function NavPanelItem({
 }): React.JSX.Element {
   const external = link.external ?? /^https?:\/\//.test(link.href);
   const Icon = link.Icon ?? LINK_ICONS[link.id];
+  const LinkComponent = isEnglishOnlyPath(link.href) ? NextLink : Link;
 
   const showBetaIcons = isDesktop && link.betaIcons;
 
@@ -376,7 +383,7 @@ function NavPanelItem({
             className="shrink-0 text-muted transition-colors duration-200 group-hover:text-primary"
           />
         ) : null}
-        <Link
+        <LinkComponent
           ref={forwardedRef}
           href={link.href}
           onClick={onActivate}
@@ -385,7 +392,7 @@ function NavPanelItem({
           className="flex-1 focus-visible:outline-none"
         >
           {link.label}
-        </Link>
+        </LinkComponent>
         {showBetaIcons ? (
           <div className="flex items-center gap-1.5">
             {betaPlatforms.map(

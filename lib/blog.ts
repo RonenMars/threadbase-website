@@ -15,6 +15,8 @@ export const RSS_PATH = "/blog/rss.xml";
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Full <title> when "{title} — Threadbase" runs past ~70 characters. */
+  seoTitle?: string;
   description: string;
   pubDate: Date;
   updatedDate?: Date;
@@ -104,7 +106,7 @@ export function postMetadata(post: BlogPost): Metadata {
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: `${post.title} — Threadbase`,
+    title: post.seoTitle ?? `${post.title} — Threadbase`,
     description: post.description,
     authors: [{ name: post.author }],
     alternates: {

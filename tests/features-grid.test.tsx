@@ -35,6 +35,13 @@ describe("FeaturesGrid", () => {
     expect(svgs.length).toBeGreaterThanOrEqual(FEATURE_CONFIG.length);
   });
 
+  it("gives every feature card its icon", () => {
+    renderWithIntl(<FeaturesGrid />);
+    for (const heading of screen.getAllByRole("heading", { level: 3 })) {
+      expect(heading.parentElement?.querySelector("svg")).not.toBeNull();
+    }
+  });
+
   it("does NOT render emoji strings in feature cards", () => {
     const { container } = renderWithIntl(<FeaturesGrid />);
     const text = container.textContent ?? "";

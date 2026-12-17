@@ -5,9 +5,11 @@ import { ANDROID_BETA_LINKS } from "@/lib/content";
 import enTranslations from "@/locales/en.json";
 import { renderWithIntl } from "@/tests/test-utils";
 
+const EN = { params: Promise.resolve({ locale: "en" as const }) };
+
 describe("AndroidBetaPage", () => {
-  it("renders the page heading and eyebrow", () => {
-    renderWithIntl(<AndroidBetaPage />);
+  it("renders the page heading and eyebrow", async () => {
+    renderWithIntl(await AndroidBetaPage(EN));
     expect(
       screen.getByRole("heading", { name: /android beta/i, level: 1 }),
     ).toBeInTheDocument();
@@ -16,8 +18,8 @@ describe("AndroidBetaPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders all four ordered steps in order", () => {
-    renderWithIntl(<AndroidBetaPage />);
+  it("renders all four ordered steps in order", async () => {
+    renderWithIntl(await AndroidBetaPage(EN));
     const stepHeadings = screen.getAllByRole("heading", { level: 3 });
     expect(stepHeadings).toHaveLength(
       enTranslations.pages.androidBeta.steps.length,
@@ -27,8 +29,8 @@ describe("AndroidBetaPage", () => {
     });
   });
 
-  it("links to the Google Group join URL with the canonical href", () => {
-    renderWithIntl(<AndroidBetaPage />);
+  it("links to the Google Group join URL with the canonical href", async () => {
+    renderWithIntl(await AndroidBetaPage(EN));
     const groupLink = screen.getByRole("link", {
       name: /join the testers group/i,
     });
@@ -40,14 +42,14 @@ describe("AndroidBetaPage", () => {
     );
   });
 
-  it("links to the Play Store opt-in URL", () => {
-    renderWithIntl(<AndroidBetaPage />);
+  it("links to the Play Store opt-in URL", async () => {
+    renderWithIntl(await AndroidBetaPage(EN));
     const playLink = screen.getByRole("link", { name: /open in google play/i });
     expect(playLink).toHaveAttribute("href", ANDROID_BETA_LINKS.playUrl);
   });
 
-  it("describes the App not available fallback condition", () => {
-    renderWithIntl(<AndroidBetaPage />);
+  it("describes the App not available fallback condition", async () => {
+    renderWithIntl(await AndroidBetaPage(EN));
     expect(screen.getByText(/app not available/i)).toBeInTheDocument();
   });
 });

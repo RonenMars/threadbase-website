@@ -102,6 +102,13 @@ describe("postMetadata", () => {
     });
   });
 
+  it("uses seoTitle for <title> when set, keeping the full title for cards", () => {
+    expect(postMetadata(post({})).title).toBe("A post — Threadbase");
+    const short = postMetadata(post({ seoTitle: "Short — Threadbase" }));
+    expect(short.title).toBe("Short — Threadbase");
+    expect(short.openGraph?.title).toBe("A post");
+  });
+
   it("leaves images unset without an ogImage, so the site default applies", () => {
     expect(postMetadata(post({})).openGraph?.images).toBeUndefined();
   });

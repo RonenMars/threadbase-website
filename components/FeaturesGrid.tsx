@@ -1,7 +1,14 @@
 "use client";
 
-import * as PhosphorIcons from "@phosphor-icons/react";
-import type { Icon } from "@phosphor-icons/react";
+import {
+  ArrowsClockwise,
+  BellRinging,
+  CheckSquare,
+  Desktop,
+  type Icon,
+  MagnifyingGlass,
+  Microphone,
+} from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { fadeUp, staggerContainer, staggerItem } from "@/components/motion";
@@ -14,14 +21,16 @@ interface FeaturesGridProps {
   features?: FeatureItem[];
 }
 
-function resolveIcon(name: string): Icon | null {
-  // PhosphorIcons is a namespace of icon components keyed by name.
-  const candidate = (PhosphorIcons as unknown as Record<string, unknown>)[name];
-  return typeof candidate === "function" ||
-    (typeof candidate === "object" && candidate !== null)
-    ? (candidate as Icon)
-    : null;
-}
+// Named imports only: `import *` put every Phosphor icon (~5 MB) in the
+// home page bundle. A new FEATURE_CONFIG icon needs an entry here.
+const FEATURE_ICONS: Record<string, Icon> = {
+  ArrowsClockwise,
+  BellRinging,
+  CheckSquare,
+  Desktop,
+  MagnifyingGlass,
+  Microphone,
+};
 
 export function FeaturesGrid({
   section: sectionProp,
@@ -56,7 +65,7 @@ export function FeaturesGrid({
           variants={staggerContainer}
         >
           {features.map((feature) => {
-            const MainIcon = resolveIcon(feature.icon);
+            const MainIcon = FEATURE_ICONS[feature.icon];
             return (
               <div key={feature.title}>
                 <motion.div variants={staggerItem}>
