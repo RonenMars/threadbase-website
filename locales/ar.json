@@ -7,7 +7,7 @@
     "routes": {
       "betas": {
         "title": "Threadbase — برامج الإصدارات التجريبية",
-        "description": "انضمّوا إلى الإصدار التجريبي من Threadbase على iOS عبر TestFlight أو على Android عبر Google Play أو على الويب عبر app.threadbase.sh. احصلوا على وصول مبكر إلى التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot."
+        "description": "نزّلوا Threadbase لنظام iOS من App Store، أو انضمّوا إلى الإصدار التجريبي على Android عبر Google Play أو على الويب عبر app.threadbase.sh. الرفيق لـ Claude Code وCodex وGitHub Copilot."
       },
       "androidBeta": {
         "title": "Threadbase — الإصدار التجريبي لـ Android",
@@ -31,7 +31,7 @@
       },
       "lpBeta": {
         "title": "Threadbase — برامج الإصدارات التجريبية",
-        "description": "انضمّوا إلى الإصدار التجريبي من Threadbase على iOS عبر TestFlight أو على Android عبر Google Play. احصلوا على وصول مبكر إلى التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot على الهاتف."
+        "description": "نزّلوا Threadbase لنظام iOS من App Store، أو انضمّوا إلى الإصدار التجريبي لـ Android عبر Google Play. الرفيق المحمول لـ Claude Code وCodex وGitHub Copilot."
       }
     }
   },
@@ -72,7 +72,7 @@
       "issues": "الإبلاغ عن خطأ"
     },
     "betaPlatforms": {
-      "ios": "iOS TestFlight",
+      "ios": "iOS App Store",
       "android": "الإصدار التجريبي لـ Android",
       "web": "الإصدار التجريبي للويب"
     }
@@ -109,7 +109,7 @@
       "videoDescription": "عرض Threadbase: البحث بالكلمات التي تتذكرها يجد جلسة وكيل سابقة، حتى بعد أشهر ومن أي وكيل، دون تغيير الطرفية، مع كل الأجهزة والوكلاء في قائمة واحدة",
       "badges": [
         {
-          "label": "iOS · إصدار TestFlight التجريبي"
+          "label": "iOS · App Store"
         },
         {
           "label": "Android · اختبار مغلق"
@@ -123,7 +123,7 @@
       ],
       "ctas": [
         {
-          "label": "انضمّوا إلى TestFlight"
+          "label": "نزّلوه من App Store"
         },
         {
           "label": "ثبّتوا الـ streamer"
@@ -225,8 +225,8 @@
           "description": "ثبّتوا streamer المحلي على كل جهاز تريدون الوصول إليه، وأبقوه قابلًا للوصول من الهاتف. أما الوصول إليه من خارج شبكتكم فهو مسؤوليتكم: استخدموا نفقًا خاصًا بكم، مثل Cloudflare أو Tailscale، أو فعّلوا خدمة الترحيل الاختيارية. ويحتاج تطبيق الويب دائمًا إلى عنوان HTTPS، وإلى السماح بالـ origin الخاص به في browser_cors، وإلى streamer بالإصدار 1.92.0 أو أحدث للإقران المشفّر، ولا يمكنه استخدام خدمة الترحيل بعد."
         },
         {
-          "title": "التوزيع ما زال عبر قنوات تجريبية",
-          "description": "يتوفر iOS عبر TestFlight، وAndroid عبر الاختبار المغلق في Google Play. ولا يحتاج تطبيق الويب على app.threadbase.sh إلى دعوة، لكنه تجريبي أيضًا."
+          "title": "Android والويب ما زالا تجريبيين",
+          "description": "يتوفر iOS على App Store. ويُوزَّع Android عبر الاختبار المغلق في Google Play، ولا يحتاج تطبيق الويب على app.threadbase.sh إلى دعوة لكنه إصدار تجريبي."
         },
         {
           "title": "حدود المنصّات",
@@ -295,8 +295,8 @@
     },
     "finalCta": {
       "heading": "ابتعدوا عن المكتب. سيواصل السيشن العمل.",
-      "description": "انضمّوا إلى الإصدار التجريبي على iOS أو Android أو الويب، أو اشتركوا لتلقي تحديثات المنتج.",
-      "ctaLabel": "انضمّوا إلى الإصدار التجريبي",
+      "description": "نزّلوا تطبيق iOS، أو انضمّوا إلى الإصدار التجريبي لـ Android أو الويب، أو اشتركوا في تحديثات المنتج.",
+      "ctaLabel": "احصلوا على التطبيق",
       "newsletter": {
         "heading": "ابقوا على اطلاع.",
         "body": "أخبار وتحديثات Threadbase تصلكم مباشرة إلى بريدكم الإلكتروني.",
@@ -361,26 +361,26 @@
     "betas": {
       "kicker": "برامج Threadbase التجريبية",
       "headline": "انضمّوا إلى الإصدار التجريبي",
-      "intro": "يتوفر Threadbase بوصول مبكر على iOS وAndroid والويب. اختاروا منصتكم واحصلوا على التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot على الهاتف أو في المتصفح.",
+      "intro": "يتوفر Threadbase على App Store لنظام iOS، وفي وصول مبكر على Android والويب. اختاروا منصتكم واحصلوا على الرفيق لـ Claude Code وCodex وGitHub Copilot على هاتفكم أو في متصفحكم.",
       "platforms": [
         {
-          "eyebrow": "iOS · TestFlight",
-          "name": "الإصدار التجريبي لـ iOS",
-          "tagline": "متاح الآن عبر TestFlight",
-          "description": "الإصدار التجريبي لـ iOS متاح وجاهز للتثبيت عبر برنامج TestFlight من Apple. لا انتظار ولا موافقة؛ ما عليكم سوى الضغط على الرابط في iPhone أو iPad.",
-          "primaryCta": "انضمّوا إلى TestFlight",
+          "eyebrow": "iOS · App Store",
+          "name": "iOS",
+          "tagline": "متاح على App Store",
+          "description": "يتوفر Threadbase لأجهزة iPhone وiPad على App Store. ثبّتوه مثل أي تطبيق آخر.",
+          "primaryCta": "نزّلوه من App Store",
           "steps": [
             {
-              "title": "ثبّتوا TestFlight",
-              "body": "إن لم يكن مثبتًا بالفعل، نزّلوا TestFlight من App Store؛ فهو تطبيق Apple الرسمي لتوزيع الإصدارات التجريبية."
+              "title": "افتحوا رابط App Store",
+              "body": "اضغطوا الرابط أعلاه على iPhone أو iPad. سيفتح Threadbase في App Store."
             },
             {
-              "title": "اضغطوا رابط الدعوة",
-              "body": "افتحوا رابط \"الانضمام إلى TestFlight\" أعلاه في iPhone أو iPad. سيفتح TestFlight ويعرض الإصدار التجريبي من Threadbase."
+              "title": "ثبّتوا Threadbase",
+              "body": "اضغطوا \"الحصول\" لتنزيل التطبيق وتثبيته."
             },
             {
-              "title": "ثبّتوا وشغّلوا",
-              "body": "اضغطوا \"تثبيت\" في TestFlight. بعد التثبيت، افتحوا Threadbase وامسحوا رمز QR الذي يعرضه streamer على محطة عملكم."
+              "title": "افتحوا واقترنوا",
+              "body": "افتحوا Threadbase وامسحوا رمز QR الذي يعرضه streamer على محطة عملكم."
             }
           ]
         },
@@ -447,7 +447,7 @@
         },
         {
           "question": "كيف أبلّغ عن خطأ؟",
-          "answer": "راسلوا الدعم بالبريد الإلكتروني واذكروا ما كنتم تفعلونه وما توقعتم حدوثه وإصدار التطبيق، الذي يعرضه تطبيق الهاتف في الإعدادات ثم حول. وعلى iOS يمكنكم أيضًا إرسال ملاحظات مع لقطة شاشة من TestFlight."
+          "answer": "راسلوا الدعم بالبريد الإلكتروني واذكروا ما كنتم تفعلونه وما توقعتم حدوثه وإصدار التطبيق، الذي يعرضه تطبيق الهاتف في الإعدادات ثم حول."
         },
         {
           "question": "ما اللغات التي يدعمها التطبيق؟",
@@ -475,7 +475,7 @@
         },
         {
           "question": "هل Threadbase مجاني؟",
-          "answer": "نعم. التطبيقان نسختان تجريبيتان مجانيتان: نسخة تجريبية عامة على TestFlight لنظام iOS ونسخة تجريبية على Google Play لنظام Android يمكن لأي شخص الانضمام إليها. والـ streamer مجاني أيضًا ويُثبَّت من npm أو Homebrew."
+          "answer": "نعم. تطبيق iOS مجاني على App Store، ويمكن لأي شخص الانضمام إلى الإصدار التجريبي المجاني لـ Android على Google Play. ويمكن تثبيت streamer مجانًا من npm أو Homebrew."
         }
       ]
     },
@@ -915,7 +915,10 @@
       ],
       "permissionsHeading": "الأذونات التي يستخدمها التطبيق",
       "permissionsCaption": "الأذونات التي يستخدمها التطبيق",
-      "permissionsHeaders": ["الإذن", "السبب"],
+      "permissionsHeaders": [
+        "الإذن",
+        "السبب"
+      ],
       "permissions": [
         {
           "permission": "الكاميرا",
@@ -994,7 +997,7 @@
       "subheadline": "راقب جلسات البرمجة الحالية وتحكّم بها من هاتفك.",
       "ctaLabel": "انضم إلى النسخة التجريبية",
       "betaHeading": "اختر هاتفك. انضم إلى النسخة التجريبية.",
-      "betaIntro": "يتوفر Threadbase بوصول مبكر على iOS وAndroid. اختاروا منصتكم واحصلوا على التطبيق المرافق لـ Claude Code وCodex وGitHub Copilot على الهاتف.",
+      "betaIntro": "يتوفر Threadbase على App Store لنظام iOS وفي وصول مبكر على Android. اختاروا منصتكم واحصلوا على الرفيق المحمول لـ Claude Code وCodex وGitHub Copilot على جهازكم.",
       "strengths": [
         {
           "title": "جلساتك الحالية. أينما كنت.",

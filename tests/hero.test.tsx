@@ -199,7 +199,7 @@ describe("Hero", () => {
 
   it("renders 4 platform badges", () => {
     renderWithIntl(<Hero />);
-    expect(screen.getByText(/iOS · TestFlight beta/)).toBeInTheDocument();
+    expect(screen.getByText(/iOS · App Store/)).toBeInTheDocument();
     expect(screen.getByText(/Android · closed testing/)).toBeInTheDocument();
     expect(screen.getByText(/Web · beta/)).toBeInTheDocument();
     expect(
@@ -228,13 +228,13 @@ describe("Hero", () => {
       platform: "iPhone",
       userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)",
       maxTouchPoints: 5,
-      href: "https://testflight.apple.com/join/FqdM3mFK",
+      href: "https://apps.apple.com/app/id6762130307",
     },
     {
       platform: "iPad desktop UA",
       userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
       maxTouchPoints: 5,
-      href: "https://testflight.apple.com/join/FqdM3mFK",
+      href: "https://apps.apple.com/app/id6762130307",
     },
   ])(
     "routes the beta CTA for $platform",
