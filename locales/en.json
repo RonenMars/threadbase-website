@@ -234,7 +234,7 @@
         },
         {
           "title": "Some prompts still need the terminal",
-          "description": "Single-choice approvals and questions work from the phone. Multi-select and multi-question forms fall back to the raw terminal for now."
+          "description": "Single-choice approvals, questions, and multi-question forms work from the phone. Multi-select forms fall back to the raw terminal for now."
         }
       ]
     },
