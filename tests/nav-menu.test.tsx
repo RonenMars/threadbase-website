@@ -107,6 +107,16 @@ describe("NavMenu", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("includes each row icon in the nav link hit target", () => {
+    renderWithIntl(<NavMenu />);
+    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    const blog = screen.getByRole("link", {
+      name: enTranslations.nav.links.blog,
+    });
+    expect(blog.querySelector("svg")).not.toBeNull();
+    expect(blog).toHaveClass("py-3");
+  });
+
   // Variant F — Dropbox-style panel specific tests
 
   it("panel has role=dialog and aria-modal=true when open (Variant F: slide-in panel)", () => {

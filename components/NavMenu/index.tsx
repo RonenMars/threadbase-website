@@ -372,29 +372,33 @@ function NavPanelItem({
   const LinkComponent = isEnglishOnlyPath(link.href) ? NextLink : Link;
 
   const showBetaIcons = isDesktop && link.betaIcons;
+  const rowClassName =
+    "group flex items-center gap-3 rounded-xl px-4 py-3 text-base text-secondary transition-colors duration-200 hover:bg-bg-primary/60 hover:text-primary";
+  const icon = Icon ? (
+    <Icon
+      aria-hidden="true"
+      size={18}
+      className="shrink-0 text-muted transition-colors duration-200 group-hover:text-primary"
+    />
+  ) : null;
+  const label = <span className="flex-1">{link.label}</span>;
 
   return (
     <motion.li variants={itemVariants}>
-      <div className="group flex items-center gap-3 rounded-xl px-4 py-3 text-base text-secondary transition-colors duration-200 hover:bg-bg-primary/60 hover:text-primary">
-        {Icon ? (
-          <Icon
-            aria-hidden="true"
-            size={18}
-            className="shrink-0 text-muted transition-colors duration-200 group-hover:text-primary"
-          />
-        ) : null}
-        <LinkComponent
-          ref={forwardedRef}
-          href={link.href}
-          onClick={onActivate}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noopener noreferrer" : undefined}
-          className="flex-1 focus-visible:outline-none"
-        >
-          {link.label}
-        </LinkComponent>
-        {showBetaIcons ? (
-          <div className="flex items-center gap-1.5">
+      {showBetaIcons ? (
+        <div className="group flex items-center rounded-xl text-base text-secondary transition-colors duration-200 hover:bg-bg-primary/60 hover:text-primary">
+          <LinkComponent
+            ref={forwardedRef}
+            href={link.href}
+            onClick={onActivate}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+            className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 focus-visible:outline-none"
+          >
+            {icon}
+            {label}
+          </LinkComponent>
+          <div className="flex items-center gap-1.5 pe-4">
             {betaPlatforms.map(
               ({ id, label: platformLabel, href, Icon: PlatformIcon }) => (
                 <Link
@@ -413,15 +417,27 @@ function NavPanelItem({
               ),
             )}
           </div>
-        ) : null}
-        {external && !showBetaIcons ? (
-          <ArrowUpRight
-            aria-hidden="true"
-            size={14}
-            className="shrink-0 text-muted opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 rtl:group-hover:-translate-x-0.5"
-          />
-        ) : null}
-      </div>
+        </div>
+      ) : (
+        <LinkComponent
+          ref={forwardedRef}
+          href={link.href}
+          onClick={onActivate}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          className={`${rowClassName} focus-visible:outline-none`}
+        >
+          {icon}
+          {label}
+          {external ? (
+            <ArrowUpRight
+              aria-hidden="true"
+              size={14}
+              className="shrink-0 text-muted opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 rtl:group-hover:-translate-x-0.5"
+            />
+          ) : null}
+        </LinkComponent>
+      )}
     </motion.li>
   );
 }
