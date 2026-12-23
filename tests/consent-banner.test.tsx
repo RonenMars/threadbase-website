@@ -8,12 +8,14 @@ afterEach(() => {
   vi.resetModules();
 });
 
+function GoogleAnalytics() {
+  return <div data-testid="ga" />;
+}
+
 async function renderAnalytics() {
   vi.stubEnv("NODE_ENV", "production");
   vi.resetModules();
-  vi.doMock("@next/third-parties/google", () => ({
-    GoogleAnalytics: () => <div data-testid="ga" />,
-  }));
+  vi.doMock("@next/third-parties/google", () => ({ GoogleAnalytics }));
   vi.doMock("@vercel/analytics/next", () => ({ Analytics: () => null }));
   vi.doMock("@vercel/speed-insights/next", () => ({
     SpeedInsights: () => null,
