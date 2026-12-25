@@ -108,7 +108,7 @@ export function QuickStart({
               type="button"
               onClick={copyCommands}
               aria-live="polite"
-              className="absolute end-9 top-9 rounded-md border border-border-hairline bg-bg-secondary px-2.5 py-1 text-xs text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute inset-e-9 top-9 rounded-md border border-border-hairline bg-bg-secondary px-2.5 py-1 text-xs text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {copied ? tQuickStart("copied") : tQuickStart("copy")}
             </button>

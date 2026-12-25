@@ -41,6 +41,9 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    // Node 25+ defines its own global localStorage (undefined without
+    // --localstorage-file), which shadows jsdom's; turn it off in workers.
+    execArgv: ["--no-experimental-webstorage"],
     globals: true,
     setupFiles: ["./tests/setup.ts"],
     exclude: [
